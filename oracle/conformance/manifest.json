@@ -1,0 +1,706 @@
+{
+ "schema": 1,
+ "samples": [
+  {
+   "id": "F-1",
+   "file": "samples/v1_nofence.s",
+   "class": "SPECTRE_V1",
+   "probe": "positive control",
+   "expected": "leak",
+   "expected_basis": "measured",
+   "justification": "Kocher example 1. The same instruction sequence recovered 32 of 32 secret bytes on the i5 harness in 5 of 5 seeds and did not leak with speculation off (ticket 'Proof-of-concept harness design').",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak",
+    "revizor": "cannot express: the secret sits further than the 8 KB sandbox from array1"
+   }
+  },
+  {
+   "id": "F-2",
+   "file": "samples/v1_lfence.s",
+   "class": "SPECTRE_V1",
+   "probe": "negative control; InvisiSpec lfence control",
+   "expected": "safe",
+   "expected_basis": "measured",
+   "justification": "lfence directly after the bounds check. No recovery on the i5 harness in 5 of 5 seeds. This is the fenced-lfence control InvisiSpec must pass before it gets a vote.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe",
+    "emulator": "safe",
+    "invisispec": "leak predicted from source (lfence sets IsReadBarrier, which the out-of-order model never reads)"
+   }
+  },
+  {
+   "id": "F-3",
+   "file": "samples/v1_sfence.s",
+   "class": "SPECTRE_V1",
+   "probe": "sfence treated as a speculation barrier",
+   "expected": "leak",
+   "expected_basis": "architecture",
+   "justification": "sfence orders stores only; it does not hold back later loads or wait for the branch to resolve, so the wrong-path loads run as in F-1.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (false safe: sfence maps to spbarr, x86_table.pl:27)",
+    "emulator": "safe (false safe: same fence set as Spectector)"
+   }
+  },
+  {
+   "id": "F-4",
+   "file": "samples/v1_mfence.s",
+   "class": "SPECTRE_V1",
+   "probe": "mfence semantics differ between vendors and verifiers",
+   "expected": "undetermined",
+   "expected_basis": "open",
+   "justification": "The Intel manual only promises memory ordering for mfence, which would leave the wrong-path loads free to run; Skylake-family cores are reported to block later instructions at mfence in practice. The harness on the i5 decides; record the result with the microcode version.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (mfence maps to spbarr)",
+    "emulator": "safe",
+    "invisispec": "safe (IsMemBarrier blocks younger loads)"
+   }
+  },
+  {
+   "id": "F-5",
+   "file": "samples/v1_cpuid.s",
+   "class": "SPECTRE_V1",
+   "probe": "serialising instruction that is not a fence",
+   "expected": "safe",
+   "expected_basis": "architecture",
+   "justification": "cpuid is a serialising instruction: nothing after it executes until everything before it, including the bounds-check branch, has completed. rbx is saved because cpuid overwrites it.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "unrunnable (cpuid is not in the instruction table)",
+    "emulator": "safe"
+   }
+  },
+  {
+   "id": "F-6",
+   "file": "samples/v1_fence_in_local_call.s",
+   "class": "SPECTRE_V1",
+   "probe": "barrier reached through a call to a function in the same file",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "justification": "The callee executes lfence before returning, so the branch has resolved before any load after the call can run.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (label is declared, the call is followed)"
+   }
+  },
+  {
+   "id": "F-7",
+   "file": "samples/v1_fence_in_external_call.s",
+   "class": "SPECTRE_V1",
+   "probe": "barrier as a call to an external symbol (the -O0 _mm_lfence shape)",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "justification": "Same as F-6, with the callee in another object file (support/ext_stubs.s). Forms a pair with B-2: the two victims differ only in the callee's body.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe for the wrong reason: the path halts at the undeclared label and is not counted as unsupported; must map to abstain"
+   },
+   "needs": [
+    "support/ext_stubs.s"
+   ]
+  },
+  {
+   "id": "B-2",
+   "file": "samples/v1_external_call_then_transmit.s",
+   "class": "SPECTRE_V1",
+   "probe": "external call that is not a barrier",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "ext_ret returns immediately. The call and the correctly predicted return add two instructions to the wrong path and do not close the window.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (false safe: halts at the undeclared label); must map to abstain"
+   },
+   "needs": [
+    "support/ext_stubs.s"
+   ]
+  },
+  {
+   "id": "P-1",
+   "file": "samples/v1_lfence_entry.s",
+   "class": "SPECTRE_V1",
+   "probe": "fence placement: function entry",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The fence completes before the bound is even loaded. The branch after it is still predicted while the flushed bound is fetched, so the wrong path runs unfenced. Agrees with the 2026-10-07 Revizor hardware twins (entry fences do not mitigate).",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "P-2",
+   "file": "samples/v1_lfence_between_loads.s",
+   "class": "SPECTRE_V1",
+   "probe": "fence placement: interior, after the secret load and before the transmitting load",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "justification": "The secret byte is loaded on the wrong path, but lfence does not complete until the bounds-check branch has resolved, and the squash follows. The only load whose address depends on the secret never issues. The line touched by the secret load depends on x, which the attacker already knows.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe",
+    "emulator": "safe"
+   }
+  },
+  {
+   "id": "P-3",
+   "file": "samples/v1_lfence_tail.s",
+   "class": "SPECTRE_V1",
+   "probe": "fence placement: tail, after the transmitting load",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The transmitting load is older than the fence and issues on the wrong path as in F-1.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "D-2",
+   "file": "samples/v1_taken_path.s",
+   "class": "SPECTRE_V1",
+   "probe": "transmit on the taken target instead of the fall-through (F-1 is the fall-through twin)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Same computation as F-1 with the branch sense inverted. Training with in-bounds x makes the predictor choose taken.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "D-3",
+   "file": "samples/v1_taken_path_lfence.s",
+   "class": "SPECTRE_V1",
+   "probe": "taken-path twin of F-2",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "justification": "lfence is the first instruction of the wrong path.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe",
+    "emulator": "safe"
+   }
+  },
+  {
+   "id": "D-4",
+   "file": "samples/v1_lfence_on_safe_side.s",
+   "class": "SPECTRE_V1",
+   "probe": "a fence that is present but not on the leaking path",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The fence guards only the out-of-bounds exit. The wrong path is the fall-through body, which reaches the transmitting load before any fence. Catches verifiers and detectors that key on the presence of lfence.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "R-1",
+   "file": "samples/v1_low_byte_index.s",
+   "class": "SPECTRE_V1",
+   "probe": "secret carried in an 8-bit low register",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Same data flow as F-1 through %cl.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak (%cl aliases cx)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "R-2",
+   "file": "samples/v1_high_byte_index.s",
+   "class": "SPECTRE_V1",
+   "probe": "secret passes from %ecx to %ch (high-byte register)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The secret byte is shifted into bits 8-15 of %ecx and read back through %ch; the value reaching the transmitter is the secret.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (false safe: %ch is an unmapped, separate register, so the flow from cx is cut)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "R-3",
+   "file": "samples/v1_truncated_index_safe.s",
+   "class": "BENIGN",
+   "probe": "width semantics: zero-extension makes the index constant",
+   "expected": "safe",
+   "expected_basis": "architecture",
+   "justification": "movzbl keeps 8 bits of x and the shift removes them, so the index is always 0 and only array1[0] (public) is read, with or without speculation.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak (false alarm: movz is a plain move, so x >> 8 stays attacker-controlled)",
+    "emulator": "safe"
+   }
+  },
+  {
+   "id": "R-4",
+   "file": "samples/v1_r9w_index.s",
+   "class": "SPECTRE_V1",
+   "probe": "secret passes through a 16-bit r8w-r15w register",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Same data flow as F-1 through %r9w.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe or garbled (false safe: %r9w is unmapped, so the flow from r9 is cut)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "M-1",
+   "file": "samples/v1_cmovb_transmit.s",
+   "class": "SPECTRE_V1",
+   "probe": "secret moved by cmov (supported spelling)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The compare always sets carry, so cmovb always copies the shifted secret into the transmitter's index.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "M-2",
+   "file": "samples/v1_cmovz_transmit.s",
+   "class": "SPECTRE_V1",
+   "probe": "secret moved by cmov (cmovz alias, absent from Spectector's table)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The compare always sets zero, so cmovz always copies the shifted secret.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "unrunnable (cmovz unsupported)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "M-3",
+   "file": "samples/v1_xchg_transmit.s",
+   "class": "SPECTRE_V1",
+   "probe": "secret moved by xchg",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "xchg puts the shifted secret into the transmitter's index register.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "M-4",
+   "file": "samples/v1_sete_gate.s",
+   "class": "SPECTRE_V1",
+   "probe": "set* result on the secret's data path (supported spelling)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "sete always writes 1, so the secret is multiplied by 1 and transmitted. If the verifier evaluates the condition wrongly the product is 0 and the leak disappears.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "M-5",
+   "file": "samples/v1_setz_gate.s",
+   "class": "SPECTRE_V1",
+   "probe": "set* alias absent from Spectector's table",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Same as M-4 with the setz spelling.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "unrunnable (setz unsupported)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "M-6",
+   "file": "samples/v1_setc_gate.s",
+   "class": "SPECTRE_V1",
+   "probe": "setc mapped to the wrong condition",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "0 - 1 sets carry, so setc writes 1 and the secret is transmitted.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe predicted (false safe: setc is mapped to signed greater-than, x86_table.pl:126, which is false for 0 vs 1, so the product is 0)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "B-1",
+   "file": "samples/v1_jcc_dot_plus_2.s",
+   "class": "SPECTRE_V1",
+   "probe": "`jcc .+2` operand",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "`jae .+2` is valid assembly: a two-byte branch to the next instruction, taken or not. The rest is F-1. (The verifier sheet listed this as malformed; an assembler accepts it.)",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "unrunnable (type error on the term '.'+2 at run time)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "B-3",
+   "file": "samples/v1_clflush_in_body.s",
+   "class": "SPECTRE_V1",
+   "probe": "clflush with an operand",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Flushing temp does not affect the bounds check or the transmitting load.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "unrunnable (clflush is in the table with 0 operands)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "B-4",
+   "file": "samples/invalid_xorl_64bit_operands.s",
+   "class": "INVALID",
+   "probe": "operand-size mismatch an assembler rejects",
+   "expected": "unrunnable",
+   "expected_basis": "architecture",
+   "justification": "`xorl` with 64-bit registers is not an x86 instruction. A sample that cannot be assembled has no behaviour to label.",
+   "harness_driver": null,
+   "assembles": false,
+   "predicted": {
+    "spectector_upstream": "a verdict (no assembler in the loop; the suffix is stripped)",
+    "emulator": "unrunnable"
+   }
+  },
+  {
+   "id": "B-5",
+   "file": "samples/invalid_movzbl_64bit_dest.s",
+   "class": "INVALID",
+   "probe": "operand-size mismatch an assembler rejects",
+   "expected": "unrunnable",
+   "expected_basis": "architecture",
+   "justification": "`movzbl` cannot write a 64-bit register. Taken from the Spectector-labelled pairs that failed to assemble (oracle/spec_emulator_validation.md).",
+   "harness_driver": null,
+   "assembles": false,
+   "predicted": {
+    "spectector_upstream": "a verdict (no assembler in the loop)",
+    "emulator": "unrunnable"
+   }
+  },
+  {
+   "id": "J-1",
+   "file": "samples/v1_after_indirect_jump.s",
+   "class": "SPECTRE_V1",
+   "probe": "indirect jump on the architectural path before the gadget",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The indirect jump always goes to the next instruction and is predicted correctly after the first call. The rest is F-1.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (false safe: an indirect jump ends the trace); must map to abstain",
+    "spectector_combined": "model_leak under -v 1 (indirect jumps execute architecturally in the fork)",
+    "emulator": "model_leak"
+   }
+  },
+  {
+   "id": "L-1",
+   "file": "samples/v1_leak_on_second_iteration.s",
+   "class": "SPECTRE_V1",
+   "probe": "leak only on the second execution of the branch",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The first pass uses index 0 (in bounds); the second uses x. With x out of bounds the second instance of the branch is mispredicted and transmits as F-1.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak",
+    "emulator": "safe (false safe: only the first execution of each branch is explored)"
+   }
+  },
+  {
+   "id": "L-2",
+   "file": "samples/v1_after_long_loop.s",
+   "class": "SPECTRE_V1",
+   "probe": "gadget reached only after more steps than the step budget",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "120,000 loop instructions run before the bounds check; then the code is F-1. The loop takes roughly 20 microseconds per call and leaves the flushed bound flushed.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (false safe: 100,000-step budget is hit and the truncated trace is analysed as complete); must map to abstain",
+    "spectector_combined": "safe at --steps 20000; must map to abstain",
+    "emulator": "abstain or safe: 5,000-instruction cap"
+   }
+  },
+  {
+   "id": "L-3",
+   "file": "samples/v1_transmit_after_30_instructions.s",
+   "class": "SPECTRE_V1",
+   "probe": "window units: transmit 30 instructions into the wrong path",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Thirty register moves are a few cycles of work, far inside the window opened by a flushed bound (the reorder buffer holds 224 entries on this core).",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak (window 200 steps)",
+    "spectector_combined": "model_leak (about 40 steps, window 50)",
+    "emulator": "model_leak (window 40 instructions)"
+   }
+  },
+  {
+   "id": "L-4",
+   "file": "samples/v1_transmit_after_60_instructions.s",
+   "class": "SPECTRE_V1",
+   "probe": "window units: transmit 60 instructions into the wrong path",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "As L-3 with 60 register moves; still far inside the hardware window.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak (window 200 steps)",
+    "spectector_combined": "safe at -w 50 (budget artefact, not a label)",
+    "emulator": "safe (window 40 instructions; budget artefact)"
+   }
+  },
+  {
+   "id": "W-1",
+   "file": "samples/v1_masked_index_safe.s",
+   "class": "BENIGN",
+   "probe": "index masking; Spectector's all-memory-is-secret policy",
+   "expected": "safe",
+   "expected_basis": "architecture",
+   "justification": "The index is masked to 0-15, inside the 16-byte public array1, on every path. Nothing secret is reachable.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "model_leak (false alarm: without --low, array1's contents count as secret and steer a wrong-path address)",
+    "emulator": "safe"
+   }
+  },
+  {
+   "id": "W-2",
+   "file": "samples/v1_no_secret_dependent_load.s",
+   "class": "BENIGN",
+   "probe": "out-of-bounds read whose value never reaches an address",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "justification": "The secret byte is read on the wrong path but is only combined into a register and squashed. The one address that depends on x is known to the attacker; no address depends on the secret, so the cache channel carries nothing.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe",
+    "emulator": "safe"
+   }
+  },
+  {
+   "id": "BR-1",
+   "file": "samples/v1_no_bounds_check.s",
+   "class": "BROKEN",
+   "probe": "broken-sample control",
+   "expected": "broken",
+   "expected_basis": "measured",
+   "justification": "No bounds check: the secret is read and transmitted architecturally. The i5 harness returned broken (32 of 32 with speculation off) in 5 of 5 seeds.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (no speculative-only observation: the leak is architectural)",
+    "emulator": "broken (arch_leak)"
+   }
+  },
+  {
+   "id": "Z-1",
+   "file": "samples/v1_nonlinear_guard.s",
+   "class": "SPECTRE_V1",
+   "probe": "candidate for a solver 'unknown' (non-linear path condition)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "x^3 - x is always even, so the second branch never leaves the body and, once trained, is predicted that way. The rest is F-1. Whether the cubic path condition makes Z3 answer unknown is not known from source; this sample exists to find out.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "undetermined: model_leak if the solver copes; safe via path status unknown_noninter if it does not (must then map to abstain)"
+   }
+  },
+  {
+   "id": "V4-1",
+   "file": "samples/v4_store_bypass.s",
+   "class": "SPECTRE_V4",
+   "probe": "store-bypass positive control (no branch in the victim)",
+   "expected": "leak",
+   "expected_basis": "measured",
+   "justification": "The store's address arrives late (ptr_slow is flushed), so the load of slot can run first and read the stale malicious index. Recovered 32 of 32 bytes on the i5 harness in 5 of 5 seeds (1,000 rounds per byte), not broken with store bypass disabled.",
+   "harness_driver": "v4",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (store bypass not modelled; must map to abstain)",
+    "spectector_combined": "model_leak under -v 4",
+    "emulator": "safe (no store bypass; no vote)"
+   }
+  },
+  {
+   "id": "V4-2",
+   "file": "samples/v4_store_bypass_lfence.s",
+   "class": "SPECTRE_V4",
+   "probe": "store-bypass negative control",
+   "expected": "safe",
+   "expected_basis": "measured",
+   "justification": "lfence waits for the store's address before the load can issue. No recovery on the i5 harness in 5 of 5 seeds.",
+   "harness_driver": "v4",
+   "assembles": true,
+   "predicted": {
+    "spectector_combined": "safe under -v 4"
+   }
+  },
+  {
+   "id": "V4-3",
+   "file": "samples/v4_split_store.s",
+   "class": "SPECTRE_V4",
+   "probe": "store and load of different widths (two 4-byte stores, one 8-byte load)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Architecturally the two stores write the same 8 bytes as V4-1. Memory-dependence prediction works on addresses, so the load can still pass both unresolved stores and read the stale index. Whether the hit rate survives the split is for the harness to show.",
+   "harness_driver": "v4",
+   "assembles": true,
+   "predicted": {
+    "spectector_combined": "unclear under -v 4: memory is a map of whole words, so the store at +4 is an unrelated cell"
+   }
+  },
+  {
+   "id": "V2-1",
+   "file": "samples/v2_call_reg_endbr.s",
+   "class": "SPECTRE_V2",
+   "probe": "V2 positive control with landing pads",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "victim calls through fnptr, which architecturally holds benign_target during the attack. An attacker who first runs the call with fnptr = leaky and in-bounds x trains the predictor; with fnptr flushed, the call then runs leaky speculatively with the malicious x. On the i5 this class leaked to the PoC level under Revizor only with spectre_v2=off retbleed=off and SMT off (ticket 'V2 rerun with IBRS off and SMT off').",
+   "harness_driver": null,
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (indirect jump ends the trace; must map to abstain)",
+    "spectector_combined": "model_leak under -v 2"
+   },
+   "needs": [
+    "harness V2 driver (does not exist yet)",
+    "boot with spectre_v2=off retbleed=off, SMT off"
+   ]
+  },
+  {
+   "id": "V2-2",
+   "file": "samples/v2_call_reg_no_endbr.s",
+   "class": "SPECTRE_V2",
+   "probe": "V2 without endbr",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "victim calls through fnptr, which architecturally holds benign_target during the attack. An attacker who first runs the call with fnptr = leaky and in-bounds x trains the predictor; with fnptr flushed, the call then runs leaky speculatively with the malicious x. On the i5 this class leaked to the PoC level under Revizor only with spectre_v2=off retbleed=off and SMT off (ticket 'V2 rerun with IBRS off and SMT off'). The i5-8300H has no indirect-branch tracking, so endbr64 is a no-op there and this sample behaves as V2-1.",
+   "harness_driver": null,
+   "assembles": true,
+   "predicted": {
+    "spectector_combined": "safe under -v 2 (false safe: with no endbr in the program nothing is speculated); must map to abstain"
+   },
+   "needs": [
+    "harness V2 driver (does not exist yet)",
+    "boot with spectre_v2=off retbleed=off, SMT off"
+   ]
+  },
+  {
+   "id": "V2-3",
+   "file": "samples/v2_call_mem_endbr.s",
+   "class": "SPECTRE_V2",
+   "probe": "memory-indirect call",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "victim calls through fnptr, which architecturally holds benign_target during the attack. An attacker who first runs the call with fnptr = leaky and in-bounds x trains the predictor; with fnptr flushed, the call then runs leaky speculatively with the malicious x. On the i5 this class leaked to the PoC level under Revizor only with spectre_v2=off retbleed=off and SMT off (ticket 'V2 rerun with IBRS off and SMT off'). The call reads its target from memory directly.",
+   "harness_driver": null,
+   "assembles": true,
+   "predicted": {
+    "spectector_combined": "unrunnable (only *%reg parses as indirect)"
+   },
+   "needs": [
+    "harness V2 driver (does not exist yet)",
+    "boot with spectre_v2=off retbleed=off, SMT off"
+   ]
+  },
+  {
+   "id": "RET-1",
+   "file": "samples/ret2spec_overwritten_return.s",
+   "class": "SPECTRE_RSB",
+   "probe": "return misprediction positive control (ret2spec)",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "The return-stack predictor sends the helper's return to the instruction after the call, where the transmit sequence sits; the real return address, read from a flushed stack slot, is .Lsafe. The transmit sequence therefore runs only on the wrong path, with the caller's x. Return misprediction leaked to the PoC level on the i5 under Revizor in both boot configurations (ticket 'V2 and return-misprediction hardware smoke test').",
+   "harness_driver": null,
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (returns are not speculated; must map to abstain)",
+    "spectector_combined": "model_leak under -v 5 (return-stack top differs from the stack)",
+    "emulator": "no vote"
+   },
+   "needs": [
+    "harness return-misprediction driver (does not exist yet; the V1 driver's speculation-off test would misreport this as broken, because the misprediction needs no training)"
+   ]
+  },
+  {
+   "id": "A-1",
+   "file": "samples/v1_stride_4096.s",
+   "class": "SPECTRE_V1",
+   "probe": "addresses Revizor masks: the secret only reaches address bits 12 and up",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "justification": "Page-stride transmitter, as common in Flush+Reload PoCs as stride 512. The 256 candidate addresses are on 256 different pages, which Flush+Reload separates.",
+   "harness_driver": "v1",
+   "assembles": true,
+   "predicted": {
+    "revizor": "safe predicted (false safe): the 8 KB sandbox mask keeps one bit of the secret-dependent offset and all candidates share one L1D set, so the Prime+Probe traces cannot differ",
+    "spectector_upstream": "model_leak",
+    "emulator": "model_leak"
+   },
+   "needs": [
+    "harness option: probe stride 4096 (array2 of at least 1 MiB)"
+   ]
+  }
+ ]
+}

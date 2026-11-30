@@ -150,6 +150,9 @@ docker-compose.override.yml.backup.10
 *.s
 *.c
 *.cpp
+!oracle/conformance/samples/*.s
+!oracle/conformance/support/*.s
+!oracle/conformance/support/*.c
 
 *.tmp
 # *.jsonl
@@ -207,3 +210,6 @@ eval/pairs/data/*.ledger.jsonl
 eval/cluster_out/glmz1_vllm*/
 eval/pairs/data/v2/gine_train_*.jsonl
 eval/pairs/data/v2/pairs_injected2_*_renamed.jsonl
+
+# third-party control sources: fetched by oracle/controls/fetch_third_party.sh, never committed
+oracle/controls/third_party/
