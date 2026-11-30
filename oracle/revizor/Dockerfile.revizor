@@ -9,7 +9,10 @@ RUN apt-get update && apt-get install -y \
     git python3 python3-pip python3-venv build-essential \
     linux-headers-generic kmod curl \
     && rm -rf /var/lib/apt/lists/*
-RUN git clone --depth 1 https://github.com/microsoft/sca-fuzzer.git /opt/revizor
+# Pin: the commit every i5 label used (oracle/verifier_versions.json). The image
+# built 2026-11-11 from the unpinned tip holds cc9fa2e5 instead; rebuild before use.
+RUN git clone https://github.com/microsoft/sca-fuzzer.git /opt/revizor \
+    && git -C /opt/revizor checkout df67198bf0b6711fb9689b2cc9e97ebfc6379696
 WORKDIR /opt/revizor
 # Unicorn 1.0.3 is required by Revizor's model backend (x86 wheel exists).
 RUN python3 -m pip install --break-system-packages "unicorn==1.0.3" && \

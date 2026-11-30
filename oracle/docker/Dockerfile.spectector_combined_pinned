@@ -54,12 +54,20 @@ RUN set -eux; \
     export PATH=/opt/ciao/build/bin:$PATH CIAOPATH=/root/ciao; \
     ciao get github.com/spectector/spectector; \
     rm -rf /root/ciao/spectector; \
-    git clone --depth 1 https://github.com/XFabian/Spectector-Combined \
-        /root/ciao/spectector; \
+    git clone https://github.com/XFabian/Spectector-Combined /root/ciao/spectector; \
+    git -C /root/ciao/spectector checkout 8d43976ab9c850b8fcf15115ee29017208e1e866; \
     rm -rf /root/ciao/muasm_translator/src; \
     cp -r /root/ciao/spectector/muasm_translator /root/ciao/muasm_translator/src; \
     cd /root/ciao && ciao build; \
     test -x /root/ciao/build/bin/spectector
+
+# `ciao get` cannot take a commit: fail the build if the dependencies drift from
+# the pins (oracle/verifier_versions.json). muasm_translator/src is the fork's
+# copy, so only the bundle's other files are checked against upstream.
+COPY check_bundle_pins.sh /usr/local/bin/check_bundle_pins.sh
+RUN bash /usr/local/bin/check_bundle_pins.sh \
+      concolic=https://github.com/ciao-lang/concolic@2b2914781bdd4f733c90cbaecc2778c5223af76b \
+    && diff -r -q /root/ciao/spectector/muasm_translator /root/ciao/muasm_translator/src
 
 COPY run-spectector /usr/local/bin/run-spectector
 RUN chmod +x /usr/local/bin/run-spectector

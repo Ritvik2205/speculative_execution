@@ -21,7 +21,9 @@ RUN apt-get update && apt-get install -y \
 # register that alias by default.
 RUN update-alternatives --install /usr/bin/python python /usr/bin/python2.7 10
 
-RUN git clone --depth 1 https://github.com/mjyan0720/InvisiSpec-1.0.git /opt/InvisiSpec
+# Pin: oracle/verifier_versions.json (the commit in the 2026-07-29 image; also upstream's last).
+RUN git clone https://github.com/mjyan0720/InvisiSpec-1.0.git /opt/InvisiSpec \
+    && git -C /opt/InvisiSpec checkout 1c157bb0f6ec5e562b6255beb8bab9fcccab9d8c
 WORKDIR /opt/InvisiSpec
 
 # Root cause (found by patching SCons to reveal the real traceback, since it

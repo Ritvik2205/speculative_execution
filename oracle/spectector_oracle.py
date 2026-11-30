@@ -136,13 +136,14 @@ def parse_spectector_json(text):
     }
 
 
-def build_spec_record(row, status_json, gem5_version="spectector-master"):
+def build_spec_record(row, status_json, gem5_version="spectector-master", verifier_version=""):
     """Build a LeakRecord from gadget row and Spectector status JSON.
 
     Args:
         row: dict with gadget_id, vuln_class, adjudicable
         status_json: dict from parse_spectector_json
-        gem5_version: gem5 version string (default "spectector-master")
+        gem5_version: legacy free-text version string (default "spectector-master")
+        verifier_version: pinned version (oracle/verifier_version.version_string)
 
     Returns:
         LeakRecord with fields populated according to spec
@@ -175,10 +176,11 @@ def build_spec_record(row, status_json, gem5_version="spectector-master"):
         status="ok",
         gem5_version=gem5_version,
         member_files=[],
+        verifier_version=verifier_version,
     )
 
 
-def _unrunnable(row):
+def _unrunnable(row, verifier_version=""):
     """Build the LeakRecord for a gadget Spectector did not adjudicate.
 
     Covers: docker/compile failures, missing output, timeouts, unexpected
@@ -202,6 +204,7 @@ def _unrunnable(row):
         status="unrunnable",
         gem5_version="spectector-master",
         member_files=[],
+        verifier_version=verifier_version,
     )
 
 
@@ -237,6 +240,9 @@ def run_spec_gadget(row, repo_root, versions=None, image=None,
     """
     if versions and image is None:
         image = _DOCKER_IMAGE_COMBINED
+    from oracle.verifier_version import version_string
+    _vname = "spectector_combined" if image == _DOCKER_IMAGE_COMBINED else "spectector"
+    ver = version_string(_vname, image_tag=image or _DOCKER_IMAGE)
     gadget_id = row["gadget_id"]
     rel_path = row["path"]  # relative path to victim .c file
 
@@ -337,13 +343,13 @@ def run_spec_gadget(row, repo_root, versions=None, image=None,
             # failures (UNRUNNABLE otherwise hides which). Behaviour unchanged.
             logging.warning("UNRUNNABLE[%s] reason=compile_or_run rc=%d stderr_tail=%r",
                             gadget_id, result.returncode, (result.stderr or "")[-400:])
-            return _unrunnable(row)
+            return _unrunnable(row, ver)
 
         # Read JSON output (written under oracle/build/ inside the mounted repo)
         json_path = Path(repo_root) / "oracle" / "build" / f"{gadget_id}.json"
         if not json_path.exists():
             logging.warning("UNRUNNABLE[%s] reason=no_json", gadget_id)
-            return _unrunnable(row)
+            return _unrunnable(row, ver)
 
         # Parse JSON and build record
         with open(json_path) as f:
@@ -381,16 +387,16 @@ def run_spec_gadget(row, repo_root, versions=None, image=None,
                 mnem = set(re.findall(r"unsupported_ins\(\s*([a-z][a-z0-9]*)", _blob))
                 diag_out["would_be_status"] = status
                 diag_out["uns_mnemonics"] = sorted(mnem)
-            return _unrunnable(row)
+            return _unrunnable(row, ver)
 
-        return build_spec_record(row, status_json)
+        return build_spec_record(row, status_json, verifier_version=ver)
 
     except subprocess.TimeoutExpired:
         logging.warning("UNRUNNABLE[%s] reason=timeout", gadget_id)
-        return _unrunnable(row)
+        return _unrunnable(row, ver)
     except Exception as e:
         # Other errors (docker failures, malformed JSON, I/O errors, ...).
         # Log so failures are visible instead of silently swallowed, but
         # never let one bad gadget crash the batch.
         logging.warning("run_spec_gadget failed for %s: %s", row.get("gadget_id"), e)
-        return _unrunnable(row)
+        return _unrunnable(row, ver)

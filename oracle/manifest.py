@@ -18,6 +18,10 @@ class LeakRecord:
     status: str             # ok | unrunnable | build_failed
     gem5_version: str
     member_files: list      # asm_code/*.s stems this program covers
+    # pinned verifier version (oracle/verifier_version.version_string); "" on
+    # records written before 2026-11-30. Audit verdicts count only when
+    # oracle.verifier_version.counts_for_audit() accepts it.
+    verifier_version: str = ""
 
 def write_manifest(records, path):
     with open(path, "w") as f:
@@ -33,5 +37,5 @@ def read_manifest(path):
             if not line:
                 continue
             d = json.loads(line)
-            out.append(LeakRecord(**{k: d[k] for k in names}))
+            out.append(LeakRecord(**{k: d[k] for k in names if k in d}))
     return out

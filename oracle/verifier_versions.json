@@ -1,0 +1,131 @@
+{
+ "schema": "One entry per verifier. `image` is the pin a verdict cites: a content digest, not a tag. `components` are the source commits inside that image, identified on 2026-11-30 by matching every file in the image against the upstream history (sha256 per file, 0 mismatches unless stated). `recovered_for_existing_labels` says how well the version behind labels made before 2026-11-30 is known.",
+ "recorded": "2026-11-30",
+ "verifiers": {
+  "spectector": {
+   "image": "ghcr.io/ritvik2205/specdiscover-spectector@sha256:68fcf2433080958a334473bad2b004a440c6cce0935795ab01404977ab83307e",
+   "local_tag": "specdiscover-spectector:pinned",
+   "image_created": "2026-09-16T00:53:02+01:00",
+   "dockerfile": "oracle/docker/Dockerfile.spectector",
+   "components": {
+    "spectector": {
+     "repo": "https://github.com/spectector/spectector",
+     "commit": "839bec7d96cd5b3387377cb42d26eb8ad55ecd4c",
+     "files_matched": "36/36"
+    },
+    "muasm_translator": {
+     "repo": "https://github.com/spectector/muasm_translator",
+     "commit": "d895fe4d21f3c19458640d76ec6e1ffd25ea6111",
+     "files_matched": "12/12"
+    },
+    "concolic": {
+     "repo": "https://github.com/ciao-lang/concolic",
+     "commit": "2b2914781bdd4f733c90cbaecc2778c5223af76b",
+     "files_matched": "10/10",
+     "note": "tree identical to master head a8f5084 (2019-04-17): 2b29147 on branch newsmt is a snapshot commit and its revert on top of it. Pinned as 2b29147 because that is the commit whose tree was matched; either commit gives the same files."
+    },
+    "ciao": {
+     "repo": "https://github.com/ciao-lang/ciao",
+     "commit": "fdff410cf2b7f2b85baff97485a2db5522d785f3",
+     "tag": "v1.25.0-m1",
+     "files_matched": "git checkout in image"
+    },
+    "z3": {
+     "repo": "https://github.com/Z3Prover/z3",
+     "commit": "d6df51951f4cdc95f0dfd3b1297d04a465d8f2ca",
+     "tag": "z3-4.8.4",
+     "files_matched": "git checkout in image"
+    }
+   },
+   "recovered_for_existing_labels": "inferred, strong: labels from 2026-07-29 to 2026-09-15 came from earlier builds of the same Dockerfile, whose images were not kept. Every upstream source it fetches has not moved since (spectector 2019-06-02, muasm_translator 2020-12-23, concolic newsmt 2019-07-31, Ciao master = v1.25.0-m1 of 2025-06-21), so those builds should hold the same sources. Labels from 2026-09-16 on: this digest, if run from the local tag or the ghcr pull."
+  },
+  "spectector_combined": {
+   "image": "ghcr.io/ritvik2205/specdiscover-spectector-combined@sha256:018526d9c3ebc209e3092ca93bf9725ba3cb04180ece82e15d50fbcc83d5860b",
+   "local_tag": "specdiscover-spectector-combined:pinned",
+   "image_created": "2026-10-09T17:02:58+01:00",
+   "dockerfile": "oracle/docker/Dockerfile.spectector_combined_pinned",
+   "components": {
+    "spectector_combined": {
+     "repo": "https://github.com/XFabian/Spectector-Combined",
+     "commit": "8d43976ab9c850b8fcf15115ee29017208e1e866",
+     "files_matched": "199/199"
+    },
+    "muasm_translator": {
+     "repo": "https://github.com/spectector/muasm_translator",
+     "commit": "d895fe4d21f3c19458640d76ec6e1ffd25ea6111",
+     "files_matched": "9/13",
+     "note": "src/ replaced by the fork's muasm_translator/ directory at 8d43976 (8/8 files identical), as the fork's README requires"
+    },
+    "concolic": {
+     "repo": "https://github.com/ciao-lang/concolic",
+     "commit": "2b2914781bdd4f733c90cbaecc2778c5223af76b",
+     "files_matched": "10/10",
+     "note": "tree identical to master head a8f5084 (2019-04-17): 2b29147 on branch newsmt is a snapshot commit and its revert on top of it. Pinned as 2b29147 because that is the commit whose tree was matched; either commit gives the same files."
+    },
+    "ciao": {
+     "repo": "https://github.com/ciao-lang/ciao",
+     "commit": "caa86ba1fb177e8cfda95c99f7370464a057ca85",
+     "tag": "v1.22.0-m1",
+     "files_matched": "git checkout in image"
+    },
+    "z3": {
+     "repo": "https://github.com/Z3Prover/z3",
+     "commit": "d6df51951f4cdc95f0dfd3b1297d04a465d8f2ca",
+     "tag": "z3-4.8.4",
+     "files_matched": "git checkout in image"
+    }
+   },
+   "recovered_for_existing_labels": "the image was built 2026-10-09, before the first working V2 runs (2026-10-10 on); the fork has 8 commits and its head has been 8d43976 since 2024-02-27, so all combined-fork labels used these sources. Which .sif the cluster runs used was not checked (cluster not reachable from this session)."
+  },
+  "invisispec": {
+   "image": "specdiscover-invisispec@sha256:d9edde2d3a9a9639124b277d5bf5a2c7ada711d7e0ec7422954a7313cb8d8ad8",
+   "local_tag": "specdiscover-invisispec:pinned",
+   "image_created": "2026-07-29T15:10:26+01:00",
+   "image_arch": "arm64",
+   "dockerfile": "oracle/docker/Dockerfile.invisispec",
+   "components": {
+    "invisispec": {
+     "repo": "https://github.com/mjyan0720/InvisiSpec-1.0",
+     "commit": "1c157bb0f6ec5e562b6255beb8bab9fcccab9d8c",
+     "files_matched": "git checkout in image; working tree carries our python2 print/except patches (Dockerfile)"
+    }
+   },
+   "recovered_for_existing_labels": "one image, built 2026-07-29, never pushed to a registry; the InvisiSpec repository's last commit is 2019-09-08. The image is the only copy: it exists on this Mac only."
+  },
+  "revizor": {
+   "image": null,
+   "host": "i5-8300H (ritvik-asus-linux), native venv ~/sca-fuzzer/venv",
+   "components": {
+    "revizor": {
+     "repo": "https://github.com/microsoft/sca-fuzzer",
+     "commit": "df67198bf0b6711fb9689b2cc9e97ebfc6379696",
+     "version": "2.0.0",
+     "files_matched": "git checkout, clean"
+    },
+    "unicorn": {
+     "version": "1.0.3"
+    },
+    "isa_spec": {
+     "path": "~/sca-fuzzer/base_x86.json",
+     "sha256": "10f74cb9048fbf83447221d4f590b9a4a5e6ce1caa22dd4ae948d93a23e02303",
+     "written": "2026-08-11T07:43:25+01:00"
+    },
+    "executor_module": {
+     "note": "rebuilt for the running kernel after each reboot; the .ko built 2026-11-30 for 7.0.0-44 has sha256 7a802710a61193009f2707b8debb3e7ce30ea9466ce415f4581056f42c1dc357"
+    }
+   },
+   "recovered_for_existing_labels": "confirmed: the checkout's reflog has one entry, the clone at df67198 on 2026-08-11 07:36, and it has never moved; the venv's rvzr dates from 07:37 that day; no other Revizor checkout exists on the i5. Every i5 Revizor run (first campaign 2026-08-11 07:53) used df67198. Kernel and microcode of earlier runs were not recorded.",
+   "unused_image": "revizor:pinned (local, sha256:21b361e2..., built 2026-11-11) holds cc9fa2e5 (2026-10-30), not df67198. No label came from it."
+  },
+  "speculative_emulator": {
+   "image": null,
+   "components": {
+    "emulator": {
+     "repo": "this repository",
+     "commit": "the commit the run used; in-repo code"
+    }
+   },
+   "recovered_for_existing_labels": "per-run: the repository commit at run time."
+  }
+ }
+}

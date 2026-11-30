@@ -9,7 +9,9 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Ciao Prolog (local-install; empty stdin accepts defaults)
-RUN cd /opt && git clone --depth 1 https://github.com/ciao-lang/ciao \
+# Source pins: oracle/verifier_versions.json (identified in the 2026-09-16 image).
+ARG CIAO_COMMIT=fdff410cf2b7f2b85baff97485a2db5522d785f3
+RUN cd /opt && git clone https://github.com/ciao-lang/ciao && git -C ciao checkout "${CIAO_COMMIT}" \
     && cd ciao && printf '\n\n\n\n' | ./ciao-boot.sh local-install
 ENV CIAOPATH=/root/ciao
 
@@ -26,6 +28,13 @@ RUN cd /opt && git clone --depth 1 --branch z3-4.8.4 https://github.com/Z3Prover
     && cd z3 && mkdir build && cd build \
     && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j4 \
     && cp z3 /usr/local/bin/z3
+
+# `ciao get` cannot take a commit: fail the build if it fetched anything but the pins.
+COPY check_bundle_pins.sh /usr/local/bin/check_bundle_pins.sh
+RUN bash /usr/local/bin/check_bundle_pins.sh \
+      spectector=https://github.com/spectector/spectector@839bec7d96cd5b3387377cb42d26eb8ad55ecd4c \
+      muasm_translator=https://github.com/spectector/muasm_translator@d895fe4d21f3c19458640d76ec6e1ffd25ea6111 \
+      concolic=https://github.com/ciao-lang/concolic@2b2914781bdd4f733c90cbaecc2778c5223af76b
 
 COPY run-spectector /usr/local/bin/run-spectector
 RUN chmod +x /usr/local/bin/run-spectector
