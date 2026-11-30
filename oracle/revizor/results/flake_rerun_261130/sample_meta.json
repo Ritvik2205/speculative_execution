@@ -1,0 +1,68 @@
+{
+ "seed": 20261130,
+ "quota": {
+  "vulnerable": 25,
+  "mitigated": 25,
+  "split": 15,
+  "not_run": 10,
+  "cf_nonleak_extra": 8,
+  "error": 4
+ },
+ "smt_off_quota": {
+  "vulnerable": 8,
+  "mitigated": 8,
+  "split": 8
+ },
+ "reps": {
+  "smt_on": 10,
+  "smt_off": 5
+ },
+ "population_cells": 5432,
+ "sampled_cells": 336,
+ "smt_off_cells": 96,
+ "population_by_class_prior": {
+  "L1TF/error": 12,
+  "L1TF/mitigated": 672,
+  "L1TF/not_run": 35,
+  "L1TF/split": 14,
+  "L1TF/vulnerable": 926,
+  "MDS/mitigated": 450,
+  "MDS/not_run": 69,
+  "MDS/split": 16,
+  "MDS/vulnerable": 506,
+  "SPECTRE_V1/error": 1,
+  "SPECTRE_V1/mitigated": 486,
+  "SPECTRE_V1/not_run": 239,
+  "SPECTRE_V1/split": 100,
+  "SPECTRE_V1/vulnerable": 857,
+  "SPECTRE_V4/mitigated": 537,
+  "SPECTRE_V4/not_run": 26,
+  "SPECTRE_V4/split": 21,
+  "SPECTRE_V4/vulnerable": 465
+ },
+ "sampled_by_class_stratum": {
+  "L1TF/cf_nonleak_extra": 8,
+  "L1TF/error": 4,
+  "L1TF/mitigated": 25,
+  "L1TF/not_run": 10,
+  "L1TF/split": 14,
+  "L1TF/vulnerable": 25,
+  "MDS/cf_nonleak_extra": 8,
+  "MDS/mitigated": 25,
+  "MDS/not_run": 10,
+  "MDS/split": 15,
+  "MDS/vulnerable": 25,
+  "SPECTRE_V1/cf_nonleak_extra": 8,
+  "SPECTRE_V1/error": 1,
+  "SPECTRE_V1/mitigated": 25,
+  "SPECTRE_V1/not_run": 10,
+  "SPECTRE_V1/split": 15,
+  "SPECTRE_V1/vulnerable": 25,
+  "SPECTRE_V4/cf_nonleak_extra": 8,
+  "SPECTRE_V4/mitigated": 25,
+  "SPECTRE_V4/not_run": 10,
+  "SPECTRE_V4/split": 15,
+  "SPECTRE_V4/vulnerable": 25
+ },
+ "src_dirs_to_copy": 188
+}
