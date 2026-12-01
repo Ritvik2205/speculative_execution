@@ -22,7 +22,7 @@ def test_version_string_checks_the_image_that_runs():
     assert vv.version_string("spectector", runtime="docker", image_id=d) == f"spectector@{d}"
     other = "sha256:" + "0" * 64
     assert vv.version_string("spectector", runtime="docker", image_id=other).startswith("unpinned:")
-    assert vv.version_string("spectector", runtime="apptainer").startswith("unverified:")
+    assert vv.version_string("spectector", runtime="apptainer", sif_path="/nonexistent.sif").startswith("unverified:")
     assert vv.version_string("spectector", image_tag="my-test-image:dev").startswith("unpinned:")
     assert vv.counts_for_audit(f"spectector@{d}")
     for bad in ("", "unpinned:x", "unverified:x", "spectector-master"[:0]):
@@ -46,3 +46,16 @@ def test_old_manifests_without_version_still_read(tmp_path):
     assert "verifier_version" not in text
     p.write_text(text)
     assert read_manifest(p)[0].verifier_version == ""
+
+
+def test_sif_counts_only_when_its_sha256_was_checked(tmp_path, monkeypatch):
+    sif = tmp_path / "s.sif"
+    sif.write_bytes(b"not really a sif")
+    vv.file_sha256.cache_clear()
+    h = vv.file_sha256(str(sif))
+    assert vv.version_string("spectector", runtime="apptainer", sif_path=str(sif)).startswith("unverified:")
+    pins = {k: dict(v) for k, v in vv.pins().items()}
+    pins["spectector"]["verified_sifs"] = [{"sha256": h}]
+    monkeypatch.setattr(vv, "pins", lambda: pins)
+    d = vv.pinned_digest("spectector")
+    assert vv.version_string("spectector", runtime="apptainer", sif_path=str(sif)) == f"spectector@{d}"

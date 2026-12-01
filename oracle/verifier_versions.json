@@ -1,5 +1,5 @@
 {
- "schema": "One entry per verifier. `image` is the pin a verdict cites: a content digest, not a tag. `components` are the source commits inside that image, identified on 2026-11-30 by matching every file in the image against the upstream history (sha256 per file, 0 mismatches unless stated). `recovered_for_existing_labels` says how well the version behind labels made before 2026-11-30 is known.",
+ "schema": "One entry per verifier. `image` is the pin a verdict cites: a content digest, not a tag. `components` are the source commits inside that image, identified on 2026-11-30 by matching every file in the image against the upstream history (sha256 per file, 0 mismatches unless stated). `recovered_for_existing_labels` says how well the version behind labels made before 2026-11-30 is known. `verified_sifs`: Apptainer .sif files whose contents were checked against the pinned image; a cluster verdict counts only if its .sif has one of these sha256.",
  "recorded": "2026-11-30",
  "verifiers": {
   "spectector": {
@@ -37,7 +37,18 @@
      "files_matched": "git checkout in image"
     }
    },
-   "recovered_for_existing_labels": "inferred, strong: labels from 2026-07-29 to 2026-09-15 came from earlier builds of the same Dockerfile, whose images were not kept. Every upstream source it fetches has not moved since (spectector 2019-06-02, muasm_translator 2020-12-23, concolic newsmt 2019-07-31, Ciao master = v1.25.0-m1 of 2025-06-21), so those builds should hold the same sources. Labels from 2026-09-16 on: this digest, if run from the local tag or the ghcr pull."
+   "recovered_for_existing_labels": "inferred, strong: labels from 2026-07-29 to 2026-09-15 came from earlier builds of the same Dockerfile, whose images were not kept. Every upstream source it fetches has not moved since (spectector 2019-06-02, muasm_translator 2020-12-23, concolic newsmt 2019-07-31, Ciao master = v1.25.0-m1 of 2025-06-21), so those builds should hold the same sources. Labels from 2026-09-16 on: this digest, if run from the local tag or the ghcr pull. Cluster: both spectector.sif files (one build, 2026-10-16) hold the pinned sources; cluster Spectector runs before 2026-10-16 used earlier pulls of the same ghcr tag, which were not kept.",
+   "verified_sifs": [
+    {
+     "sha256": "864f8a5d33be2403d4f8816a248adeef93bed9af50620959ff0de01c5a1d766d",
+     "paths": [
+      "~/spectector.sif (2026-10-17)",
+      "~/speculative_execution/oracle/apptainer/spectector.sif (2026-10-26)"
+     ],
+     "built": "2026-10-16 from ghcr.io/ritvik2205/specdiscover-spectector:pinned",
+     "checked": "2026-12-01, Slurm jobs 3764383 and 3764394 (oracle/apptainer/sif_checks/): every bundle source file, Ciao commit, Z3 version and all 16 built binaries (Ciao, spectector, z3, run-spectector) equal the pinned image"
+    }
+   ]
   },
   "spectector_combined": {
    "image": "ghcr.io/ritvik2205/specdiscover-spectector-combined@sha256:018526d9c3ebc209e3092ca93bf9725ba3cb04180ece82e15d50fbcc83d5860b",
@@ -75,7 +86,25 @@
      "files_matched": "git checkout in image"
     }
    },
-   "recovered_for_existing_labels": "the image was built 2026-10-09, before the first working V2 runs (2026-10-10 on); the fork has 8 commits and its head has been 8d43976 since 2024-02-27, so all combined-fork labels used these sources. Which .sif the cluster runs used was not checked (cluster not reachable from this session)."
+   "recovered_for_existing_labels": "the image was built 2026-10-09, before the first working V2 run (2026-10-10 on); the fork has 8 commits and its head has been 8d43976 since 2024-02-27. Both combined .sif files on the cluster (pulled 2026-10-09 and 2026-10-10) hold the same sources as the pinned image (checked 2026-12-01), so the cluster V2 labels used these sources.",
+   "verified_sifs": [
+    {
+     "sha256": "2eb930d68451a8f6f612230acfb3d70413bba6270c9a12c8423412b68a3e9baf",
+     "paths": [
+      "~/spectector-combined.sif (2026-10-11)"
+     ],
+     "built": "2026-10-10 from ghcr.io/ritvik2205/specdiscover-spectector-combined:pinned",
+     "checked": "2026-12-01, Slurm jobs 3764383 and 3764394 (oracle/apptainer/sif_checks/): every bundle source file, Ciao commit, Z3 version and all 16 built binaries (Ciao, spectector, z3, run-spectector) equal the pinned image"
+    },
+    {
+     "sha256": "e78705dd4ab41f9bbfddd24d440ad2bce92654abd72e6e81abe149f829850779",
+     "paths": [
+      "~/speculative_execution/oracle/apptainer/spectector-combined.sif (2026-10-09)"
+     ],
+     "built": "2026-10-09 from ghcr.io/ritvik2205/specdiscover-spectector-combined:pinned",
+     "checked": "2026-12-01, Slurm jobs 3764383 and 3764394 (oracle/apptainer/sif_checks/): every bundle source file, Ciao commit, Z3 version and all 16 built binaries (Ciao, spectector, z3, run-spectector) equal the pinned image"
+    }
+   ]
   },
   "invisispec": {
    "image": "specdiscover-invisispec@sha256:d9edde2d3a9a9639124b277d5bf5a2c7ada711d7e0ec7422954a7313cb8d8ad8",

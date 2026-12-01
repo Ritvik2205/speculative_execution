@@ -1,0 +1,118 @@
+{
+ "/home/s2473583/spectector.sif": {
+  "sha256": "864f8a5d33be2403d4f8816a248adeef93bed9af50620959ff0de01c5a1d766d",
+  "mtime": "2026-10-17 14:36:08.000000000 +0100",
+  "ciao_commit": "fdff410cf2b7f2b85baff97485a2db5522d785f3",
+  "z3": "Z3 version 4.8.4 - 64 bit",
+  "matches_pinned_image": "spectector",
+  "detail": {
+   "spectector": {
+    "files": 58,
+    "differing_files": 0,
+    "first_diffs": [],
+    "ciao_match": true,
+    "z3_match": true
+   },
+   "spectector_combined": {
+    "files": 58,
+    "differing_files": 221,
+    "first_diffs": [
+     "muasm_translator/src/README.md",
+     "muasm_translator/src/gas_parser.pl",
+     "muasm_translator/src/x86_table.pl",
+     "muasm_translator/src/x86_to_muasm.pl",
+     "spectector/.gitignore"
+    ],
+    "ciao_match": false,
+    "z3_match": true
+   }
+  }
+ },
+ "/home/s2473583/spectector-combined.sif": {
+  "sha256": "2eb930d68451a8f6f612230acfb3d70413bba6270c9a12c8423412b68a3e9baf",
+  "mtime": "2026-10-11 13:44:44.000000000 +0100",
+  "ciao_commit": "caa86ba1fb177e8cfda95c99f7370464a057ca85",
+  "z3": "Z3 version 4.8.4 - 64 bit",
+  "matches_pinned_image": "spectector_combined",
+  "detail": {
+   "spectector": {
+    "files": 222,
+    "differing_files": 221,
+    "first_diffs": [
+     "muasm_translator/src/README.md",
+     "muasm_translator/src/gas_parser.pl",
+     "muasm_translator/src/x86_table.pl",
+     "muasm_translator/src/x86_to_muasm.pl",
+     "spectector/.gitignore"
+    ],
+    "ciao_match": false,
+    "z3_match": true
+   },
+   "spectector_combined": {
+    "files": 222,
+    "differing_files": 0,
+    "first_diffs": [],
+    "ciao_match": true,
+    "z3_match": true
+   }
+  }
+ },
+ "/home/s2473583/speculative_execution/oracle/apptainer/spectector.sif": {
+  "sha256": "864f8a5d33be2403d4f8816a248adeef93bed9af50620959ff0de01c5a1d766d",
+  "mtime": "2026-10-26 18:10:40.000000000 +0000",
+  "ciao_commit": "fdff410cf2b7f2b85baff97485a2db5522d785f3",
+  "z3": "Z3 version 4.8.4 - 64 bit",
+  "matches_pinned_image": "spectector",
+  "detail": {
+   "spectector": {
+    "files": 58,
+    "differing_files": 0,
+    "first_diffs": [],
+    "ciao_match": true,
+    "z3_match": true
+   },
+   "spectector_combined": {
+    "files": 58,
+    "differing_files": 221,
+    "first_diffs": [
+     "muasm_translator/src/README.md",
+     "muasm_translator/src/gas_parser.pl",
+     "muasm_translator/src/x86_table.pl",
+     "muasm_translator/src/x86_to_muasm.pl",
+     "spectector/.gitignore"
+    ],
+    "ciao_match": false,
+    "z3_match": true
+   }
+  }
+ },
+ "/home/s2473583/speculative_execution/oracle/apptainer/spectector-combined.sif": {
+  "sha256": "e78705dd4ab41f9bbfddd24d440ad2bce92654abd72e6e81abe149f829850779",
+  "mtime": "2026-10-09 18:06:05.000000000 +0100",
+  "ciao_commit": "caa86ba1fb177e8cfda95c99f7370464a057ca85",
+  "z3": "Z3 version 4.8.4 - 64 bit",
+  "matches_pinned_image": "spectector_combined",
+  "detail": {
+   "spectector": {
+    "files": 222,
+    "differing_files": 221,
+    "first_diffs": [
+     "muasm_translator/src/README.md",
+     "muasm_translator/src/gas_parser.pl",
+     "muasm_translator/src/x86_table.pl",
+     "muasm_translator/src/x86_to_muasm.pl",
+     "spectector/.gitignore"
+    ],
+    "ciao_match": false,
+    "z3_match": true
+   },
+   "spectector_combined": {
+    "files": 222,
+    "differing_files": 0,
+    "first_diffs": [],
+    "ciao_match": true,
+    "z3_match": true
+   }
+  }
+ }
+}

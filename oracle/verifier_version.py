@@ -38,6 +38,22 @@ def local_image_id(tag: str) -> str | None:
     return r.stdout.strip() or None if r.returncode == 0 else None
 
 
+@functools.lru_cache(maxsize=None)
+def file_sha256(path: str) -> str | None:
+    import hashlib
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+SIF_ENV = {"spectector": "SPECEXEC_SPECTECTOR_SIF", "spectector_combined": "SPECEXEC_SPECTECTOR_COMBINED_SIF"}
+
+
 def host_version_string(name: str, commit: str | None) -> str:
     """For a verifier run from a host checkout (Revizor on the i5): `<name>@<commit>`
     when the checkout's commit (recorded at run time) equals the pin."""
@@ -48,12 +64,12 @@ def host_version_string(name: str, commit: str | None) -> str:
 
 
 def version_string(name: str, runtime: str | None = None, image_id: str | None = None,
-                   image_tag: str | None = None) -> str:
+                   image_tag: str | None = None, sif_path: str | None = None) -> str:
     """`<name>@<digest>` when the image that runs is the pinned one.
 
     runtime: "docker" (default from SPECEXEC_CONTAINER_RUNTIME) checks the local
     tag's image id against the pin. Apptainer runs a .sif whose digest is not
-    checked here, so the string is marked unverified. image_tag: the tag the
+    checked against `verified_sifs` (sha256); others are marked unverified. image_tag: the tag the
     caller actually runs, when it is not the pinned local tag.
     """
     pin = pins()[name]
@@ -64,7 +80,13 @@ def version_string(name: str, runtime: str | None = None, image_id: str | None =
         return f"unpinned:{name}:{image_tag}"
     runtime = (runtime or os.environ.get("SPECEXEC_CONTAINER_RUNTIME", "docker")).lower()
     if runtime != "docker":
-        return f"unverified:{name}@{digest}:{runtime}"
+        # A .sif counts only if its sha256 is one whose sources were checked
+        # against the pinned image (pins[name]["verified_sifs"]).
+        sif = sif_path or os.environ.get(SIF_ENV.get(name, ""), "")
+        got = file_sha256(sif) if sif else None
+        if got and got in {v["sha256"] for v in pin.get("verified_sifs", [])}:
+            return f"{name}@{digest}"
+        return f"unverified:{name}@{digest}:{runtime}:{got or 'sif-unreadable'}"
     got = image_id if image_id is not None else local_image_id(pin["local_tag"])
     if got == digest:
         return f"{name}@{digest}"
