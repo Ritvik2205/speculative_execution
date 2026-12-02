@@ -1,0 +1,90 @@
+[
+ {
+  "group": "violation-260918-181906",
+  "class": "spectre_v1",
+  "members": [
+   29,
+   129
+  ],
+  "k": 29,
+  "n_inputs": 200,
+  "n_cond_branches_arch": 1,
+  "n_candidates": 1025,
+  "candidate_outcomes": {
+   "no_wrong_path_dependence": 1023,
+   "ok": 2
+  },
+  "qualifying_words": [
+   [
+    "sandbox+0xed0",
+    60
+   ],
+   [
+    "sandbox+0xcb0",
+    2
+   ]
+  ],
+  "secret_word": {
+   "kind": "mem",
+   "idx": 474,
+   "name": "sandbox+0xed0",
+   "flip": 0,
+   "access": 0,
+   "access_kind": "r",
+   "reach_scorable": 60
+  },
+  "variants": {
+   "fence_all": {
+    "tag": "spectre_v1_violation-260918-181906_fence_all",
+    "static_excluded": [
+     0,
+     3,
+     56,
+     59
+    ],
+    "plantable_sets": 60,
+    "emulator_predicts_recovery": true
+   },
+   "original": {
+    "tag": "spectre_v1_violation-260918-181906_original",
+    "static_excluded": [
+     0,
+     3,
+     56,
+     59
+    ],
+    "plantable_sets": 60,
+    "emulator_predicts_recovery": true
+   },
+   "twin": {
+    "tag": "spectre_v1_violation-260918-181906_twin",
+    "static_excluded": [
+     0,
+     3,
+     56,
+     59
+    ],
+    "plantable_sets": 60,
+    "emulator_predicts_recovery": true
+   }
+  },
+  "verdict": "wrappable"
+ },
+ {
+  "group": "violation-260918-123049",
+  "class": "spectre_v4",
+  "members": [
+   21,
+   121
+  ],
+  "k": 21,
+  "n_inputs": 200,
+  "n_cond_branches_arch": 0,
+  "n_candidates": 1011,
+  "candidate_outcomes": {
+   "no_wrong_path_dependence": 1011
+  },
+  "qualifying_words": [],
+  "verdict": "not_wrappable_no_speculative_secret"
+ }
+]

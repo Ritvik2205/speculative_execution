@@ -1,0 +1,4 @@
+bin/
+out/
+samples/
+__pycache__/
