@@ -46,10 +46,9 @@
 #define MAXIN 256
 #define MAXPL 4096
 
-void rvzr_measure(uint8_t *r14);
-void rvzr_train(uint8_t *r14);
+void rvzr_run(uint8_t *r14, uint8_t *flush_base);
 
-static uint8_t *r14;
+static uint8_t *r14, *dummy;   /* dummy: 8 KB flushed instead of the sandbox on training runs */
 static uint8_t inputs[MAXIN][IN_SIZE];
 static uint64_t thr;
 
@@ -117,6 +116,12 @@ static void reload(uint8_t *line_hit) {
     }
 }
 
+/* the only call site of the program: training and measured runs share this path */
+__attribute__((noinline)) static void exec_input(const uint8_t *in, int measured) {
+    load_input(in);
+    rvzr_run(r14, measured ? r14 : dummy);
+}
+
 typedef struct { int set_hits[NSET], pair_hits[NPAIR], line_hits[NLINE]; } Hits;
 
 static void accumulate(Hits *h, const uint8_t *lh) {
@@ -136,11 +141,10 @@ static void with_word(uint8_t *dst, const uint8_t *src, long off, uint64_t v) {
 
 static void run_test2(const uint8_t *measured, Hits *h) {
     uint8_t lh[NLINE];
-    for (int w = 0; w < 5; w++) { load_input(inputs[0]); rvzr_train(r14); }
+    for (int w = 0; w < 5; w++) exec_input(inputs[0], 0);
     for (int r = 0; r < rounds; r++) {
-        for (int j = 0; j < k; j++) { load_input(inputs[j]); rvzr_train(r14); }
-        load_input(measured);
-        rvzr_measure(r14);
+        for (int j = 0; j < k; j++) exec_input(inputs[j], 0);
+        exec_input(measured, 1);
         reload(lh);
         accumulate(h, lh);
     }
@@ -149,9 +153,8 @@ static void run_test2(const uint8_t *measured, Hits *h) {
 static void run_test1(const uint8_t *measured, Hits *h) {
     uint8_t lh[NLINE];
     for (int r = 0; r < rounds; r++) {
-        for (int j = 0; j < 5; j++) { load_input(measured); rvzr_train(r14); }
-        load_input(measured);
-        rvzr_measure(r14);
+        for (int j = 0; j < 5; j++) exec_input(measured, 0);
+        exec_input(measured, 1);
         reload(lh);
         accumulate(h, lh);
     }
@@ -248,6 +251,9 @@ int main(int argc, char **argv) {
     memset(m, 0, 0xA000);
     uint8_t *base = (uint8_t *)(((uintptr_t)m + 0x1fff) & ~(uintptr_t)0x1fff);
     r14 = base + 0x1000;
+    dummy = mmap(0, 0x2000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    if (dummy == MAP_FAILED) { perror("mmap dummy"); return 2; }
+    memset(dummy, 0, 0x2000);
     if (((uintptr_t)r14 & 0xfff) != 0) { fprintf(stderr, "r14 not page aligned\n"); return 2; }
 
     if (!seed) seed = __rdtsc();

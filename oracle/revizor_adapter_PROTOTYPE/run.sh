@@ -9,8 +9,12 @@
 # lift.py runs on the Mac (needs llvm-mc); build/ is shipped. On the i5:
 #   rsync -a --exclude bin --exclude out oracle/revizor_adapter_PROTOTYPE oracle/poc_harness_PROTOTYPE i5:~/adapter_proto/
 #   ssh -t i5 'bash ~/adapter_proto/revizor_adapter_PROTOTYPE/run.sh'
-# SMT must be off (echo off | sudo tee /sys/devices/system/cpu/smt/control). Touches nothing
-# outside its own directory. Expected wall time: a few minutes (see seconds per run).
+# SMT must be off (echo off | sudo tee /sys/devices/system/cpu/smt/control).
+# Hardware prefetchers are turned OFF on the pinned core for the whole run (MSR 0x1A4 = 0xF:
+# L2 streamer, L2 adjacent line, L1D next line, L1D IP), as Revizor does, and the original
+# value is restored on exit, including on Ctrl-C. Needs sudo (asks once). i5 run 261204_154048
+# with prefetchers on: ~68% of the 128 contiguous sandbox lines read as hits every round.
+# Otherwise touches nothing outside its own directory. Wall time: a few minutes.
 set -uo pipefail
 cd "$(dirname "$0")"
 SEEDS=${SEEDS:-5}
@@ -24,8 +28,19 @@ if [ -r /sys/devices/system/cpu/smt/active ] && [ "$(cat /sys/devices/system/cpu
   echo "SMT is active. Turn it off first: echo off | sudo tee /sys/devices/system/cpu/smt/control"; exit 1
 fi
 
+# ---- prefetchers off on the pinned core, restored on exit ----
+PF_MSR=0x1a4
+sudo modprobe msr || { echo "modprobe msr failed"; exit 1; }
+PF_ORIG=$(sudo rdmsr -p "$CPU" -0 $PF_MSR) || { echo "rdmsr failed"; exit 1; }
+restore_pf() { sudo wrmsr -p "$CPU" $PF_MSR "0x$PF_ORIG" && echo "prefetch MSR restored to 0x$PF_ORIG: now 0x$(sudo rdmsr -p "$CPU" -0 $PF_MSR)"; }
+trap restore_pf EXIT
+sudo wrmsr -p "$CPU" $PF_MSR "$(printf 0x%x $((16#$PF_ORIG | 0xf)))" || { echo "wrmsr failed"; exit 1; }
+PF_NOW=$(sudo rdmsr -p "$CPU" -0 $PF_MSR)
+[ "$((16#$PF_NOW & 0xf))" = 15 ] || { echo "prefetchers not off: 0x$PF_NOW"; exit 1; }
+
 {
   echo "date: $(date -u)"
+  echo "prefetch_msr_0x1a4_cpu$CPU: before 0x$PF_ORIG  during 0x$PF_NOW (0xf = all four off)"
   echo "uname: $(uname -srm)"
   echo "git_sha: $(git rev-parse HEAD 2>/dev/null || echo not-a-checkout)"
   echo "adapter_sha: $(sha1sum adapter.c 2>/dev/null | cut -c1-12)"
@@ -44,9 +59,10 @@ fi
       echo "sysfs_$f: $(cat /sys/devices/system/cpu/vulnerabilities/$f)"
     done
   fi
-  echo "differences from Revizor (recorded, not matched): user space, interrupts on, prefetchers on,"
+  echo "differences from Revizor (recorded, not matched): user space, interrupts on,"
   echo "  no L1D-flush MSR, virtual (not physically contiguous) sandbox, SIMD registers not loaded,"
-  echo "  our code addresses, Flush+Reload instead of Prime+Probe. SSBD matched via prctl."
+  echo "  our code addresses, Flush+Reload instead of Prime+Probe. SSBD matched via prctl;"
+  echo "  prefetchers off matched via MSR 0x1A4 (pinned core only)."
 } | tee "$OUT/env.txt"
 cp build/lift_summary.json "$OUT/" 2>/dev/null
 
