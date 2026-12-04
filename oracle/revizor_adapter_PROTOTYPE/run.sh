@@ -3,7 +3,7 @@
 # (.scratch/revizor-harness-adapter/issues/06-adapter-prototype.md).
 #
 # Runs the lifted V1 group (original, fence_all, twin) through adapter.c, test 2 and test 1,
-# over SEEDS fresh seeds, plus the poc harness's own Kocher positive control in the same boot.
+# over SEEDS fresh seeds x PROCS fresh processes each, plus the poc harness's own Kocher positive control in the same boot.
 # The "V4" group is not run: lift.py found it not wrappable (no conditional branch).
 #
 # lift.py runs on the Mac (needs llvm-mc); build/ is shipped. On the i5:
@@ -14,12 +14,13 @@
 # L2 streamer, L2 adjacent line, L1D next line, L1D IP), as Revizor does, and the original
 # value is restored on exit, including on Ctrl-C. Needs sudo (asks once). i5 run 261204_154048
 # with prefetchers on: ~68% of the 128 contiguous sandbox lines read as hits every round.
-# Otherwise touches nothing outside its own directory. Wall time: a few minutes.
+# Otherwise touches nothing outside its own directory. Wall time: about 5 minutes at PROCS=20.
 set -uo pipefail
 cd "$(dirname "$0")"
 SEEDS=${SEEDS:-5}
 CPU=${CPU:-2}
 ROUNDS=${ROUNDS:-200}
+PROCS=${PROCS:-20}   # fresh processes per variant, test and seed (diag_aslr: wrong path fires in ~1 in 5 processes, not set by layout)
 OUT=out/$(date +%y%m%d_%H%M%S)
 mkdir -p "$OUT" bin
 G=spectre_v1_violation-260918-181906
@@ -46,7 +47,7 @@ PF_NOW=$(sudo rdmsr -p "$CPU" -0 $PF_MSR)
   echo "adapter_sha: $(sha1sum adapter.c 2>/dev/null | cut -c1-12)"
   echo "plans_sha: $(cat build/*.plan build/*.S | sha1sum | cut -c1-12)"
   echo "cc: $(cc --version | head -1)"
-  echo "rounds: $ROUNDS  seeds: $SEEDS"
+  echo "rounds: $ROUNDS  seeds: $SEEDS  procs_per_seed: $PROCS"
   if [ -r /proc/cpuinfo ]; then
     echo "cmdline: $(cat /proc/cmdline)"
     echo "cpu: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"
@@ -80,7 +81,10 @@ for s in $(seq 1 "$SEEDS"); do
   ../poc_harness_PROTOTYPE/bin/v1_kocher01 --name v1_kocher01 --class v1 --test 1 --cpu "$CPU" --seed "$(seed | cut -c1-9)" >> "$OUT/kocher.jsonl"
   for v in original fence_all twin; do
     for t in 2 1; do
-      "bin/$v" --name "$v" --plan "build/${G}_$v.plan" --test "$t" --cpu "$CPU" --rounds "$ROUNDS" --seed "$(seed)" >> "$OUT/adapter.jsonl"
+      for p in $(seq 1 "$PROCS"); do
+        "bin/$v" --name "$v" --plan "build/${G}_$v.plan" --test "$t" --cpu "$CPU" --rounds "$ROUNDS" --seed "$(seed)" \
+          | sed "s/^{/{\"rep\":$s,\"proc\":$p,\"procs\":$PROCS,/" >> "$OUT/adapter.jsonl"
+      done
     done
   done
 done
@@ -94,6 +98,6 @@ for l in open(sys.argv[1]):
     print(f"  test {r['test']}  {r['verdict']:<14} {r['correct']}/{r['bytes']}  thr={r['thr']}")
 EOF
 echo
-echo "== adapter (expect original: t2 leak, t1 not_broken; fence_all and twin: t2 no_recovery) =="
+echo "== adapter, $PROCS processes per seed (expect original: t2 leak, t1 not_broken; fence_all and twin: t2 no_recovery) =="
 python3 score.py "$OUT/adapter.jsonl" | tee "$OUT/score.txt"
 echo "raw: $(pwd)/$OUT"
