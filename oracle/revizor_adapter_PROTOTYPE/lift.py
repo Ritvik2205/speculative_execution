@@ -24,6 +24,7 @@ variants; the hardware is what has to tell them apart.
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import subprocess
@@ -40,7 +41,7 @@ from unicorn.x86_const import (UC_X86_REG_EFLAGS, UC_X86_REG_R14, UC_X86_REG_RAX
 
 LLVM = "/opt/homebrew/opt/llvm/bin"
 HERE = Path(__file__).parent
-BUILD = HERE / "build"
+BUILD = Path(os.environ.get("LIFT_BUILD", HERE / "build"))  # coverage: LIFT_BUILD=build_cov
 
 # Unicorn layout mirrors Revizor's (docs/research/2026-12-02-revizor-sandbox-setup.md, section 1)
 CODE = 0x100000
@@ -87,7 +88,9 @@ def jcc_targets(code: bytes) -> dict[int, tuple[int, int]]:
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     out = {}
     for ins in md.disasm(code, CODE):
-        if ins.mnemonic.startswith("j") and ins.mnemonic != "jmp":
+        # loop/loope/loopne are conditional branches too (rcx is decremented on both paths);
+        # coverage ticket 07: 2 of 14 V1 groups branch only through loopne.
+        if (ins.mnemonic.startswith("j") and ins.mnemonic != "jmp") or ins.mnemonic.startswith("loop"):
             out[ins.address] = (int(ins.op_str, 16), ins.address + ins.size)
     return out
 
