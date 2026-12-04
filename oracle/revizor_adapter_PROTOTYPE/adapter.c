@@ -300,10 +300,12 @@ int main(int argc, char **argv) {
     /* ---- output: one JSON line ---- */
     printf("{\"program\":\"%s\",\"plan\":\"%s\",\"test\":%d,\"ssbd\":\"%s\",\"seed\":%llu,\"rounds\":%d,"
            "\"k\":%d,\"word_off\":%ld,\"base_set\":%d,\"calib_ok\":%d,\"hit_med\":%llu,\"miss_med\":%llu,\"thr\":%llu,"
-           "\"floor\":%d,\"buddy_hits\":%d,\"buddy_control_hits\":%d,\"S\":%d,\"seconds\":%.3f,",
+           "\"floor\":%d,\"buddy_hits\":%d,\"buddy_control_hits\":%d,\"S\":%d,\"seconds\":%.3f,"
+           "\"addr_rvzr_run\":%llu,\"addr_r14\":%llu,\"addr_exec_input\":%llu,",
            name, plan_path, test, ssbd, (unsigned long long)seed, rounds, k, word_off, base_set, calib_ok,
            (unsigned long long)hit_med, (unsigned long long)miss_med, (unsigned long long)thr, floor_hits,
-           buddy, control, S, secs);
+           buddy, control, S, secs, (unsigned long long)(uintptr_t)rvzr_run,
+           (unsigned long long)(uintptr_t)r14, (unsigned long long)(uintptr_t)exec_input);
     print_arr("excluded_static", excluded, NSET); printf(",");
     print_arr("hot", hot, NSET); printf(",");
     print_arr("calib_set_hits", cal.set_hits, NSET); printf(",");
