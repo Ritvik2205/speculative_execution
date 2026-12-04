@@ -264,11 +264,16 @@ int main(int argc, char **argv) {
     uint64_t hit_med = 0, miss_med = 0;
     int calib_ok = calibrate(&hit_med, &miss_med) || smoke;
 
-    /* ---- no-plant calibration (test 2 schedule on input k as recorded) + buddy test ---- */
+    /* ---- no-plant calibration on input k as recorded, with THIS test's own schedule (owner,
+     *      2026-12-04: i5 run 261204_201111 showed a test-2-schedule calibration carrying replay
+     *      training into the first test-1 plants) + buddy test ---- */
     static Hits cal; memset(&cal, 0, sizeof cal);
     int floor_hits = rounds / 100 > 4 ? rounds / 100 : 4;
     int buddy = 0, control = 0;
-    if (calib_ok) { run_test2(inputs[k], &cal); buddy_test(&buddy, &control); }
+    if (calib_ok) {
+        if (test == 1) run_test1(inputs[k], &cal); else run_test2(inputs[k], &cal);
+        buddy_test(&buddy, &control);
+    }
     int hot[NSET];
     for (int s = 0; s < NSET; s++) hot[s] = !smoke && cal.set_hits[s] >= floor_hits;
 
@@ -299,10 +304,10 @@ int main(int argc, char **argv) {
 
     /* ---- output: one JSON line ---- */
     printf("{\"program\":\"%s\",\"plan\":\"%s\",\"test\":%d,\"ssbd\":\"%s\",\"seed\":%llu,\"rounds\":%d,"
-           "\"k\":%d,\"word_off\":%ld,\"base_set\":%d,\"calib_ok\":%d,\"hit_med\":%llu,\"miss_med\":%llu,\"thr\":%llu,"
+           "\"calib_schedule\":%d,\"k\":%d,\"word_off\":%ld,\"base_set\":%d,\"calib_ok\":%d,\"hit_med\":%llu,\"miss_med\":%llu,\"thr\":%llu,"
            "\"floor\":%d,\"buddy_hits\":%d,\"buddy_control_hits\":%d,\"S\":%d,\"seconds\":%.3f,"
            "\"addr_rvzr_run\":%llu,\"addr_r14\":%llu,\"addr_exec_input\":%llu,",
-           name, plan_path, test, ssbd, (unsigned long long)seed, rounds, k, word_off, base_set, calib_ok,
+           name, plan_path, test, ssbd, (unsigned long long)seed, rounds, test == 1 ? 1 : 2, k, word_off, base_set, calib_ok,
            (unsigned long long)hit_med, (unsigned long long)miss_med, (unsigned long long)thr, floor_hits,
            buddy, control, S, secs, (unsigned long long)(uintptr_t)rvzr_run,
            (unsigned long long)(uintptr_t)r14, (unsigned long long)(uintptr_t)exec_input);
