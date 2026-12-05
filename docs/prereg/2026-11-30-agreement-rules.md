@@ -100,4 +100,15 @@ Written before the audit. Wrong predictions are reported.
 
 ## 8. Amendments
 
-None.
+### 2026-12-05: harness votes on Revizor-format V1 programs through the adapter; branchless "V4" rows leave the PHT row
+
+Item amended: which verifiers vote on a class. No audit number exists yet: the cross-tool agreement audit has not run.
+
+1. **V1 (PHT), Revizor-format programs.** The proof-of-concept harness votes through the Revizor-program adapter. That adapter plants a secret into the word the program reads on the wrong path, replays Revizor's recorded inputs and reads the cache set back.
+   - **model leak**, flagged "mechanism named": the original recovers the planted secret. It is never **leak**, because a fuzzed program has no secret it is supposed to expose; the secret is ours.
+   - **safe**: only for a variant (`fence_all`, twin) whose own original recovered in the same boot with the same plant table. The Kocher same-boot positive control does not make adapter non-recovery safe.
+   - **abstain**: anything else, including "not wrappable" (no speculative secret, no observable transmit) and an original that does not recover.
+   - The adapter and Revizor count as two independent verifiers. Labels resting on both carry the "single platform" and "Revizor inputs" flags.
+2. **"V4" rows with no conditional branch** leave the V1 (PHT) row and become class "unknown mechanism". Revizor is their only voter, so they reach tier C at most. Neither the harness (not wrappable) nor Spectector's PHT analysis votes on them.
+
+Reason: "Revizor-program adapter" map, `.scratch/revizor-harness-adapter/`. Recoveries were measured on 13 of 14 sampled V1 groups, with fenced variants at 0 of 1300 processes. All 7 "V4" groups seen have no conditional branch, so PHT cannot be their mechanism. The decision is recorded in that map's ticket "Leak-definition status of an adapter recovery".
