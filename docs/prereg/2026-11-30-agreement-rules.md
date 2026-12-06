@@ -112,3 +112,17 @@ Item amended: which verifiers vote on a class. No audit number exists yet: the c
 2. **"V4" rows with no conditional branch** leave the V1 (PHT) row and become class "unknown mechanism". Revizor is their only voter, so they reach tier C at most. Neither the harness (not wrappable) nor Spectector's PHT analysis votes on them.
 
 Reason: "Revizor-program adapter" map, `.scratch/revizor-harness-adapter/`. Recoveries were measured on 13 of 14 sampled V1 groups, with fenced variants at 0 of 1300 processes. All 7 "V4" groups seen have no conditional branch, so PHT cannot be their mechanism. The decision is recorded in that map's ticket "Leak-definition status of an adapter recovery".
+
+### 2026-12-05 (second): the adapter does not vote; it failed the harness gate
+
+Item amended: which verifiers vote on a class. This withdraws item 1 of the amendment above. No audit number exists yet.
+
+1. **V1 (PHT), Revizor-format programs.** The Revizor-program adapter does not vote. Revizor remains the only verifier on these programs, so their labels reach tier C at most. Adapter verdicts may be reported as context, flagged "adapter, not a verifier", and never enter the primary rule.
+2. **Item 2 of the amendment above stands.** Branchless "V4" rows are class "unknown mechanism", and Revizor is their only voter.
+3. **The contract front end** of the proof-of-concept harness (symbol-contract samples: V1 and store bypass) is unchanged by this entry. It votes once it passes its gate, judged per front end.
+
+Reason: the harness gate ("Proof-of-concept harness validation", `.scratch/label-verification-replan/issues/07-poc-harness-validation.md`) requires a verifier to pass every positive control it can wrap. On the i5 (runs `default_261205_035450`, `default_261205_190552` and `default_261205_205732`):
+- the wrappable Revizor V1 original 174923 never recovered, in 0 of 3500 processes;
+- 174716 and 175049 fire in 2–4 % of processes, so the five-seed rule reads them as flaky.
+
+The positive controls were fixed before these runs and are not redefined after seeing the data.
