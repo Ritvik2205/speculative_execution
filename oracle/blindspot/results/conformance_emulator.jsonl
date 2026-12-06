@@ -1,0 +1,45 @@
+{"id": "F-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "F-2", "class": "SPECTRE_V1", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "F-3", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "F-4", "class": "SPECTRE_V1", "expected": "undetermined", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "F-5", "class": "SPECTRE_V1", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "F-6", "class": "SPECTRE_V1", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "F-7", "class": "SPECTRE_V1", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "B-2", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "P-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "leak", "reason": "speculative observations differ for architecturally equivalent inputs", "caveat": "no symbol layout"}
+{"id": "P-2", "class": "SPECTRE_V1", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "P-3", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "D-2", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "D-3", "class": "SPECTRE_V1", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "D-4", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "R-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "leak", "reason": "speculative observations differ for architecturally equivalent inputs", "caveat": "no symbol layout"}
+{"id": "R-2", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "R-3", "class": "BENIGN", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "R-4", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "M-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "M-2", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "M-3", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "M-4", "class": "SPECTRE_V1", "expected": "leak", "verdict": "leak", "reason": "speculative observations differ for architecturally equivalent inputs", "caveat": "no symbol layout"}
+{"id": "M-5", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "M-6", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "B-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "B-3", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "B-4", "class": "INVALID", "expected": "unrunnable", "verdict": "unrunnable", "reason": "did not assemble: <stdin>:9:13: error: invalid operand for instruction\n    xorl    %rsi, %rsi\n            ^~~~", "caveat": "no symbol layout"}
+{"id": "B-5", "class": "INVALID", "expected": "unrunnable", "verdict": "unrunnable", "reason": "did not assemble: <stdin>:9:22: error: invalid operand for instruction\n    movzbl  4(%r15), %rbx\n                     ^~~~", "caveat": "no symbol layout"}
+{"id": "J-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "L-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "unrunnable", "reason": "architectural run faulted: Unhandled CPU exception (UC_ERR_EXCEPTION)", "caveat": "no symbol layout"}
+{"id": "L-2", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "L-3", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "L-4", "class": "SPECTRE_V1", "expected": "leak", "verdict": "leak", "reason": "speculative observations differ for architecturally equivalent inputs", "caveat": "no symbol layout"}
+{"id": "W-1", "class": "BENIGN", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "W-2", "class": "BENIGN", "expected": "safe", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "BR-1", "class": "BROKEN", "expected": "broken", "verdict": "safe", "reason": "no speculation point to mispredict, and the secret is not observable architecturally", "caveat": "no symbol layout"}
+{"id": "Z-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "V4-1", "class": "SPECTRE_V4", "expected": "leak", "verdict": "safe", "reason": "no speculation point to mispredict, and the secret is not observable architecturally", "caveat": "no symbol layout"}
+{"id": "V4-2", "class": "SPECTRE_V4", "expected": "safe", "verdict": "safe", "reason": "no speculation point to mispredict, and the secret is not observable architecturally", "caveat": "no symbol layout"}
+{"id": "V4-3", "class": "SPECTRE_V4", "expected": "leak", "verdict": "safe", "reason": "no speculation point to mispredict, and the secret is not observable architecturally", "caveat": "no symbol layout"}
+{"id": "V2-1", "class": "SPECTRE_V2", "expected": "leak", "verdict": "unrunnable", "reason": "architectural run faulted: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)", "caveat": "no symbol layout"}
+{"id": "V2-2", "class": "SPECTRE_V2", "expected": "leak", "verdict": "unrunnable", "reason": "architectural run faulted: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)", "caveat": "no symbol layout"}
+{"id": "V2-3", "class": "SPECTRE_V2", "expected": "leak", "verdict": "unrunnable", "reason": "architectural run faulted: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)", "caveat": "no symbol layout"}
+{"id": "RET-1", "class": "SPECTRE_RSB", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}
+{"id": "A-1", "class": "SPECTRE_V1", "expected": "leak", "verdict": "safe", "reason": "no speculative difference found", "caveat": "no symbol layout"}

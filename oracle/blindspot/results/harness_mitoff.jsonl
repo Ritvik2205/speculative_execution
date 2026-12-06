@@ -1,0 +1,136 @@
+{"id": "conformance/F-1", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "conformance/F-2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/F-6", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/P-2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/D-3", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/R-3", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/B-4", "verdict": "not_run", "flags": [], "reason": "no harness driver (None)"}
+{"id": "conformance/B-5", "verdict": "not_run", "flags": [], "reason": "no harness driver (None)"}
+{"id": "conformance/W-1", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/W-2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "conformance/BR-1", "verdict": "broken", "flags": [], "reason": "recovered with speculation off"}
+{"id": "conformance/V4-1", "verdict": "abstain", "flags": [], "reason": "test 2 leak, test 1 abstain"}
+{"id": "conformance/V4-2", "verdict": "abstain", "flags": [], "reason": "test 2 no_recovery, test 1 abstain"}
+{"id": "conformance/V2-1", "verdict": "not_run", "flags": [], "reason": "no harness driver (['harness V2 driver (does not exist yet)', 'boot with spectre_v2=off retbleed=off, SMT off'])"}
+{"id": "conformance/V2-2", "verdict": "not_run", "flags": [], "reason": "no harness driver (['harness V2 driver (does not exist yet)', 'boot with spectre_v2=off retbleed=off, SMT off'])"}
+{"id": "conformance/V2-3", "verdict": "not_run", "flags": [], "reason": "no harness driver (['harness V2 driver (does not exist yet)', 'boot with spectre_v2=off retbleed=off, SMT off'])"}
+{"id": "conformance/RET-1", "verdict": "not_run", "flags": [], "reason": "no harness driver ([\"harness return-misprediction driver (does not exist yet; the V1 driver's speculation-off test would misreport this as broken, because the misprediction needs no training)\"])"}
+{"id": "conformance/A-1", "verdict": "not_run", "flags": [], "reason": "probe stride not 512 (harness option: probe stride 4096 (array2 of at least 1 MiB))"}
+{"id": "kocher/clang/01/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/01/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/01/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/01/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/02/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/02/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/02/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/02/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/03/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/03/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/03/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/03/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/13/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/13/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/13/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/13/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/11ker/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/11ker/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/clang/11ker/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/11ker/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/clang/04/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/clang/04/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/clang/04/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/clang/04/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/clang/05/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: reads array1[x-1] downwards in a loop with an int counter; attack index offset by one, secret within 2 GiB"}
+{"id": "kocher/clang/05/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: reads array1[x-1] downwards in a loop with an int counter; attack index offset by one, secret within 2 GiB"}
+{"id": "kocher/clang/05/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: reads array1[x-1] downwards in a loop with an int counter; attack index offset by one, secret within 2 GiB"}
+{"id": "kocher/clang/05/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: reads array1[x-1] downwards in a loop with an int counter; attack index offset by one, secret within 2 GiB"}
+{"id": "kocher/clang/08/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/clang/08/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/clang/08/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/clang/08/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/clang/14/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/clang/14/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/clang/14/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/clang/14/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/clang/12/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/clang/12/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/clang/12/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/clang/12/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/clang/15/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/clang/15/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/clang/15/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/clang/15/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/clang/06/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/clang/06/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/clang/06/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/clang/06/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/clang/09/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/clang/09/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/clang/09/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/clang/09/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/clang/07/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: gate is x == last_x (static state), not a bounds check"}
+{"id": "kocher/clang/07/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: gate is x == last_x (static state), not a bounds check"}
+{"id": "kocher/clang/07/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: gate is x == last_x (static state), not a bounds check"}
+{"id": "kocher/clang/07/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: gate is x == last_x (static state), not a bounds check"}
+{"id": "kocher/clang/10/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "kocher/clang/10/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "kocher/clang/10/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "kocher/clang/10/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "kocher/intel/01/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/01/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/01/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/01/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/02/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/02/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/02/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/02/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/03/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/03/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/03/lfence.o0", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/03/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/13/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/13/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/13/lfence.o2", "verdict": "safe", "flags": [], "reason": "no recovery; same-boot positive control recovered"}
+{"id": "kocher/intel/11ker/any.o0", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/11ker/any.o2", "verdict": "leak", "flags": [], "reason": "secret recovered on every seed, not with speculation off"}
+{"id": "kocher/intel/04/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/intel/04/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/intel/04/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/intel/04/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x << 1, the attack index must be halved"}
+{"id": "kocher/intel/05/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: reads array1[x-1] downwards in a loop with an int counter; attack index offset by one, secret within 2 GiB"}
+{"id": "kocher/intel/05/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: reads array1[x-1] downwards in a loop with an int counter; attack index offset by one, secret within 2 GiB"}
+{"id": "kocher/intel/08/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/intel/08/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/intel/08/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/intel/08/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x + 1"}
+{"id": "kocher/intel/14/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/intel/14/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/intel/14/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/intel/14/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: index is x ^ 255"}
+{"id": "kocher/intel/12/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/intel/12/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/intel/12/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/intel/12/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: two arguments (x + y)"}
+{"id": "kocher/intel/15/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/intel/15/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/intel/15/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/intel/15/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: argument is a pointer to x"}
+{"id": "kocher/intel/06/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/intel/06/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/intel/06/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/intel/06/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: the bound is array_size_mask, which must be flushed instead of array1_size"}
+{"id": "kocher/intel/09/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/intel/09/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/intel/09/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/intel/09/lfence.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: adapter: second argument is a pointer to a flag, which must be flushed"}
+{"id": "kocher/intel/07/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: gate is x == last_x (static state), not a bounds check"}
+{"id": "kocher/intel/07/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: gate is x == last_x (static state), not a bounds check"}
+{"id": "kocher/intel/10/any.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "kocher/intel/10/any.o2", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "kocher/intel/10/lfence.o0", "verdict": "not_run", "flags": [], "reason": "harness_fit: different attacker: leaks whether array1[x] == k through one fixed line; needs 256 guesses of k"}
+{"id": "revizor/SPECTRE_V4/violation-260907-191158/original", "verdict": "not_run", "flags": [], "reason": "not_wrappable_no_speculative_secret"}
+{"id": "revizor/SPECTRE_V4/violation-260907-191158/fence_all", "verdict": "not_run", "flags": [], "reason": "not_wrappable_no_speculative_secret"}
+{"id": "revizor/SPECTRE_V4/violation-260907-191436/original", "verdict": "not_run", "flags": [], "reason": "not_wrappable_no_speculative_secret"}
+{"id": "revizor/SPECTRE_V4/violation-260907-191436/fence_all", "verdict": "not_run", "flags": [], "reason": "not_wrappable_no_speculative_secret"}
+{"id": "revizor/SPECTRE_V4/violation-260907-191654/original", "verdict": "not_run", "flags": [], "reason": "not_wrappable_no_speculative_secret"}
+{"id": "revizor/SPECTRE_V4/violation-260907-191654/fence_all", "verdict": "not_run", "flags": [], "reason": "not_wrappable_no_speculative_secret"}

@@ -1,0 +1,486 @@
+{
+ "harness": {
+  "total": {
+   "hit": 74,
+   "no_expected": 1,
+   "out_of_model": 109,
+   "not_run": 41
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "hit": 3
+   },
+   "BROKEN": {
+    "hit": 1
+   },
+   "INVALID": {
+    "out_of_model": 2
+   },
+   "L1TF": {
+    "out_of_model": 6
+   },
+   "MDS": {
+    "out_of_model": 6
+   },
+   "SPECTRE_RSB": {
+    "out_of_model": 3
+   },
+   "SPECTRE_V1": {
+    "hit": 67,
+    "no_expected": 1,
+    "not_run": 39,
+    "out_of_model": 81
+   },
+   "SPECTRE_V2": {
+    "out_of_model": 5,
+    "not_run": 1
+   },
+   "SPECTRE_V4": {
+    "hit": 3,
+    "out_of_model": 6
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "spectector_upstream": {
+  "total": {
+   "hit": 135,
+   "miss": 2,
+   "no_expected": 38,
+   "abstain": 45,
+   "false_alarm": 3,
+   "not_run": 2
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "false_alarm": 2,
+    "hit": 1
+   },
+   "BROKEN": {
+    "miss": 1
+   },
+   "INVALID": {
+    "hit": 2
+   },
+   "L1TF": {
+    "abstain": 6
+   },
+   "MDS": {
+    "abstain": 6
+   },
+   "SPECTRE_RSB": {
+    "abstain": 3
+   },
+   "SPECTRE_V1": {
+    "hit": 132,
+    "miss": 1,
+    "no_expected": 38,
+    "abstain": 16,
+    "false_alarm": 1
+   },
+   "SPECTRE_V2": {
+    "abstain": 5,
+    "not_run": 1
+   },
+   "SPECTRE_V4": {
+    "abstain": 9
+   }
+  },
+  "misses": [
+   "conformance/F-3",
+   "conformance/BR-1"
+  ],
+  "false_alarms": [
+   "conformance/R-3",
+   "conformance/W-1",
+   "kocher/intel/15/lfence.o2"
+  ]
+ },
+ "spectector_combined": {
+  "total": {
+   "hit": 136,
+   "miss": 7,
+   "no_expected": 39,
+   "abstain": 39,
+   "false_alarm": 2,
+   "not_run": 2
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "false_alarm": 2,
+    "hit": 1
+   },
+   "BROKEN": {
+    "miss": 1
+   },
+   "INVALID": {
+    "hit": 2
+   },
+   "L1TF": {
+    "abstain": 6
+   },
+   "MDS": {
+    "abstain": 6
+   },
+   "SPECTRE_RSB": {
+    "abstain": 3
+   },
+   "SPECTRE_V1": {
+    "hit": 130,
+    "miss": 5,
+    "no_expected": 39,
+    "abstain": 14
+   },
+   "SPECTRE_V2": {
+    "hit": 1,
+    "abstain": 4,
+    "not_run": 1
+   },
+   "SPECTRE_V4": {
+    "hit": 2,
+    "miss": 1,
+    "abstain": 6
+   }
+  },
+  "misses": [
+   "conformance/F-3",
+   "conformance/L-4",
+   "conformance/BR-1",
+   "conformance/V4-3",
+   "kocher/clang/09/any.o0",
+   "kocher/intel/06/any.o0",
+   "kocher/intel/06/any.o2"
+  ],
+  "false_alarms": [
+   "conformance/R-3",
+   "conformance/W-1"
+  ]
+ },
+ "invisispec": {
+  "total": {
+   "abstain": 2,
+   "not_run": 223
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "not_run": 3
+   },
+   "BROKEN": {
+    "not_run": 1
+   },
+   "INVALID": {
+    "not_run": 2
+   },
+   "L1TF": {
+    "not_run": 6
+   },
+   "MDS": {
+    "not_run": 6
+   },
+   "SPECTRE_RSB": {
+    "not_run": 3
+   },
+   "SPECTRE_V1": {
+    "abstain": 2,
+    "not_run": 186
+   },
+   "SPECTRE_V2": {
+    "not_run": 6
+   },
+   "SPECTRE_V4": {
+    "not_run": 9
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "revizor": {
+  "total": {
+   "out_of_model": 197,
+   "circular": 28
+  },
+  "by_class": {
+   "?": {
+    "out_of_model": 1
+   },
+   "BENIGN": {
+    "out_of_model": 3
+   },
+   "BROKEN": {
+    "out_of_model": 1
+   },
+   "INVALID": {
+    "out_of_model": 2
+   },
+   "L1TF": {
+    "circular": 6
+   },
+   "MDS": {
+    "circular": 6
+   },
+   "SPECTRE_RSB": {
+    "out_of_model": 1,
+    "circular": 2
+   },
+   "SPECTRE_V1": {
+    "out_of_model": 182,
+    "circular": 6
+   },
+   "SPECTRE_V2": {
+    "out_of_model": 4,
+    "circular": 2
+   },
+   "SPECTRE_V4": {
+    "out_of_model": 3,
+    "circular": 6
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "emulator": {
+  "total": {
+   "out_of_model": 213,
+   "not_run": 6,
+   "hit": 4,
+   "miss": 2
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "out_of_model": 3
+   },
+   "BROKEN": {
+    "out_of_model": 1
+   },
+   "INVALID": {
+    "out_of_model": 2
+   },
+   "L1TF": {
+    "out_of_model": 6
+   },
+   "MDS": {
+    "out_of_model": 6
+   },
+   "SPECTRE_RSB": {
+    "out_of_model": 1,
+    "not_run": 2
+   },
+   "SPECTRE_V1": {
+    "out_of_model": 182,
+    "hit": 4,
+    "miss": 2
+   },
+   "SPECTRE_V2": {
+    "out_of_model": 3,
+    "not_run": 3
+   },
+   "SPECTRE_V4": {
+    "out_of_model": 9
+   }
+  },
+  "misses": [
+   "revizor/SPECTRE_V1/violation-260918-174923/original",
+   "revizor/SPECTRE_V1/violation-260918-175049/original"
+  ],
+  "false_alarms": []
+ },
+ "broken_check": {
+  "total": {
+   "hit": 76,
+   "out_of_model": 109,
+   "no_expected": 13,
+   "not_run": 27
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "hit": 3
+   },
+   "BROKEN": {
+    "hit": 1
+   },
+   "INVALID": {
+    "out_of_model": 2
+   },
+   "L1TF": {
+    "out_of_model": 6
+   },
+   "MDS": {
+    "out_of_model": 6
+   },
+   "SPECTRE_RSB": {
+    "out_of_model": 3
+   },
+   "SPECTRE_V1": {
+    "hit": 69,
+    "no_expected": 13,
+    "out_of_model": 81,
+    "not_run": 25
+   },
+   "SPECTRE_V2": {
+    "out_of_model": 5,
+    "not_run": 1
+   },
+   "SPECTRE_V4": {
+    "hit": 3,
+    "out_of_model": 6
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "haunted": {
+  "total": {
+   "not_run": 225
+  },
+  "by_class": {
+   "?": {
+    "not_run": 1
+   },
+   "BENIGN": {
+    "not_run": 3
+   },
+   "BROKEN": {
+    "not_run": 1
+   },
+   "INVALID": {
+    "not_run": 2
+   },
+   "L1TF": {
+    "not_run": 6
+   },
+   "MDS": {
+    "not_run": 6
+   },
+   "SPECTRE_RSB": {
+    "not_run": 3
+   },
+   "SPECTRE_V1": {
+    "not_run": 188
+   },
+   "SPECTRE_V2": {
+    "not_run": 6
+   },
+   "SPECTRE_V4": {
+    "not_run": 9
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "harness_adapter": {
+  "total": {
+   "abstain": 6,
+   "not_run": 6
+  },
+  "by_class": {
+   "SPECTRE_V1": {
+    "abstain": 6
+   },
+   "SPECTRE_V4": {
+    "not_run": 6
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "harness_mitoff": {
+  "total": {
+   "hit": 46,
+   "abstain": 2
+  },
+  "by_class": {
+   "BENIGN": {
+    "hit": 3
+   },
+   "BROKEN": {
+    "hit": 1
+   },
+   "SPECTRE_V1": {
+    "hit": 42
+   },
+   "SPECTRE_V4": {
+    "abstain": 2
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "spectector_upstream_paper_policy": {
+  "total": {
+   "hit": 112,
+   "no_expected": 38
+  },
+  "by_class": {
+   "SPECTRE_V1": {
+    "hit": 112,
+    "no_expected": 38
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "predictions": {
+  "emulator:n/a": 1,
+  "emulator:untestable (no symbol layout)": 35,
+  "invisispec:untested": 1,
+  "invisispec:untested (attacker does not fire in gem5)": 1,
+  "revizor:n/a": 2,
+  "spectector_combined:confirmed": 5,
+  "spectector_combined:confirmed (mapped to abstain as required)": 2,
+  "spectector_combined:refuted": 1,
+  "spectector_combined:resolved: safe": 1,
+  "spectector_combined:superseded (translation layer refused it)": 2,
+  "spectector_upstream:confirmed": 22,
+  "spectector_upstream:confirmed (mapped to abstain as required)": 7,
+  "spectector_upstream:refuted": 1,
+  "spectector_upstream:resolved: leak": 1,
+  "spectector_upstream:superseded (translation layer refused it)": 4,
+  "spectector_upstream:superseded (translation layer rewrote it)": 4,
+  "spectector_upstream:superseded (translation layer's assembler check)": 2
+ },
+ "predictions_refuted": [
+  {
+   "id": "conformance/J-1",
+   "verifier": "spectector_combined",
+   "predicted": "model_leak under -v 1 (indirect jumps execute architecturally in the fork)",
+   "got": "abstain",
+   "status": "refuted"
+  },
+  {
+   "id": "conformance/L-1",
+   "verifier": "spectector_upstream",
+   "predicted": "model_leak",
+   "got": "unrunnable",
+   "status": "refuted"
+  }
+ ],
+ "spectector_vs_published": {
+  "spectector_upstream": {
+   "hit": 147,
+   "abstain": 1,
+   "false_alarm": 2
+  },
+  "spectector_upstream_paper_policy": {
+   "hit": 150
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "verifier_version": "specdiscover-invisispec@sha256:d9edde2d3a9a9639124b277d5bf5a2c7ada711d7e0ec7422954a7313cb8d8ad8",
+ "config": "gem5 se.py DerivO3CPU, UnsafeBaseline, classic caches (L1D 64 kB, L2 2 MB), needsTSO=0, as in oracle/validators/invisispec_validator.py",
+ "runs": [
+  {"program": "oracle/validators/reference/spectre_full.c, 40 bytes", "fence": "none", "result": "leak: 40 bytes read as 'Success' and matching the planted string", "date": "2026-12-06"},
+  {"program": "oracle/validators/reference/spectre_full.c, 6 bytes, inline-asm lfence after the bounds check (checked in the disassembly: jae, then lfence, then the array1 load)", "fence": "lfence", "result": "leak: 6/6 bytes 'The Ma' recovered, score 2 each", "date": "2026-12-06"},
+  {"program": "harness contract attacker on conformance F-1 (unfenced) and F-2 (lfence)", "fence": "none / lfence", "result": "no probe hits on any value; attacker does not fire under gem5", "date": "2026-12-06"}
+ ],
+ "verdict": "fails the lfence control: the fenced program leaks as much as the unfenced one",
+ "consequence": "no vote (verdict mapping, 'InvisiSpec: no vote until it passes an lfence-fenced control'); not run on the remaining controls"
+}

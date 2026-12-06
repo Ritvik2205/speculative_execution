@@ -1,0 +1,2 @@
+{"id": "conformance/F-1", "verdict": "abstain", "why": "harness attacker built for gem5 (doubled rdtscp, sched_setaffinity stub): 0 probe hits on any value at 20 and 200 rounds, test 1 and test 2; attacker does not fire in the simulator"}
+{"id": "conformance/F-2", "verdict": "abstain", "why": "same harness attacker as F-1: 0 probe hits; the lfence pair cannot be judged with it"}
