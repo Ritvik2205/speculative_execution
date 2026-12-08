@@ -67,6 +67,10 @@ def assemble(src: str, syntax: str = "att") -> Assembled:
                              capture_output=True, text=True).stdout
         relocs = tuple(ln.split() for ln in rel.splitlines()
                        if re.match(r"^[0-9a-f]{8,}\s", ln))
+        apx = apx_instructions(o)
+        if apx:
+            return Assembled(False, error="assembles only as Intel APX, which pre-APX x86 (the i5) "
+                                          "cannot run and Spectector does not model: " + apx[0])
         nm = subprocess.run([_tool("llvm-nm"), "--defined-only", "-n", str(o)],
                             capture_output=True, text=True).stdout
         syms = {}
@@ -75,6 +79,33 @@ def assemble(src: str, syntax: str = "att") -> Assembled:
             if len(parts) == 3 and parts[1].lower() == "t":
                 syms[parts[2]] = int(parts[0], 16)
         return Assembled(True, text, relocs, syms)
+
+
+_LEGACY_PREFIX = {0x66, 0x67, 0xF0, 0xF2, 0xF3, 0x2E, 0x36, 0x3E, 0x26, 0x64, 0x65}
+_OBJDUMP_LINE = re.compile(r"^\s*[0-9a-f]+:\s+((?:[0-9a-f]{2} )+)\s*(.*)$")
+
+
+def apx_instructions(obj: Path) -> list[str]:
+    """Instructions in `obj`'s .text that use Intel APX encodings: the REX2
+    prefix (0xD5) or EVEX map 4 (0x62 with mmm = 4, APX-promoted legacy ops).
+    LLVM 20's assembler accepts them without any -mcpu/-mattr gate, so text
+    such as `sall %r8d, %esi` (no such x86 instruction: a register shift count
+    must be %cl) silently assembles as APX `shl` with a new data destination,
+    which means esi = r8d << 1."""
+    out = []
+    dump = subprocess.run([_tool("llvm-objdump"), "-d", "--section=.text", str(obj)],
+                          capture_output=True, text=True).stdout
+    for ln in dump.splitlines():
+        m = _OBJDUMP_LINE.match(ln)
+        if not m:
+            continue
+        bs = [int(x, 16) for x in m.group(1).split()]
+        i = 0
+        while i < len(bs) and bs[i] in _LEGACY_PREFIX:
+            i += 1
+        if i < len(bs) and (bs[i] == 0xD5 or (bs[i] == 0x62 and i + 1 < len(bs) and bs[i + 1] & 7 == 4)):
+            out.append(m.group(2).strip())
+    return out
 
 
 def _first_error(stderr: str) -> str:

@@ -219,3 +219,14 @@ def test_conf_without_source_is_refused():
     from oracle.translate.spectector_run import Sample, run_batch
     with pytest.raises(ValueError, match="J3"):
         run_batch([Sample("x", "ret\n", None, None, "c(...)")], batch="test_j3")
+
+
+def test_apx_only_text_does_not_assemble():
+    from oracle.translate.asm import assemble, have_llvm
+    import pytest
+    if not have_llvm():
+        pytest.skip("needs llvm")
+    assert not assemble("sall %r8d, %esi").ok          # APX new-data-destination shl
+    assert not assemble("movq %r16, %rax").ok          # APX extended register (REX2)
+    assert assemble("sall %cl, %esi").ok
+    assert assemble("vpaddd %zmm1, %zmm2, %zmm3").ok   # EVEX, but AVX-512 (map 1), not APX
