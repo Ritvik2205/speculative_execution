@@ -1,0 +1,93 @@
+"""The separately judged PHT samples and controls for round 1, as audit input.
+
+Samples: every PHT-relevant row of the blind-spot matrix (oracle/blindspot/
+results/matrix.jsonl): Kocher's 150 examples, the conformance suite's V1 and
+benign samples, and the Revizor V1 control programs.
+
+Verdicts:
+  harness       the contract front end's validation run (harness_default.jsonl),
+                passed through.
+  spectector    re-judged now from Spectector's raw outputs in
+                oracle/build/translate/<batch>/ with the current judge (rules
+                J1-J3). Kocher uses the Spectector paper's configurations (their
+                declared public-inputs policy, J3); the conformance suite uses
+                the default policy; L-1 and L-2 use their 3600 s runs.
+  broken_check  the Unicorn differential check (broken_check.jsonl).
+  revizor       absent: the control programs' Revizor labels have 3 runs, so
+                they are uncovered until topped up (amendment 2026-12-08, third).
+
+Role (positive / negative) comes from the frozen control registry
+(oracle/controls/controls.json) via the matrix's control_id.
+
+    python3 -m oracle.audit.samples > oracle/audit/inputs/pht_samples.jsonl
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from oracle.translate.spectector_verdict import LEAK, judge, judge_unfinished, parse_stats
+
+ROOT = Path(__file__).resolve().parents[2]
+BS = ROOT / "oracle" / "blindspot" / "results"
+BUILD = ROOT / "oracle" / "build" / "translate"
+MECH = {"SPECTRE_V1": "PHT", "BENIGN": "PHT"}
+BROKEN = {"not_broken": "safe", "broken": "broken"}
+
+
+def sid(i: str) -> str:
+    return re.sub(r"\W", "_", i.split("/", 1)[-1] if i.startswith("conformance/") else i)
+
+
+def rejudge(batch: str, s: str, versions=None) -> tuple[str, list[str]] | None:
+    d = BUILD / batch
+    rc_f, out_f, js_f, src_f = (d / f"{s}.rc", d / f"{s}.out", d / f"{s}.json", d / f"{s}.s")
+    if not rc_f.exists():
+        return None
+    rc = rc_f.read_text().strip()
+    out = out_f.read_text(errors="replace") if out_f.exists() else ""
+    if rc != "0" or not js_f.exists():
+        j = judge_unfinished(out, rc, versions=versions)
+    else:
+        text = src_f.read_text() if src_f.exists() else ""
+        j = judge(parse_stats(js_f.read_text()), out, versions=versions, program_text=text)
+    return ("model_leak" if j.verdict == LEAK else j.verdict), j.reasons
+
+
+def main():
+    controls = {c["id"]: c for c in json.load(open(ROOT / "oracle/controls/controls.json"))["controls"]}
+    harness = {r["id"]: r for r in map(json.loads, open(BS / "harness_default.jsonl"))}
+    broken = {r["id"]: r for r in map(json.loads, open(BS / "broken_check.jsonl"))}
+    n = 0
+    for row in map(json.loads, open(BS / "matrix.jsonl")):
+        mech = MECH.get(row.get("class"))
+        if mech is None:
+            continue
+        v, reasons = {}, {}
+        if row["id"] in harness and harness[row["id"]]["verdict"] != "not_run":   # not run = no vote
+            v["harness"] = harness[row["id"]]["verdict"]
+            reasons["harness"] = [harness[row["id"]].get("reason", "")]
+        if row["set"] == "kocher":
+            got = rejudge("kocher", sid(row["id"]))
+        elif row["set"] == "conformance":
+            s = sid(row["id"])
+            got = rejudge("conformance_upstream_long", s) or rejudge("conf_upstream", s)
+        else:
+            got = None
+        if got:
+            v["spectector"], reasons["spectector"] = got
+        if row["id"] in broken and broken[row["id"]]["verdict"] in BROKEN:
+            v["broken_check"] = BROKEN[broken[row["id"]]["verdict"]]
+        c = controls.get(row.get("control_id") or "")
+        role = c["role"] if c and c["role"] in ("positive", "negative") else None
+        print(json.dumps({"sample_id": row["id"], "set": row["set"], "class": row["class"],
+                          "mechanism": mech, "role": role, "expected": row.get("expected"),
+                          "verdicts": v, "reasons": reasons}))
+        n += 1
+    print(f"{n} PHT samples", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
