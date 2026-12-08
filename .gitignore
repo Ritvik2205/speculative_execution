@@ -213,3 +213,4 @@ eval/pairs/data/v2/pairs_injected2_*_renamed.jsonl
 
 # third-party control sources: fetched by oracle/controls/fetch_third_party.sh, never committed
 oracle/controls/third_party/
+oracle/corpus_gate/results/*.jsonl
