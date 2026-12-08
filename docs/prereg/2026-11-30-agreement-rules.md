@@ -126,3 +126,76 @@ Reason: the harness gate ("Proof-of-concept harness validation", `.scratch/label
 - 174716 and 175049 fire in 2–4 % of processes, so the five-seed rule reads them as flaky.
 
 The positive controls were fixed before these runs and are not redefined after seeing the data.
+
+### 2026-12-08: Spectector judge (rules J1–J3)
+
+Item amended: how a Spectector run becomes a verdict (upstream and Spectector-Combined alike). No audit number exists yet: the cross-tool agreement audit has not run. Implemented in `oracle/translate/spectector_verdict.py` and `oracle/translate/spectector_run.py`, one test per rule in `tests/oracle/test_translate.py`.
+
+1. **J1, weak fences.** A Spectector **safe** on a program that contains `sfence` or `mfence` becomes **abstain**. Both pinned images translate `lfence`, `mfence` and `sfence` to the same speculation barrier (`x86_table.pl`, lines 25–27). Only `lfence` counts as one here. A leak on such a program is unchanged.
+2. **J2, leak witness from an unfinished run.** A run killed at the time limit (or ending with a non-zero exit) that printed a leak witness (`[Found data leak]` or `[Found control leak]`) gives **model leak**, with the reason recorded. It abstains instead if the class is outside the requested model, or if the run reported an unsupported instruction. An unfinished run with no witness stays **unrunnable**.
+3. **J3, public-inputs policy.** A policy (`--conf-file`) is passed only where the sample's own source declares one, such as the Spectector paper's configurations for Kocher's examples. Its source is recorded with the sample. We never write or tune a policy. Every other sample runs with the default policy, which declares no public inputs. The audit reports the default policy's measured false-alarm rate next to every Spectector count: 2 of 150 Kocher examples and 1 of 45 conformance samples.
+
+Reason: "Spectector judge amendments before the audit" (`.scratch/label-verification-replan/issues/41-spectector-judge-amendments.md`) and the blind-spot matrix (`oracle/blindspot/README.md`):
+- J1: conformance F-3, where Spectector says safe on an `sfence`-only gadget whose secret the harness recovers.
+- J2: L-1 and L-2, which printed a counterexample and were then killed at 3600 s. Spectector-Combined finishes L-1 as a leak.
+- J3: W-1 and `kocher/intel/15/lfence.o2`, which are false alarms without the paper's policy.
+
+None of the audit pair sets (`pairs_hw`, pool 2, `pairs_injected`, v2 injected, `pairs_linux`) contains `sfence` or `mfence` today, so J1 changes no audit row yet.
+
+### 2026-12-08 (second): which controls count for rejection
+
+Item amended: §5, the first rejection test. No audit number exists yet. The control registry is frozen at `oracle/controls/controls.json`, sha256 `39f9feecb9800099292e8427bdf4ff35188d700e81c91913a3b45dda4855555c`: 74 positive and 76 negative controls.
+
+1. **Missed and uncovered.** A positive control is **missed** when the primary rule labels it verified safe or puts it in the disagreement bucket. It is **uncovered** when it ends single-verifier (tier C), all abstain, unrunnable, flaky or broken. The 5% threshold counts missed controls only. Uncovered controls are reported beside it, per class, as coverage; coverage is already tested by the second rejection test (verified set under 10%).
+2. **Every negative counts.** The test "any negative control labelled leak" applies to all 76 negatives, whether their basis is measured, argued from the code (the 54 Kocher negatives) or a Revizor run with no violation next to a leaking twin. "Labelled leak" means verified leak or verified model leak.
+3. **No removal by result.** A control leaves the count only for one of these reasons, none of which uses a verifier's output:
+   - the file is not the one its source describes (for a Kocher example, it does not match the build the Spectector paper used);
+   - its registry class or role contradicts its own source;
+   - it cannot be built or run for a reason unrelated to any verdict, in which case it is uncovered, not removed.
+
+   Each removal is listed in the report with its reason. A literature positive that every voter calls safe is a missed control.
+4. **Per class.** The rejection test is evaluated on V1 (PHT), the only class with enough controls (62 positive, 61 negative). The 3 benign negatives of no class count in this test too. For every other class (store bypass 4/4, L1TF 3/3, stale-data assist forwarding 3/3, branch target injection 1/1, return misprediction 1/1, as positive/negative), any missed positive or any negative labelled leak **demotes the class**: its labels reach tier C at most in that round. The primary rule is not rejected for those classes. A later round re-checks the class with its new voters, under its own amendment.
+
+Reason: "Controls counted for rejection" (`.scratch/label-verification-replan/issues/38-controls-counted-for-rejection.md`). Read literally, §5 counted uncovered controls as misses. The harness can wrap only 20 of the 58 Kocher positives today, and the 14 Revizor positives have Revizor as their only voter. So the rule would have been rejected for lack of coverage, not for wrong answers.
+
+### 2026-12-08 (third): ten repetitions for flaky; what a Revizor repetition is
+
+Item amended: §2 item 2 (flaky) and §6 (flaky split distribution). No audit number exists yet. Flake-rate measurements are not audit numbers: they were taken on a sample of the hardware labels, not joined to any pair.
+
+1. **N = 10.** Revizor and the harness run each sample 10 times, not 5. Any split, even 9 of 10, is flaky. The §6 split distribution runs from 1 of 10 to 9 of 10.
+2. **What a repetition is.**
+   - A Revizor repetition replays the label's recorded inputs with the same program and configuration (`rvzr reproduce -i`). Nothing is seeded, so repetitions differ only in what the hardware does. "Fresh seeds" does not apply to Revizor.
+   - A harness repetition is a separate process with a fresh secret, as before.
+   - Recorded inputs that stop triggering are a flake mode of their own. It is reported separately from noise, as seen once on an MDS program in "MDS one-boot replay experiment".
+3. **Labels made with 3 runs** (all existing hardware labels) are topped up to 10 before they vote. Their 3 recorded replays count toward the 10 when program, configuration, recorded inputs and executor build match (they are the same replay), so 7 more runs are needed. Until then they count as uncovered, never as labelled.
+
+Reason: "Revizor flake re-run" (`.scratch/label-verification-replan/issues/11-revizor-flake-rerun.md`, data in `oracle/revizor/results/flake_rerun_261203/`). On 336 sampled cells with 10 repetitions each, 54 were flaky. Within the first 5 repetitions only 42 of them showed a split, so 5 runs would miss about 1 flaky cell in 5.
+
+### 2026-12-08 (fourth): the audit runs per class, with voters frozen per round
+
+Item amended: §2 (who votes) and §6 (report). No audit number exists yet. This records the decision of "Which vulnerability classes this effort pursues" (`.scratch/label-verification-replan/issues/27-class-scope.md`).
+
+1. **Per class, per round.** The cross-tool agreement audit runs one mechanism class at a time. Each class is reported on its own, by mechanism name: PHT, store bypass, branch target injection, return misprediction, L1TF, stale-data assist forwarding. RETBLEED, BHI and INCEPTION rows are shown as unverified class only.
+2. **Round 1 voters, frozen now** (from the voting matrix in "Verdict mapping onto the leak definition", less the voters that have not passed their gate):
+
+   | Class | Round 1 voters |
+   |---|---|
+   | PHT (V1, and "V4" rows with a conditional branch) | harness contract front end; Spectector upstream through the translation layer (judge rules J1–J3); Revizor (10 replays) |
+   | store bypass | harness contract front end, on boots with the SSBD `prctl` |
+   | branch target injection | Revizor (mitigations-off boot only); Spectector-Combined `-v 2` (only on code with `endbr`) |
+   | return misprediction | Revizor; Spectector-Combined `-v 5` (model leak only, abstains on safe) |
+   | L1TF, stale-data assist forwarding | Revizor |
+   | unknown mechanism (branchless "V4" rows) | Revizor |
+
+3. **Round 2.** Voters that arrive later each need their own dated amendment before their round runs, and are reported in a separate round 2: harness drivers for branch target injection, return misprediction and L1TF, Haunted for store bypass, and a harness wrapper for further sample formats. No class claims a higher tier from round 1 data than its round 1 voters allow.
+4. **A label's own source does not vote twice.** Where a tool produced a pair's original label, its fresh run counts as one voter, never as confirmation of itself. For example, Spectector on the injected pairs, whose labels Spectector made through the tainted victim.
+
+### 2026-12-08 (fifth): the V1 hardware top-up runs a sample first
+
+Item amended: §2 (which hardware labels can vote) for PHT round 1. No audit number exists yet. Drawn before any top-up run.
+
+1. **Population.** Every program on either side of a SPECTRE_V1 pair in `pairs_hw` and `pairs_hw_pool2`: 791 pairs, 661 distinct programs, each matched to exactly one archived label cell with 3 recorded runs.
+2. **Phase a, the sample.** 200 pairs drawn by `oracle/revizor/scripts/v1_topup.py` (seed 20261208), stratified by pair file and kind, proportional, at least one pair per stratum: 317 programs. The drawn pair ids are in `oracle/revizor/results/v1_topup/topup_meta.json`, sha256 `3a8f3b7b39f880325e4cf94a20f484b7cd22d6b94f2e816cb611da22b3a18ade`.
+3. **Phase b.** The other 344 programs, run after phase a in the same launch.
+4. **Reporting.** PHT round 1 may report on phase a alone, labelled "sample of 200 of 791 V1 Revizor pairs", once phase a is complete. When phase b completes, the full count replaces it and both are shown. Pairs outside a completed phase are uncovered, never labelled.
+5. **Tier.** Revizor is the only round 1 voter on these programs, so they reach tier C at most (amendment 2026-12-08, fourth). The top-up makes those labels flake-checked; it does not verify them.
