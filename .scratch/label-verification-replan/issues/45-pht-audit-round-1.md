@@ -1,0 +1,27 @@
+# Cross-tool agreement audit, round 1: PHT
+
+Type: task
+Status: claimed
+Blocked by: 44
+Label: wayfinder:task
+Map: ../map.md
+
+## Question
+
+Run round 1 of the cross-tool agreement audit for PHT (V1, and "V4" rows with a conditional branch), with the round 1 voters frozen in prereg amendment 2026-12-08 (fourth): harness contract front end, Spectector upstream (judge J1–J3), Revizor (10 replays). Report under the pre-registered format, with every amendment applied: rejection judged on V1 controls (amendment 2026-12-08, second), flaky at 10 replays (third), per class (fourth).
+
+Split off from "Cross-tool agreement audit", which keeps the other classes. Its inputs (pre-registration commit, corrected input classes, translation coverage, blind-spot voting, corpus gate, judge amendments, controls, flake results) all apply here.
+
+Input (2026-12-08, from "Harness on the injected V1 pairs"): no pair reaches a verified tier in round 1. Revizor pairs: tier C at most, flake-checked by the top-up (phase a sample may be reported first, amendment 2026-12-08, fifth). Injected pairs: Spectector counted once (it made their labels), tier C. Linux pairs: no voter. Report the harness-judged PHT samples (Kocher, conformance suite, FastSpec gadgets) as the round's verified PHT set, separately from the pairs.
+
+## Progress (2026-12-08)
+
+Audit code committed before any join to the pairs: `b49cc9263` (`oracle/audit/`: rules, sources, stats, run). Pre-registration with all 2026-12-08 amendments: `b5e0164a9`.
+
+Inputs built so far:
+
+- **PHT samples and controls** (`oracle/audit/inputs/pht_samples.jsonl`, `oracle/audit/samples.py`): 194 rows. Kocher 150, conformance V1 and benign 35, Revizor V1 control programs 6, FastSpec's 3 released V1 gadgets. Spectector verdicts re-judged from the stored raw outputs under J1–J3; harness and broken-check verdicts passed through; harness `not_run` is no vote.
+- **Broken check on the injected programs** (`oracle/archleak/tainted.py`): ticket 33's differential Unicorn check mapped onto the tainted victim. Mapping chosen here (owner may revise): `sz` = 16; `arr`'s 16 bytes public and fixed; secret = the 32 bytes after `arr`; inputs as in ticket 33; other memory in the low 8 MB reads as public zeros where Spectector would leave it symbolic. Unicorn's flat 64-bit mode cannot touch negative addresses, which the zero world needs, so it runs with paging.
+- **Spectector second run on the injected programs** (`oracle/audit/spectector_rerun.{py,sbatch}`): the first run's stdout was not kept and the prereg needs one re-run for determinism. 9,087 programs bundled at `~/specexec_jobs/spec_rerun/`; waiting on cluster access. Same command and the victim's own declared configuration (`zero_world_v1`, J3).
+
+Finding on the way: LLVM 20's `llvm-mc` assembles text that is no x86 instruction (e.g. `sall %r8d, %esi`, a shift by a register other than `%cl`) as an Intel APX instruction with a different meaning. The translation layer now refuses such text (`39762b457`). It changes no committed result (0 of 396 corpus-gate, 150 Kocher, 38 conformance programs), but generator-derived programs, including injected pairs, carry it.

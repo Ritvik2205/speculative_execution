@@ -43,7 +43,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from oracle.audit import sources as S  # noqa: E402
-from oracle.translate.spectector_verdict import (ABSTAIN, LEAK, SAFE, Judgement, judge,  # noqa: E402
+from oracle.translate import asm as _asm  # noqa: E402
+from oracle.translate.spectector_verdict import (ABSTAIN, LEAK, SAFE, UNRUNNABLE, Judgement, judge,  # noqa: E402
                                                  judge_unfinished, parse_stats)
 
 BUILD = ROOT / "oracle/build/gate_min/oracle/build"
@@ -97,6 +98,9 @@ def cmd_bundle(a):
 
 
 def judge_files(js: Path | None, out: Path | None, rc: Path | None, src: Path) -> Judgement:
+    a = _asm.assemble(src.read_text())          # the translate runner's gate: no verdict on text
+    if not a.ok:                                # no assembler accepts as x86 (APX included)
+        return Judgement(UNRUNNABLE, reasons=[f"does not assemble: {a.error}"])
     stdout = out.read_text(errors="replace") if out and out.exists() else ""
     code = rc.read_text().strip() if rc and rc.exists() else "0"
     if code != "0" or not (js and js.exists()):
