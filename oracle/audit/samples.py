@@ -86,6 +86,18 @@ def main():
                           "mechanism": mech, "role": role, "expected": row.get("expected"),
                           "verdicts": v, "reasons": reasons}))
         n += 1
+    # FastSpec's released V1 gadgets: harness-judged, not in the matrix or the control registry
+    # (ticket "FastSpec released-gadget audit"). Ids and verdicts only.
+    for i, h in harness.items():
+        if not i.startswith("fastspec/"):
+            continue
+        v = {"harness": h["verdict"]}
+        if i in broken and broken[i]["verdict"] in BROKEN:
+            v["broken_check"] = BROKEN[broken[i]["verdict"]]
+        print(json.dumps({"sample_id": i, "set": "fastspec", "class": "SPECTRE_V1", "mechanism": "PHT",
+                          "role": None, "expected": "leak", "verdicts": v,
+                          "reasons": {"harness": [h.get("reason", "")] + h.get("flags", [])}}))
+        n += 1
     print(f"{n} PHT samples", file=sys.stderr)
 
 
