@@ -1,0 +1,122 @@
+{
+  "by_set": {
+    "conformance": {
+      "lossless_parsed": 34,
+      "lossy": 9,
+      "unassemblable": 2
+    },
+    "kocher": {
+      "lossless_parsed": 150
+    },
+    "revizor_hw": {
+      "lossy": 1065,
+      "lossless_parsed": 7
+    },
+    "corpus:v54_train": {
+      "lossy": 2035,
+      "unassemblable": 28,
+      "lossless_parsed": 30
+    },
+    "corpus:v54_test": {
+      "lossy": 580,
+      "lossless_parsed": 15
+    },
+    "corpus:v55_train": {
+      "lossy": 3049,
+      "unassemblable": 176,
+      "lossless_parsed": 87
+    }
+  },
+  "loss_reasons": {
+    "conformance": {
+      "Spectector does not model 'clflush'": 2,
+      "does not assemble: invalid operand for instruction": 2,
+      "Spectector does not model 'endbr64'": 2,
+      "Spectector does not model 'cpuid'": 1,
+      "Spectector parser: undeclared label ext_lfence": 1,
+      "Spectector parser: undeclared label ext_ret": 1,
+      "Spectector does not model 'register %ch'": 1,
+      "Spectector does not model 'register %r9w'": 1,
+      "Spectector does not model 'memory-indirect call'": 1
+    },
+    "revizor_hw": {
+      "Spectector parser: unsupported 'lock'": 275,
+      "Spectector does not model 'cmovnpw'": 108,
+      "Spectector does not model 'cmovpl'": 105,
+      "Spectector does not model 'cmovnol'": 100,
+      "Spectector does not model 'cmovnpl'": 91,
+      "Spectector does not model 'cmovpq'": 90,
+      "Spectector does not model 'cmovow'": 87,
+      "Spectector does not model 'cmovoq'": 86,
+      "Spectector does not model 'cmovnow'": 74,
+      "Spectector does not model 'cmovnoq'": 71,
+      "Spectector does not model 'cmovol'": 70,
+      "Spectector does not model 'cmovpw'": 69,
+      "Spectector does not model 'cmovnpq'": 67,
+      "Spectector parser: unsupported 'btcq'": 51,
+      "Spectector parser: unsupported 'btq'": 50
+    },
+    "corpus:v54_train": {
+      "name neutralised to a placeholder (e.g. <fn>)": 1463,
+      "branch target outside the window": 1317,
+      "Spectector does not model 'clflush'": 40,
+      "Spectector parser: unsupported 'rdtsc'": 30,
+      "Spectector does not model 'endbr64'": 22,
+      "Spectector does not model 'memory-indirect callq'": 18,
+      "Spectector parser: undeclared label ..B1.3": 16,
+      "Spectector parser: unsupported 'movq'": 12,
+      "Spectector parser: unsupported 'verw'": 6,
+      "does not assemble: invalid instruction mnemonic 'mds_store_forwarding_bypass'": 4,
+      "Spectector parser: undeclared label ..B1.5": 4,
+      "Spectector parser: undeclared label ..B2.3": 4,
+      "Spectector parser: unsupported 'movntdqa'": 3,
+      "does not assemble: invalid instruction mnemonic 'v4_fence_bypass_test'": 2,
+      "does not assemble: invalid instruction mnemonic 'mds_store_buf_clear'": 2
+    },
+    "corpus:v54_test": {
+      "name neutralised to a placeholder (e.g. <fn>)": 415,
+      "branch target outside the window": 271,
+      "Spectector parser: unsupported 'rdtsc'": 36,
+      "Spectector does not model 'memory-indirect callq'": 16,
+      "Spectector parser: unsupported 'movq'": 15,
+      "Spectector does not model 'clflush'": 8,
+      "Spectector does not model 'endbr64'": 8,
+      "Spectector parser: unsupported 'verw'": 4,
+      "Spectector parser: unsupported 'rdtscp'": 1
+    },
+    "corpus:v55_train": {
+      "name neutralised to a placeholder (e.g. <fn>)": 2172,
+      "branch target outside the window": 1998,
+      "Spectector does not model 'clflush'": 113,
+      "Spectector parser: unsupported 'rdtsc'": 55,
+      "Spectector does not model 'memory-indirect callq'": 41,
+      "Spectector parser: unsupported 'verw'": 33,
+      "Spectector does not model 'endbr64'": 22,
+      "does not assemble: invalid instruction mnemonic 'mds_store_forwarding_bypass'": 19,
+      "Spectector parser: undeclared label ..B1.3": 16,
+      "Spectector parser: unsupported 'movntdqa'": 15,
+      "does not assemble: invalid instruction mnemonic 'l1tf_measure_access'": 14,
+      "does not assemble: invalid instruction mnemonic 'l1tf_time_with_rdtscp'": 14,
+      "does not assemble: invalid instruction mnemonic 'rdtsc64'": 12,
+      "does not assemble: invalid instruction mnemonic 'rdtscp64'": 12,
+      "does not assemble: invalid instruction mnemonic 'v4_fence_bypass_test'": 12
+    }
+  },
+  "corpus_arch": {
+    "v54/data/v54_train.jsonl": {
+      "arm64": 3434,
+      "x86_64": 2093,
+      "arm32": 5
+    },
+    "v54/data/v54_test.jsonl": {
+      "arm64": 1063,
+      "x86_64": 595,
+      "arm32": 12
+    },
+    "v55/data/v55_train.jsonl": {
+      "arm64": 3629,
+      "x86_64": 3312,
+      "arm32": 6
+    }
+  }
+}

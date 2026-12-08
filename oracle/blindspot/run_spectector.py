@@ -50,7 +50,8 @@ def kocher(conf: bool) -> list[tuple[dict, Sample]]:
         cfg = (base / loc["spectector_config"]).read_text()
         entry = re.search(r"entries\(\[(\w+)\]\)", cfg).group(1)
         s = Sample(_sid(c["id"]), (base / loc["path"]).read_text(), entry, c["class"],
-                   cfg if conf else None)
+                   cfg if conf else None,
+                   f"{loc['repo']}:{loc['spectector_config']}" if conf else None)
         out.append(({"id": c["id"], "role": c["role"], "expected": c["expected"],
                      "published": c.get("published", {}).get("spectector_paper")}, s))
     return out
