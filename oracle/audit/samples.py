@@ -13,8 +13,9 @@ Verdicts:
                 declared public-inputs policy, J3); the conformance suite uses
                 the default policy; L-1 and L-2 use their 3600 s runs.
   broken_check  the Unicorn differential check (broken_check.jsonl).
-  revizor       absent: the control programs' Revizor labels have 3 runs, so
-                they are uncovered until topped up (amendment 2026-12-08, third).
+  revizor       the control programs' 10-replay verdicts from the V1 top-up
+                (phases a, b, c; oracle.audit.sources.revizor_cells); absent
+                (uncovered) until a program has all 10 (amendment 2026-12-08, third).
 
 Role (positive / negative) comes from the frozen control registry
 (oracle/controls/controls.json) via the matrix's control_id.
@@ -60,6 +61,10 @@ def main():
     controls = {c["id"]: c for c in json.load(open(ROOT / "oracle/controls/controls.json"))["controls"]}
     harness = {r["id"]: r for r in map(json.loads, open(BS / "harness_default.jsonl"))}
     broken = {r["id"]: r for r in map(json.loads, open(BS / "broken_check.jsonl"))}
+    from oracle.audit.sources import revizor_cells
+    rev = revizor_cells(ROOT / "oracle/revizor/results/v1_topup",
+                        Path.home() / "specexec-archive/audit25/input_class.json",
+                        ROOT / ".scratch/label-verification-replan/assets/25-unrunnable-labels.jsonl")
     n = 0
     for row in map(json.loads, open(BS / "matrix.jsonl")):
         mech = MECH.get(row.get("class"))
@@ -80,6 +85,12 @@ def main():
             v["spectector"], reasons["spectector"] = got
         if row["id"] in broken and broken[row["id"]]["verdict"] in BROKEN:
             v["broken_check"] = BROKEN[broken[row["id"]]["verdict"]]
+        if row["set"] == "revizor":                     # revizor/<CLS>/<violation-...>/<variant>
+            _, _, grp, var = row["id"].split("/")
+            if (grp, var) in rev:
+                v["revizor"], reasons["revizor"] = rev[(grp, var)].verdict, rev[(grp, var)].reasons
+            if row["class"] in MECH:
+                v.setdefault("broken_check", "safe")    # CT-SEQ: not broken by construction
         c = controls.get(row.get("control_id") or "")
         role = c["role"] if c and c["role"] in ("positive", "negative") else None
         print(json.dumps({"sample_id": row["id"], "set": row["set"], "class": row["class"],

@@ -25,3 +25,13 @@ Inputs built so far:
 - **Spectector second run on the injected programs** (`oracle/audit/spectector_rerun.{py,sbatch}`): the first run's stdout was not kept and the prereg needs one re-run for determinism. 9,087 programs bundled at `~/specexec_jobs/spec_rerun/`; waiting on cluster access. Same command and the victim's own declared configuration (`zero_world_v1`, J3).
 
 Finding on the way: LLVM 20's `llvm-mc` assembles text that is no x86 instruction (e.g. `sall %r8d, %esi`, a shift by a register other than `%cl`) as an Intel APX instruction with a different meaning. The translation layer now refuses such text (`39762b457`). It changes no committed result (0 of 396 corpus-gate, 150 Kocher, 38 conformance programs), but generator-derived programs, including injected pairs, carry it.
+
+### Deferred: cluster work (2026-12-08)
+
+Owner cannot log into the cluster right now. When access is back:
+
+1. `rsync -a ~/specexec_jobs/spec_rerun/ icf:specexec_jobs/spec_rerun/` and copy `oracle/audit/spectector_rerun.sbatch` to the cluster checkout.
+2. `sbatch --propagate=NONE --array=0-39%8 oracle/audit/spectector_rerun.sbatch` (check `oracle/apptainer/spectector.sif` exists on shared storage first).
+3. Fetch `eval/cluster_out/spec_rerun/shard_*.tar`, untar into `eval/cluster_out/spec_rerun/`, then `python3 -m oracle.audit.spectector_rerun collect --results eval/cluster_out/spec_rerun --out oracle/audit/inputs/injected_spectector.jsonl`.
+
+Fallback without the cluster: the same 9,087 programs run locally in Docker (amd64 emulation); see timing note below.

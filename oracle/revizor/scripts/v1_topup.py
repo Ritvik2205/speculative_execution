@@ -30,6 +30,7 @@ import collections
 import json
 import os
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -130,6 +131,39 @@ def cmd_sample(a) -> int:
     return 0
 
 
+def cmd_controls(a) -> int:
+    """Phase c: the V1 control programs (frozen registry, amendment 2026-12-08 second) that
+    phases a and b do not replay, so each control has 10 replays for the rejection test."""
+    idx = cell_index(a.archive)
+    reg = json.load(open(Path(__file__).resolve().parents[3] / "oracle/controls/controls.json"))["controls"]
+    planned = set()
+    for phase in ("a", "b"):
+        f = Path(a.out) / phase / "plan.jsonl"
+        if f.exists():
+            planned |= {json.loads(l)["asm_sha256"] for l in open(f)}
+    cells = []
+    for c in reg:
+        m = re.match(r"^revizor/SPECTRE_V1/(violation-[\d-]+)/(\w+)$", c["id"])
+        if not m:
+            continue
+        cell = idx.get((m.group(1), m.group(2)))
+        if cell is None:
+            raise SystemExit(f"control {c['id']} has no archived cell")
+        if cell["asm_sha256"] in planned:
+            continue
+        planned.add(cell["asm_sha256"])
+        cells.append({**cell, "stratum": cell["prior"], "arms": ["smt_on"], "control": c["id"], "role": c["role"]})
+    d = Path(a.out) / "c"
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "plan.jsonl", "w") as f:
+        for i, c in enumerate(cells):
+            f.write(json.dumps({**c, "cell": i}) + "\n")
+    print(f"phase c: {len(cells)} control programs not in phases a/b -> {d / 'plan.jsonl'}")
+    for c in cells:
+        print(" ", c["control"], c["role"], c["prior_runs"])
+    return 0
+
+
 def ten_replay_verdict(prior: list[str], new: list[str]) -> str:
     """Prereg amendment 2026-12-08 (third): any split of 10 is flaky."""
     runs = prior[:3] + new
@@ -141,7 +175,7 @@ def ten_replay_verdict(prior: list[str], new: list[str]) -> str:
 def cmd_report(a) -> int:
     out = Path(a.root)
     prog = {}
-    for phase in ("a", "b"):
+    for phase in ("a", "b", "c"):
         d = out / phase
         if not (d / "plan.jsonl").exists():
             continue
@@ -154,7 +188,7 @@ def cmd_report(a) -> int:
             prog[(c["group"].split("_")[-1], c["variant"])] = {
                 "phase": phase, "prior": c["prior"], "verdict": ten_replay_verdict(c["prior_runs"], new[i])}
     lines = ["# V1 label top-up: 10-replay verdicts", ""]
-    for phase in ("a", "b"):
+    for phase in ("a", "b", "c"):
         ps = [p for p in prog.values() if p["phase"] == phase]
         if not ps:
             continue
@@ -176,13 +210,16 @@ def cmd_report(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("controls")
+    c.add_argument("--archive", default=os.path.expanduser("~/specexec-archive/i5"))
+    c.add_argument("--out", default="oracle/revizor/results/v1_topup")
     s = sub.add_parser("sample")
     s.add_argument("--archive", default=os.path.expanduser("~/specexec-archive/i5"))
     s.add_argument("--out", required=True)
     r = sub.add_parser("report")
     r.add_argument("--root", required=True)
     a = ap.parse_args(argv)
-    return {"sample": cmd_sample, "report": cmd_report}[a.cmd](a)
+    return {"sample": cmd_sample, "report": cmd_report, "controls": cmd_controls}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -80,24 +80,18 @@ def _input_class_floor(input_class_json: Path) -> dict:
     return {g: min(v) for g, v in orig.items()}
 
 
-def revizor_topup(topup_local: Path, pairs: list[dict], input_class_json: Path,
-                  unrunnable_labels: Path) -> dict[str, VerdictRecord]:
-    """10-replay Revizor verdicts for the pair sides in the top-up plans."""
+def revizor_cells(topup_local: Path, input_class_json: Path,
+                  unrunnable_labels: Path) -> dict[tuple[str, str], VerdictRecord]:
+    """10-replay Revizor verdicts per (violation group suffix, variant), over the
+    top-up phases a, b (pair programs) and c (control programs)."""
     floor = _input_class_floor(input_class_json)
     unrun25 = set()
     if unrunnable_labels.exists():
         for line in open(unrunnable_labels):
             r = json.loads(line)
             unrun25.add((r["group"], r["variant"]))
-    side_key = {}
-    for p in pairs:
-        if p["label_source"] != "hardware":
-            continue
-        g = p["base"].split("::")[1]
-        for side, v in zip(("leak", "safe"), p["kind"].split("|")):
-            side_key[(g, v)] = p[f"{side}_key"]
     out = {}
-    for phase in ("a", "b"):
+    for phase in ("a", "b", "c"):
         d = topup_local / phase
         if not (d / "plan.jsonl").exists():
             continue
@@ -117,10 +111,6 @@ def revizor_topup(topup_local: Path, pairs: list[dict], input_class_json: Path,
                 if r["outcome"] == "violation":
                     positive_boot[(plan[cell]["cls"], boots.get(r["rep"]))] = True
         for cell, c in plan.items():
-            g = c["group"].split("_")[-1]
-            k = side_key.get((g, c["variant"]))
-            if k is None:
-                continue
             new = sorted(runs.get(cell, []), key=lambda r: r["rep"])
             outcomes = list(c["prior_runs"][:3]) + [r["outcome"] for r in new]
             meta = {"phase": phase, "group": c["group"], "variant": c["variant"],
@@ -145,7 +135,22 @@ def revizor_topup(topup_local: Path, pairs: list[dict], input_class_json: Path,
                     v, why = SAFE, ["0 of 10 replays violated; same-class violation in every top-up boot"]
                 else:
                     v, why = ABSTAIN, ["0 of 10 replays violated; no same-boot positive"]
-            out[k] = VerdictRecord("revizor", v, why, "revizor@df67198", meta)
+            out[(c["group"].split("_")[-1], c["variant"])] = VerdictRecord("revizor", v, why, "revizor@df67198", meta)
+    return out
+
+
+def revizor_topup(topup_local: Path, pairs: list[dict], input_class_json: Path,
+                  unrunnable_labels: Path) -> dict[str, VerdictRecord]:
+    """10-replay Revizor verdicts for the pair sides, keyed by program."""
+    cells = revizor_cells(topup_local, input_class_json, unrunnable_labels)
+    out = {}
+    for p in pairs:
+        if p["label_source"] != "hardware":
+            continue
+        g = p["base"].split("::")[1]
+        for side, v in zip(("leak", "safe"), p["kind"].split("|")):
+            if (g, v) in cells:
+                out[p[f"{side}_key"]] = cells[(g, v)]
     return out
 
 

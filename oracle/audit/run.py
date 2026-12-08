@@ -35,6 +35,15 @@ PAIR_FILES = ["eval/pairs/data/pairs_hw.jsonl", "eval/pairs/data/pool2/pairs_hw_
               "eval/pairs/data/v2/pairs_injected2_val.jsonl", "eval/pairs/data/v2/pairs_injected2_test.jsonl",
               "eval/pairs/data/pairs_linux.jsonl"]
 MECH = "PHT"
+CONTROLS = "oracle/controls/controls.json"
+CONTROLS_SHA256 = "39f9feecb9800099292e8427bdf4ff35188d700e81c91913a3b45dda4855555c"   # amendment 2026-12-08, second
+
+
+def check_registry():
+    import hashlib
+    h = hashlib.sha256((ROOT / CONTROLS).read_bytes()).hexdigest()
+    if h != CONTROLS_SHA256:
+        raise SystemExit(f"{CONTROLS} sha256 {h} is not the frozen {CONTROLS_SHA256}")
 
 
 def _git(*a):
@@ -170,6 +179,13 @@ def report(a, pairs, matrix, sources, samples):
     fence_twins = [p for p in pairs if p["kind"].split("|")[-1] in ("fence_all", "fence")]
     fv = sum(matrix[p["safe_key"]]["outcome"].bucket == R.B_SAFE for p in fence_twins)
     revv = [sources["revizor"][k].verdict for k in matrix if k in sources["revizor"]]
+    if samples:
+        neg = [s for s in samples if s.get("role") == "negative" and "spectector" in s["verdicts"]]
+        fa = [s for s in neg if s["verdicts"]["spectector"] in R.LEAKY]
+        voted = [s for s in neg if s["verdicts"]["spectector"] in R.VOTED]
+        L += ["", "Spectector default-policy false alarms (ticket \"Spectector judge amendments\"): "
+              f"{len(fa)} of {len(voted)} negative controls it voted on are model leak"
+              + (f" ({', '.join(s['sample_id'] for s in fa)})." if fa else ".")]
     L += ["", "## Predictions (section 7)", "", "| quantity | prediction | measured |", "|---|---|---|",
           f"| V1: Spectector and Revizor raw agreement, co-adjudicated | ≥ 85% | "
           f"{(T.raw(co) * 100):.1f}% of {len(co)}" if co else "| V1: Spectector and Revizor raw agreement, co-adjudicated | ≥ 85% | no co-adjudicated program |",
@@ -191,6 +207,7 @@ def main(argv=None):
     ap.add_argument("--samples")
     ap.add_argument("--input-class", default=str(Path.home() / "specexec-archive/audit25/input_class.json"))
     a = ap.parse_args(argv)
+    check_registry()
     pairs, matrix, sources = build(a)
     samples = [json.loads(l) for l in open(a.samples)] if a.samples else []
     text, rej = report(a, pairs, matrix, sources, samples)
