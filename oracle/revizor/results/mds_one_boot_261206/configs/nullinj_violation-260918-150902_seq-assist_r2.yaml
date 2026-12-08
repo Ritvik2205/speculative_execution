@@ -1,0 +1,28 @@
+# contract
+contract_observation_clause: ct
+
+# tested instructions
+instruction_categories:
+  - BASE-BITBYTE
+  - BASE-CMOV
+  - BASE-LOGICAL
+
+# environment
+actors:
+  - main:
+    - data_properties:
+      - accessed: False
+
+# fuzzing configuration
+program_size: 20
+avg_mem_accesses: 10
+
+program_generator_seed: 553870163
+
+# mds_replay_ab: contract refinement
+contract_execution_clause:
+  - seq-assist
+enable_speculation_filter: false
+enable_observation_filter: false
+inputs_per_class: 2
+data_generator_seed: 436427736

@@ -10,10 +10,16 @@ set -uo pipefail
 U="${SUDO_USER:-ritvik}"; H="/home/$U"; ROOT="$H/rvzr_flake"; KM="$H/sca-fuzzer/rvzr/executor_km"
 
 if ! grep -q '^rvzr_executor ' /proc/modules; then
-  echo "rvzr_executor not loaded; building for $(uname -r)"
-  sudo -u "$U" make -C "$KM" clean >/dev/null 2>&1 || true
-  sudo -u "$U" make -C "$KM" || { echo "ABORT: module build failed"; exit 1; }
-  insmod "$KM/rvzr_executor.ko" || { echo "ABORT: insmod failed"; exit 1; }
+  KO="$KM/rvzr_executor.ko"
+  # The Makefile builds with M=$(PWD); sudo drops PWD, and its `| grep` hides a failed build.
+  # So reuse a .ko already built for this kernel, else build with PWD set and check the result.
+  if [ "$(modinfo -F vermagic "$KO" 2>/dev/null | cut -d' ' -f1)" != "$(uname -r)" ]; then
+    echo "rvzr_executor not built for $(uname -r); building"
+    sudo -u "$U" env PWD="$KM" make -C "$KM" clean >/dev/null 2>&1 || true
+    sudo -u "$U" env PWD="$KM" make -C "$KM"
+    [ "$(modinfo -F vermagic "$KO" 2>/dev/null | cut -d' ' -f1)" = "$(uname -r)" ] || { echo "ABORT: module build failed"; exit 1; }
+  fi
+  insmod "$KO" || { echo "ABORT: insmod failed"; exit 1; }
 fi
 grep -q '^rvzr_executor ' /proc/modules || { echo "ABORT: rvzr_executor not loaded"; exit 1; }
 [ "$(cat /sys/class/power_supply/A*/online 2>/dev/null | head -1)" = "1" ] || { echo "ABORT: not on AC power"; exit 1; }

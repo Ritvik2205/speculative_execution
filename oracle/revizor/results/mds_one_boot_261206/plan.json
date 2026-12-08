@@ -1,0 +1,114 @@
+{
+ "plan_seed": 20261206,
+ "filter_reps": 10,
+ "nullinj_reps": 3,
+ "nullinj_inputs": 100,
+ "programs": [
+  {
+   "dir": "/home/ritvik/rvzr_runs/baseline/MDS/violation-260811-074739",
+   "group": "aug_mds",
+   "cls": "MDS",
+   "id": "violation-260811-074739",
+   "asm_sha256": "234ade81f7172293f3eefd1e9998a1c3aedbd11a428160641aba2b4dcd08c0a9",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_runs/baseline/MDS/violation-260811-074926",
+   "group": "aug_mds",
+   "cls": "MDS",
+   "id": "violation-260811-074926",
+   "asm_sha256": "20398837b0f3177c8859f27c00fff88ec2c15d1b55fd63ced521e33a8442ea64",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_runs/baseline/MDS/violation-260811-075123",
+   "group": "aug_mds",
+   "cls": "MDS",
+   "id": "violation-260811-075123",
+   "asm_sha256": "44543fcd7115581f9d720c06361934987caea8cd42e216f643797f932602281e",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_flake/src/rvzr_runs/mc_260918_104145/mds/1578476043/violation-260918-134807",
+   "group": "oct_mds",
+   "cls": "MDS",
+   "id": "violation-260918-134807",
+   "asm_sha256": "7b441b9bb659061e572b593bd9a070b271f73e6de13eae61556749e2b06b7cb6",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_flake/src/rvzr_runs/mc_260918_104145/mds/1066956768/violation-260918-140644",
+   "group": "oct_mds",
+   "cls": "MDS",
+   "id": "violation-260918-140644",
+   "asm_sha256": "c666b2be313f2e5c582cfd8b1f4bdb1647dc051f2a49b437136f2c53d104cbde",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_flake/src/rvzr_runs/mc_260918_104145/mds/818448990/violation-260918-142440",
+   "group": "oct_mds",
+   "cls": "MDS",
+   "id": "violation-260918-142440",
+   "asm_sha256": "e3f7dfdee066bce085dcc8cf53a3f3c97ce63c91a24e1f456541438a9b6956c3",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_flake/src/rvzr_runs/mc_260918_104145/mds/264817926/violation-260918-133242",
+   "group": "oct_mds",
+   "cls": "MDS",
+   "id": "violation-260918-133242",
+   "asm_sha256": "da8badeec3cfd8d7ed08d6666627424d372268256fd3db131a7e3affac13022e",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_flake/src/rvzr_runs/mc_260918_104145/mds/553870163/violation-260918-150902",
+   "group": "oct_mds",
+   "cls": "MDS",
+   "id": "violation-260918-150902",
+   "asm_sha256": "26ea68bc80dce5a4265de5915c1fc0ba759e4bdfe11892c895d0fe88df9ead45",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_runs/baseline/L1TF/violation-260811-075907",
+   "group": "l1tf_control",
+   "cls": "L1TF",
+   "id": "violation-260811-075907",
+   "asm_sha256": "1838f2fd305c072fced9dd9119fe4b43774a7a282bf94be6bbcf877293a94e80",
+   "n_inputs": 200
+  },
+  {
+   "dir": "/home/ritvik/rvzr_runs/baseline/L1TF/violation-260811-080043",
+   "group": "l1tf_control",
+   "cls": "L1TF",
+   "id": "violation-260811-080043",
+   "asm_sha256": "e8ddfdc2b0141e36c3bdae36ad3fe32ff31b96f26a6a99ed65f66351bcafb8bb",
+   "n_inputs": 200
+  }
+ ],
+ "nullinj_seeds": {
+  "violation-260811-074739/0": 1073326378,
+  "violation-260811-074739/1": 1375989935,
+  "violation-260811-074739/2": 689238079,
+  "violation-260811-074926/0": 1845399916,
+  "violation-260811-074926/1": 1357668992,
+  "violation-260811-074926/2": 1373469164,
+  "violation-260811-075123/0": 325178948,
+  "violation-260811-075123/1": 1560432780,
+  "violation-260811-075123/2": 864668432,
+  "violation-260918-134807/0": 2116475214,
+  "violation-260918-134807/1": 1936226233,
+  "violation-260918-134807/2": 2076524936,
+  "violation-260918-140644/0": 2112565825,
+  "violation-260918-140644/1": 1983429921,
+  "violation-260918-140644/2": 1541183662,
+  "violation-260918-142440/0": 1690045275,
+  "violation-260918-142440/1": 1090075514,
+  "violation-260918-142440/2": 1794132672,
+  "violation-260918-133242/0": 1527404371,
+  "violation-260918-133242/1": 1474770688,
+  "violation-260918-133242/2": 666315731,
+  "violation-260918-150902/0": 854956003,
+  "violation-260918-150902/1": 439153523,
+  "violation-260918-150902/2": 436427736
+ }
+}
