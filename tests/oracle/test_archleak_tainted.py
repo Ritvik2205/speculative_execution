@@ -49,3 +49,12 @@ def test_apx_only_text_is_unrunnable():
     from oracle.archleak.tainted import check_text
     r = check_text(victim(["sall %r8d, %esi"]))
     assert r["verdict"] == "unrunnable" and "APX" in r["reasons"][0]
+
+
+def test_pointer_loaded_from_arr_is_dereferenceable():
+    # arr is symbolic for Spectector; the zero world fills it with zeros, so a pointer
+    # read from arr is 0 and -16(ptr) lands on the mapped top page. archleak-tainted@1
+    # filled arr with 0x55 bytes and this program faulted on every input.
+    from oracle.archleak.tainted import check_text
+    r = check_text(victim(["leaq arr(%rip), %rax", "movq (%rax), %rdi", "movq %rcx, -16(%rdi)"]))
+    assert r["verdict"] == "not_broken" and r["faulting_inputs"] == 0, r

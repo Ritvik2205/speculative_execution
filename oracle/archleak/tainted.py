@@ -11,7 +11,7 @@ injected pairs (gen/synth/spectector_gadgets.py, render_spec_gate_tainted),
 mapping the harness contract onto that victim:
 
     array1_size -> sz        (16)
-    array1      -> arr       (16 public bytes, fixed)
+    array1      -> arr       (16 public bytes, all zero)
     secret      -> the 32 bytes directly after arr
     inputs      -> every in-bounds index, the bound, every out-of-bounds
                    offset that reaches the secret, one far value (as ticket 33)
@@ -42,7 +42,7 @@ from unicorn.x86_const import UC_X86_REG_CR0, UC_X86_REG_CR3, UC_X86_REG_CR4, UC
 
 ROOT = Path(__file__).resolve().parents[2]
 LLVM = "/opt/homebrew/opt/llvm/bin"
-VERSION = "archleak-tainted@1 (unicorn %s)"
+VERSION = "archleak-tainted@2 (unicorn %s)"
 
 # ---- layout: everything below 2 GB so absolute disp32 addressing works -------
 # virtual layout (all inside the identity-mapped low 8 MB, plus the top page)
@@ -53,7 +53,10 @@ SZ, ARR = DATA, DATA + 0x40
 A1_SIZE, SECRET_LEN = 16, 32
 SECRET = ARR + A1_SIZE
 OTHER = DATA + 0x1000                    # other symbols, 0x100 apart
-ARR_BYTES = bytes(random.Random(20261208).randrange(256) for _ in range(A1_SIZE))
+# Spectector leaves arr symbolic; zeros match the zero world. (archleak-tainted@1
+# used a seeded draw that came out as 16 x 0x55, so a pointer loaded from arr was
+# non-canonical and 381 injected programs faulted on every input for that reason.)
+ARR_BYTES = bytes(A1_SIZE)
 
 _RIPSYM = re.compile(r"\b([A-Za-z_][\w.$]*)\(%rip\)")
 
