@@ -35,3 +35,5 @@ Owner cannot log into the cluster right now. When access is back:
 3. Fetch `eval/cluster_out/spec_rerun/shard_*.tar`, untar into `eval/cluster_out/spec_rerun/`, then `python3 -m oracle.audit.spectector_rerun collect --results eval/cluster_out/spec_rerun --out oracle/audit/inputs/injected_spectector.jsonl`.
 
 Fallback without the cluster: the same 9,087 programs run locally in Docker (amd64 emulation); see timing note below.
+
+**Submitted 2026-12-09:** Slurm job `3781437` (array 0-39, at most 8 at once), `~/speculative_execution/oracle/apptainer/spectector.sif` sha256 `864f8a5d33be2403d4f8816a248adeef93bed9af50620959ff0de01c5a1d766d`. The first run used the pinned Docker image on the Mac (`spectector@sha256:68fcf243…`); the re-run uses the cluster's sif of the upstream image, so a run-1/run-2 difference could also come from the build, and will be checked before any is called flaky.
