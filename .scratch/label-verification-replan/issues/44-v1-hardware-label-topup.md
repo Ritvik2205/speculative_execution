@@ -38,3 +38,5 @@ Run after phase b finishes, on the i5:
         $PY $R/flake_rerun.py run --arms smt_on --max-reps 7 --root $R/c >> $R/c/run.log 2>&1
 
 (About 20 minutes; same flags as `v1_topup_launch.sh`. The executor module must still be the one loaded for a/b.)
+
+**Phase a done 2026-12-10 02:31** (i5, SMT on, AC on, no reboot; 2,219 runs, 0 errors, 7 boots in `env.jsonl`). 10-replay verdicts over 317 programs: 156 mitigated -> 0/10 (all 156), 158 vulnerable -> 141 at 10/10, 20 flaky (new 7 runs: 12 at 6/7, 3 at 5/7, 3 at 4/7, 1 at 3/7, 1 at 1/7). Report: `oracle/revizor/results/v1_topup/report.md`. Phase b started straight after (pass 2/7 at 07:21, about 75 runs an hour, so done around Fri 11 Dec mid-morning); phase c follows by hand.
