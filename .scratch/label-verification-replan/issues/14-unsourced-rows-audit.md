@@ -32,3 +32,10 @@ Row -> program table: `oracle/audit/unsourced.py` -> `oracle/audit/inputs/unsour
 | SafeSide | 69 | 18 programs; would need running third-party code (owner go-ahead) |
 
 Next, after round 1: join round 1 verdicts for the 20 matched rows; run Spectector (Mac) on the other 59 Spectector-benchmark programs under a dated amendment; FastSpec and SafeSide rows stay unverified unless their programs are fetched (FastSpec) or the owner allows running SafeSide.
+
+**2026-12-10, source programs fetched (owner: "download the required dataset").** Programs on disk under `oracle/build/ext/` (third-party, never committed):
+- FastSpec: the dataset ships inside the FastSpec repository (`dataset/dataset_a*`, 5 parts, ~470 MB) but the local clone was sparse. Blobs fetched at commit `813230aa`; only the 244 `spectre_train` gadgets the rows name extracted to `oracle/build/ext/fastspec_dataset/`. 239 of 244 windows occur in their gadget.
+- SafeSide: `google/safeside` cloned at `31dca2da` (shallow); the 18 programs rebuilt with the v53 ingest recipe (`clang++ -target x86_64-apple-macos -O<n> -S -fno-exceptions -DSAFESIDE_LINUX=1`, Apple clang 21) into `oracle/build/ext/safeside_asm/`. 67 of 69 windows occur in the rebuilt program, so the rebuild matches what was ingested. Compiled only, nothing of SafeSide executed.
+- The table now has `window_in_program` (mnemonics, `callq`/`retq`/`jmpq` folded). c_vulns: 268 match; the 284 that do not are all augmented copies (NOP insertion, local swaps, recomposition).
+
+Still without a program: Debian benign 2,029 (package functions; ticket 35 judged them as windows) and the 650 internal generated rows (no program recorded).
