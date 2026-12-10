@@ -13,6 +13,14 @@ One record per row: key (sha1 of the sequence joined by newlines), the row's
 label and class, the source family, the source program (path relative to the
 upstream repository), whether that program is on disk, and the round 1 sample
 id when the same binary is already a round 1 sample.
+
+window_functions / in_gadget_function (verifier-free): which function(s) of the
+program hold the row's window (first occurrence), and whether one of them is
+the program's gadget: Kocher's declared entry (the Spectector paper's config),
+FastSpec's victim_function, SafeSide's leak functions read from its sources
+(LeakByte, Ret2specLeakByte, ReturnsTrue/ReturnsFalse, ReturnHandler,
+Speculation, and the afterspeculation label inside LeakByte). A SafeSide window
+in main of a build where LeakByte was inlined away is None (undetermined).
 """
 from __future__ import annotations
 
@@ -20,6 +28,7 @@ import argparse
 import collections
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -90,6 +99,61 @@ def window_in(seq: list[str], path: Path) -> bool:
     return (" " + " ".join(mnemonics(seq)) + " ") in hay
 
 
+_FN = re.compile(r"^([A-Za-z_$][\w.$]*):")
+_LOCAL = re.compile(r"^(\.L|L|l_|ltmp)")
+SAFESIDE_GADGETS = ("LeakByte", "ReturnsTrue", "ReturnsFalse", "ReturnHandler", "Speculation",
+                    "afterspeculation")
+
+
+def functions(lines) -> list[tuple[str, str | None]]:
+    """(mnemonic, enclosing non-local label) for every instruction line."""
+    cur, out = None, []
+    for x in lines:
+        s = x.split("#")[0].strip()
+        m = _FN.match(s)
+        if m and not _LOCAL.match(m.group(1)):
+            cur = m.group(1)
+        if not s or s.startswith((".", ";")) or s.endswith(":"):
+            continue
+        mn = s.split()[0]
+        out.append((_NORM.get(mn, mn), cur))
+    return out
+
+
+def window_functions(seq: list[str], path: Path) -> list[str] | None:
+    """Functions covering the first occurrence of the row's window, or None if absent."""
+    f = functions(path.read_text(errors="replace").splitlines())
+    hay, w = [m for m, _ in f], mnemonics(seq)
+    for i in range(len(hay) - len(w) + 1):
+        if hay[i:i + len(w)] == w:
+            return sorted({f[j][1] or "" for j in range(i, i + len(w))})
+    return None
+
+
+def kocher_entry(path: Path) -> str | None:
+    cfg = path.parent / "config"
+    m = re.search(r"entries\(\[(\w+)\]\)", cfg.read_text()) if cfg.exists() else None
+    return m.group(1) if m else None
+
+
+def in_gadget_function(fam: str, fns: list[str] | None, path: Path) -> bool | None:
+    if fns is None:
+        return None
+    if fam == "spectector-benchmarks":
+        e = kocher_entry(path)
+        return None if e in (None, "0") else e in fns
+    if fam == "fastspec":
+        return "victim_function" in fns
+    if fam == "safeside":
+        if any(g in f for f in fns for g in SAFESIDE_GADGETS):
+            return True
+        inlined = not any("LeakByte" in (fn or "") for _, fn in functions(path.read_text().splitlines()))
+        if inlined and any(f.lstrip("_") == "main" for f in fns):
+            return None
+        return False
+    return None
+
+
 def build() -> list[dict]:
     sample_ids = {json.loads(l)["sample_id"] for l in SAMPLES.open()}
     out = []
@@ -110,10 +174,13 @@ def build() -> list[dict]:
         elif fam == "c_vulns" and prog:
             path = ROOT / prog
         on_disk = bool(path and path.exists())
+        fns = window_functions(row["sequence"], path) if on_disk and fam != "c_vulns" else None
         out.append({"key": key(row["sequence"]), "label": row["label"],
                     "class": row.get("class9", "BENIGN" if fam == "debian" else None),
                     "family": fam, "program": prog, "program_on_disk": on_disk,
                     "window_in_program": window_in(row["sequence"], path) if on_disk else None,
+                    "window_functions": fns,
+                    "in_gadget_function": in_gadget_function(fam, fns, path) if on_disk else None,
                     "round1_sample": sample, "src": row["src"]})
     return out
 
@@ -131,6 +198,10 @@ def main(argv=None):
     for (fam, disk, win), n in sorted(c.items(), key=str):
         print(f"  {fam:22} on_disk={disk!s:5} window_in_program={win!s:5} {n}")
     print(f"  round 1 samples: {sum(r['round1_sample'] is not None for r in rows)} rows")
+    g = collections.Counter((r["family"], r["in_gadget_function"]) for r in rows
+                            if r["family"] in ("spectector-benchmarks", "fastspec", "safeside"))
+    for (fam, ing), n in sorted(g.items(), key=str):
+        print(f"  {fam:22} in_gadget_function={ing!s:5} {n}")
 
 
 if __name__ == "__main__":
