@@ -58,3 +58,19 @@ def test_missing_entry_is_unrunnable():
 def test_alias_keeps_longer_names():
     from oracle.archleak.contract import alias
     assert alias("array1_size(%rip) array1(%rip) array10 my_array1") == "sz(%rip) arr(%rip) array10 my_array1"
+
+
+def test_alias_rewrites_att_immediates():
+    # FastSpec's clang -O0 output takes the array address as an immediate: addq $array1, %rax
+    from oracle.archleak.contract import alias
+    assert alias("addq $array1, %rax") == "addq $arr, %rax"
+
+
+def test_real_compiler_output_shape_runs():
+    # .cfi directives (eh_frame relocations) and a call to a global helper defined in
+    # the same file (PLT32 relocation) are both in real FastSpec/Kocher output.
+    from oracle.archleak.contract import check_program
+    body = ["\t.cfi_startproc", "\tcallq\thelper2", *V1, "\t.cfi_endproc"]
+    src = program(body).replace("\t.data", "\t.text\n\t.globl\thelper2\nhelper2:\n\tretq\n\t.data", 1)
+    r = check_program(src, "victim_function")
+    assert r["verdict"] == "not_broken", r

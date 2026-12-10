@@ -32,6 +32,9 @@ from oracle.archleak import tainted as T
 ALIASES = {"array1": "arr", "array1_size": "sz"}
 _SECTION = re.compile(r"^\s*\.(section|data|bss|rodata|text)\b(.*)$")
 _DATA_DIRECTIVES = re.compile(r"^\s*\.(comm|lcomm)\b")
+# .cfi_* emits .eh_frame relocations; .globl makes the assembler leave calls between
+# functions of the same file as PLT32 relocations. Neither changes the .text bytes.
+_DROP = re.compile(r"^\s*\.(cfi_\w+|globl|global)\b")
 
 
 def text_only(src: str) -> str:
@@ -49,7 +52,7 @@ def text_only(src: str) -> str:
             else:
                 keep = False
             continue
-        if _DATA_DIRECTIVES.match(line):
+        if _DATA_DIRECTIVES.match(line) or _DROP.match(line):
             continue
         if keep:
             out.append(line)
@@ -58,7 +61,7 @@ def text_only(src: str) -> str:
 
 def alias(src: str) -> str:
     for a, b in ALIASES.items():
-        src = re.sub(rf"(?<![\w.$]){re.escape(a)}(?![\w.$])", b, src)
+        src = re.sub(rf"(?<![\w.]){re.escape(a)}(?![\w.$])", b, src)
     return src
 
 
@@ -128,4 +131,4 @@ def check_program(src: str, entry: str, k: int = 4) -> dict:
 
 def version() -> str:
     import unicorn
-    return "archleak-contract@1 (unicorn %s)" % unicorn.__version__
+    return "archleak-contract@2 (unicorn %s)" % unicorn.__version__

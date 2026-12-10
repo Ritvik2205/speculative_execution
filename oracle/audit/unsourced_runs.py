@@ -25,8 +25,10 @@ SafeSide: the translation layer assembles ELF only, and the programs that
 match the ingested windows (oracle/build/ext/safeside_asm, Apple clang, Mach-O)
 do not assemble there. Spectector judges a Linux rebuild of the same demo
 sources (oracle/build/ext/safeside_asm_elf, Debian clang 19.1.7, same flags);
-each row records that. c_vulns programs are Mach-O and are passed as they are
-(the translation layer calls them unrunnable).
+each row records that. The c_vulns programs that are Mach-O (Apple clang) are
+rebuilt the same way from their C sources in c_vulns/c_code/{enhanced,generated}_variants
+(oracle/build/ext/c_vulns_asm_elf, same -O level); function order matches the
+ingested file. spectre_1_x86.s is already ELF and runs as ingested.
 
 Every program runs twice (prereg section 2, step 2: one re-run to confirm a
 static verifier is deterministic); different verdicts make it flaky. Runs that
@@ -63,6 +65,7 @@ TABLE = ROOT / "oracle/audit/inputs/unsourced_programs.jsonl"
 OUT_SPEC = ROOT / "oracle/audit/inputs/unsourced_spectector.jsonl"
 OUT_BROKEN = ROOT / "oracle/audit/inputs/unsourced_broken.jsonl"
 SAFESIDE_ELF = ROOT / "oracle/build/ext/safeside_asm_elf"
+C_VULNS_ELF = ROOT / "oracle/build/ext/c_vulns_asm_elf"
 VERSIONS = {"SPECTRE_V1": None, "SPECTRE_V2": "2", "SPECTRE_RSB": "5"}
 # SafeSide leak functions, read from the demo sources (mangled names in the rebuild).
 SAFESIDE_ENTRY = ("_ZL8LeakByte", "_Z16Ret2specLeakBytev", "_ZL8LeakBytev")
@@ -115,6 +118,9 @@ def jobs() -> list[dict]:
                      build="Linux rebuild, Debian clang 19.1.7 (oracle/build/ext/safeside_asm_elf)")
         else:
             j.update(path=str(ROOT / prog))
+            if (ROOT / prog).read_text().lstrip().startswith(".section\t__TEXT"):
+                j.update(path=str(C_VULNS_ELF / Path(prog).name),
+                         build="Linux rebuild, Debian clang 19.1.7 (oracle/build/ext/c_vulns_asm_elf)")
             if cls not in ("SPECTRE_V1", "SPECTRE_V2"):
                 continue                              # no Spectector voter; not listed
         out.append(j)
@@ -173,9 +179,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--skip-spectector", action="store_true")
+    ap.add_argument("--skip-broken", action="store_true")
+    ap.add_argument("--families", nargs="+",
+                    help="rerun Spectector for these families only; keep the other rows of the output")
     a = ap.parse_args(argv)
     js = jobs()
     runnable = [j for j in js if "not_run" not in j]
+    kept = {}
+    if a.families:
+        kept = {(x["program_id"], x["class"]): l for l in OUT_SPEC.open() for x in [json.loads(l)]
+                if x["family"] not in a.families}
+        runnable = [j for j in runnable if j["family"] in a.families]
     print(f"{len(js)} (program, class) jobs, {len(runnable)} with a Spectector voter", file=sys.stderr)
 
     if not a.skip_spectector:
@@ -188,6 +202,9 @@ def main(argv=None):
             r2.update(run_all(slow, "r2long", 3600, a.jobs))
         with OUT_SPEC.open("w") as f:
             for j in js:
+                if (j["program_id"], j["class"]) in kept:
+                    f.write(kept[(j["program_id"], j["class"])])
+                    continue
                 rec = {k: j[k] for k in ("program_id", "family", "class", "versions", "entry",
                                          "conf_source", "build")}
                 if "not_run" in j:
@@ -209,6 +226,8 @@ def main(argv=None):
         for k, n in sorted(cov.items()):
             print(f"  {k[0]:22} {k[1]:12} {n}", file=sys.stderr)
 
+    if a.skip_broken:
+        return
     with OUT_BROKEN.open("w") as f:
         for r in broken(js, a.jobs):
             f.write(json.dumps(r) + "\n")
