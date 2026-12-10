@@ -18,6 +18,7 @@
 set -euo pipefail
 REPO="${REPO:-$HOME/speculative_execution}"
 JOBS="${JOBS:-$HOME/specexec_jobs/spec_rerun}"
+TIMEOUT="${TIMEOUT:-300}"   # seconds per program
 SIF="${SPECEXEC_SPECTECTOR_SIF:-$REPO/oracle/apptainer/spectector.sif}"
 SHARD=$(printf "%03d" "$SLURM_ARRAY_TASK_ID")
 [ -r "$SIF" ] || { echo "FATAL: sif not readable: $SIF" >&2; exit 1; }
@@ -29,17 +30,17 @@ mkdir -p "$SCRATCH/w"
 cp "$SIF" "$SCRATCH/spectector.sif"
 sed 's/$/.s/' "$JOBS/shard_$SHARD.txt" > "$SCRATCH/names"; sed 's/$/.conf/' "$JOBS/shard_$SHARD.txt" >> "$SCRATCH/names"
 tar -xf "$JOBS/programs.tar" -C "$SCRATCH/w" -T "$SCRATCH/names"
-echo "host=$(hostname) shard=$SHARD programs=$(wc -l < "$JOBS/shard_$SHARD.txt") sif=$(sha256sum "$SCRATCH/spectector.sif" | cut -c1-16)"
+echo "host=$(hostname) shard=$SHARD timeout=$TIMEOUT programs=$(wc -l < "$JOBS/shard_$SHARD.txt") sif=$(sha256sum "$SCRATCH/spectector.sif" | cut -c1-16)"
 
 run_one() {
   st="$1"
   apptainer exec --bind "$SCRATCH/w:/work" "$SCRATCH/spectector.sif" bash -c \
-    "cd /work && rm -f $st.json; timeout -s KILL 300 run-spectector $st.s -a noninter --conf-file $st.conf --stats $st.json > $st.out 2>&1; echo \$? > $st.rc"
+    "cd /work && rm -f $st.json; timeout -s KILL $TIMEOUT run-spectector $st.s -a noninter --conf-file $st.conf --stats $st.json > $st.out 2>&1; echo \$? > $st.rc"
 }
-export -f run_one; export SCRATCH
+export -f run_one; export SCRATCH TIMEOUT
 xargs -P 4 -I{} bash -c 'run_one {}' < "$JOBS/shard_$SHARD.txt"
 
-DEST="$REPO/eval/cluster_out/spec_rerun"
+DEST="${DEST:-$REPO/eval/cluster_out/spec_rerun}"
 mkdir -p "$DEST"
 cd "$SCRATCH/w"
 tar -cf "$DEST/shard_$SHARD.tar" $(sed 's/$/.rc/' "$JOBS/shard_$SHARD.txt") \
