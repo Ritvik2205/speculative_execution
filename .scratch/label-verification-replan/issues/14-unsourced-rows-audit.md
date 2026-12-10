@@ -2,7 +2,7 @@
 
 Type: task
 Status: claimed
-Blocked by: 05, 10, 12, 41
+Blocked by: 05, 10, 12, 41, 45 (final shares only)
 Label: wayfinder:task
 Map: ../map.md
 
@@ -39,3 +39,33 @@ Next, after round 1: join round 1 verdicts for the 20 matched rows; run Spectect
 - The table now has `window_in_program` (mnemonics, `callq`/`retq`/`jmpq` folded). c_vulns: 268 match; the 284 that do not are all augmented copies (NOP insertion, local swaps, recomposition).
 
 Still without a program: Debian benign 2,029 (package functions; ticket 35 judged them as windows) and the 650 internal generated rows (no program recorded).
+
+**2026-12-10, verifier runs done; shares wait on round 1 (owner: "write the configs and run spectector").** Committed `df7b46750` (code `fe261ca83`). Run: `python3 -m oracle.audit.unsourced_runs --jobs 6` -> `oracle/audit/inputs/unsourced_spectector.jsonl`, `unsourced_broken.jsonl` (335 (program, class) jobs; verdicts and paths only, no third-party text).
+
+Protocol, fixed before any verdict was read:
+- Voters per class as round 1 (`ROUND1_VOTERS`): V1 upstream Spectector; V2 Combined `-v 2` (endbr only); RSB Combined `-v 5` (model leak only); V4 harness only and MDS/L1TF Revizor only, so not run here (the harness and Revizor need the i5, busy with the V1 top-up). New rows therefore reach single_verifier at most.
+- Spectector benchmarks (60 programs not in round 1): conf = the program directory's own `config` (rule J3 holds: the source declares it), entry from that config. FastSpec (244): no declared conf, so the default policy, entry `victim_function` (one program has none: pc 0); counts carry the J3 false-alarm note (default policy: 2/150 Kocher, 1/45 conformance).
+- SafeSide (18 programs) and 12 of 13 c_vulns programs are Mach-O, which the translation layer cannot assemble. Both rebuilt as ELF from the same sources in `debian:trixie` amd64, Debian clang 19.1.7, `-target x86_64-linux-gnu`, same `-O` level (`oracle/build/ext/{safeside,c_vulns}_asm_elf`, TOOLCHAIN file there). c_vulns function order matches the ingested file; for SafeSide only 20 of 69 row windows occur in the ELF rebuild (vs 67/69 in the Mach-O rebuild), so Spectector judges a rebuild of the same source, not the ingested bytes; every row says which build it had.
+- Two runs per program at 300 s; a split is flaky; 9 programs that hit 300 s got a second pair at 3,600 s (L-1/L-2 precedent).
+- Broken check (prereg step 1): new `oracle/archleak/contract.py` (archleak-contract@2) on the 298 victim(x)-contract programs (Kocher benchmarks with a named entry, FastSpec). Unicorn differential, 4 secrets, inputs 0..47 and 10^6. The first run was unrunnable on all 298 from two bugs in the check (AT&T `$array1` not aliased; `.cfi`/`.globl` relocations); fixed with regression tests before any result was used.
+
+Coverage (judged = model_leak or safe; leak/safe split not looked at):
+
+| family | jobs | judged | abstain | unrunnable | not run |
+|---|---|---|---|---|---|
+| Spectector benchmarks | 60 | 58 | 1 | 1 | 0 |
+| FastSpec | 244 | 123 | 121 | 0 | 0 |
+| SafeSide | 18 | 0 | 14 | 1 | 3 (V4) |
+| c_vulns | 13 | 6 | 7 | 0 | 0 |
+
+Abstain causes: FastSpec, instructions upstream Spectector lacks (most often `rep ret`, then `prefetcht0/1`, `rol`/`ror`, SSE; counted from the run logs) plus 15 translation losses and 3 rule J1; SafeSide, `clflush` not modelled (12) and RSB outside `-v 5` (2); c_vulns V2, no `endbr` so `-v 2` speculates nothing (6). These are pre-registered abstains; normalising `rep ret` to `ret` would be lossless but is a translation-layer change shared with round 1, so it is left for a dated amendment, not done here.
+Broken check: 294 ran; 4 unrunnable for real reasons (an Intel program calls `__intel_new_feature_proc_init`; 3 hwsw-contracts programs address data inside `.text`); 37 have no victim(x) contract.
+
+Disclosure: before the round 1 report, two verdicts were seen in a smoke run (FastSpec `clang1.1_11_2978…`, Kocher `gcc/02 any.o2`), and the broken-check script printed its totals (39 broken of 294). No leak/safe tally per family or class has been read.
+
+Verifier-free findings (no audit number, from `unsourced_programs.jsonl`):
+- `in_gadget_function`: does the row's window lie in the gadget function? FastSpec 239 yes / 5 unknown; Spectector benchmarks 72 yes / 5 no / 5 unknown; SafeSide 12 yes / 42 no / 15 unknown. Most SafeSide rows are windows of libc++ or harness code (e.g. `__pad_and_output`) labelled with the demo's class, so a "program leaks" verdict cannot vouch for them; the report gives the stricter holds-and-in-gadget line beside the upper bound.
+- The 650 internal generated rows have no program (written to /tmp temp files at generation), so they cannot be audited at program level; they stay assumed.
+- Debian benign 2,029: package functions, judged as windows in ticket 35; not re-run.
+
+To finish: once `oracle/audit/results/pht_round1/report.md` exists (ticket 45), run `python3 -m oracle.audit.unsourced_report --out oracle/audit/results/unsourced` (it refuses before that), paste the per family x class table (label holds, Wilson 95% CI, holds-and-in-gadget, primary-rule buckets) as the Answer, and resolve.
