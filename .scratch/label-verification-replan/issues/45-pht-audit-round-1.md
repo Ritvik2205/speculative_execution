@@ -64,3 +64,5 @@ Final round 1 with the whole top-up (phases a, b, c; `--phase b`): `oracle/audit
 - **Consequence (pre-registered):** the fallback "leak needs hardware, safe needs symbolic" governs PHT labels; the paper says so. Under it the hardware pairs' leak sides (285 vulnerable programs) can count, injected and Linux pairs cannot.
 
 What would lift coverage is a second voter on the pairs: the planted-pointer front end ("Planted-pointer front end for pointer-chasing gadgets") for the injected pairs, or Spectector on the hardware pairs (`pairs_hw`, currently not run: prediction row "Spectector not run on them").
+
+**Correction 2026-12-11 (same day):** `pht_samples.jsonl` had been built before the top-up, so the 6 Revizor control programs carried no Revizor or broken-check vote in the final report above. Rebuilt with `python3 -m oracle.audit.samples` (only those 6 rows change) and the report rerun: 3 negative and 1 positive control move from all_abstain to single_verifier. Rejection, controls test and every other number unchanged.

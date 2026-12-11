@@ -1,6 +1,6 @@
 # Cross-tool agreement audit, round 1: PHT
 
-Pre-registration: `docs/prereg/2026-11-30-agreement-rules.md` at commit `b5e0164a954a1686ffe3939eafc3e44124d20757`; audit code at `1b75f39a0ee90ddbcd3576304ad1a03cb2222d35` (dirty files: 0).
+Pre-registration: `docs/prereg/2026-11-30-agreement-rules.md` at commit `d765d98a7bdd84bcbea587bc1e96f34874861314`; audit code at `1ad4dbe2bf7b361d1048f6a5a7a4f87953eb0705` (dirty files: 1).
 Revizor top-up phase reported: b.
 
 ## Coverage
@@ -91,8 +91,8 @@ Each is read by hand and put in one category (tool blind spot, translation error
 
 | role | verified_leak | verified_model_leak | verified_safe | single_verifier | disagreement | flaky | broken | unrunnable | all_abstain | no_verifier |
 |---|---|---|---|---|---|---|---|---|---|---|
-| negative | 0 | 0 | 22 | 37 | 2 | 0 | 0 | 0 | 3 | 0 |
-| positive | 21 | 0 | 0 | 38 | 0 | 2 | 0 | 0 | 1 | 0 |
+| negative | 0 | 0 | 22 | 40 | 2 | 0 | 0 | 0 | 0 | 0 |
+| positive | 21 | 0 | 0 | 39 | 0 | 2 | 0 | 0 | 0 | 0 |
 | sample | 26 | 0 | 0 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Controls and the rejection test (amendment 2026-12-08, second)
