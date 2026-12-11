@@ -1,7 +1,7 @@
 # Audit of assumed and unsourced rows
 
 Type: task
-Status: claimed
+Status: closed
 Blocked by: 05, 10, 12, 41, 45 (final shares only)
 Label: wayfinder:task
 Map: ../map.md
@@ -69,3 +69,27 @@ Verifier-free findings (no audit number, from `unsourced_programs.jsonl`):
 - Debian benign 2,029: package functions, judged as windows in ticket 35; not re-run.
 
 To finish: once `oracle/audit/results/pht_round1/report.md` exists (ticket 45), run `python3 -m oracle.audit.unsourced_report --out oracle/audit/results/unsourced` (it refuses before that), paste the per family x class table (label holds, Wilson 95% CI, holds-and-in-gadget, primary-rule buckets) as the Answer, and resolve.
+
+## Answer (2026-12-11)
+
+Report: `oracle/audit/results/unsourced/report.md` (rows in `rows.jsonl`), commit `9fd588947`, run after the PHT round 1 report (phase a) existed. Shares are program-level upper bounds; "in gadget" is the stricter line.
+
+Of the 3,626 assumed or unsourced rows, the label is confirmed for **214** (5.9%), all PHT, all single verifier (tier C) except 6 Kocher rows verified by harness + Spectector:
+
+| family / class | rows | label holds (95% CI) | holds, window in gadget function |
+|---|---|---|---|
+| Spectector benchmarks V1 | 82 | 73 (0.80-0.94) | 64 |
+| c_vulns V1 | 38 | 34 (0.76-0.96) | not computed (no gadget function in c_vulns) |
+| FastSpec V1 | 244 | 107 (0.38-0.50) | 106; 34 broken, 103 abstain (unsupported instructions) |
+| SafeSide (V1, V2, RSB, V4) | 69 | 0 | 0; all abstain or unrunnable (`clflush`, `-v 2` without `endbr`, RSB outside `-v 5`) |
+| c_vulns V2 | 33 | 0 | all abstain (no `endbr`) |
+| c_vulns L1TF, MDS, V4 | 133 | 0 | voter (Revizor / harness) needs the i5, not run; shows as all_abstain |
+| c_vulns RETBLEED, INCEPTION, BHI | 348 | 0 | no verifier exists |
+| internal generated | 650 | 0 | no program recorded |
+| Debian benign | 2,029 | 0 | no program; ticket 35 judged them as windows (no leak on the 220 Spectector judged) |
+
+One row's leak label is overturned to safe (a Spectector-benchmarks program judged safe). Transition: leak→leak 214, leak→safe 1, leak→none 1,382, safe→none 2,029.
+
+PHT round 1 rejected the primary rule (coverage: verified set under 10%), so the pre-registered fallback "leak needs hardware, safe needs symbolic" governs: under it **none** of these rows is verified (no hardware verdict on any of them; the Debian rows have no program). The primary-rule shares above are reported as the stricter-than-nothing view, labelled as such.
+
+Conclusion: the assumed and unsourced labels are not evidence. Outside PHT nothing is confirmed; within PHT, FastSpec's V1 labels hold for under half their programs (the rest broken or unjudgeable), and Kocher-family labels hold for about 9 in 10. Rows to keep as verified for training: the 214 above, tier C, with the J3 default-policy note on FastSpec and c_vulns. Everything else stays "assumed" (ticket "Trusted data decision" decides what to do with them).
