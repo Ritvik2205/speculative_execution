@@ -1,7 +1,7 @@
 # Cross-tool agreement audit, round 1: PHT
 
 Type: task
-Status: claimed
+Status: closed
 Blocked by: 44
 Label: wayfinder:task
 Map: ../map.md
@@ -52,3 +52,15 @@ Fallback without the cluster: the same 9,087 programs run locally in Docker (amd
 - Samples: 26 verified leak + 22 verified safe; 2 negative-control disagreements; Spectector default-policy false alarms 2 of 61 (R-3, W-1).
 - No program has two voters, so pairwise agreement and alpha are undefined; the "≥ 85% Spectector/Revizor agreement" prediction is untestable this round.
 - Per prereg §5 the fallback "leak needs hardware, safe needs symbolic" applies and the paper must say so. Phase b (on the i5, pass 6/7 at 01:25 today, ~9 h left) only adds Revizor-only pair verdicts (tier C), so it cannot lift the verified share past 10%; rerun with `--phase b` when it lands to refresh the flaky numbers, then resolve.
+
+## Answer (2026-12-11)
+
+Final round 1 with the whole top-up (phases a, b, c; `--phase b`): `oracle/audit/results/pht_round1/report.md`. Same command as the phase a run plus `--phase b`.
+
+- **Primary rule REJECTED** (prereg §5, second test): verified set 26 of 7,377 audited V1 programs and samples (0.4%, < 10%). The first test passes: 0 positive controls missed, 0 negatives labelled leak (64/64 ok); 41 positives uncovered, including the 3 Revizor V1 controls, which are now 10/10 vulnerable but have Revizor as their only voter (tier C).
+- **Cause is coverage, not wrong answers:** no program has two voters. Pairs carry Spectector only (injected) or Revizor only (hardware); the harness wraps none of them (ticket 43). Pairwise agreement and Krippendorff's alpha are undefined; the "≥ 85% Spectector/Revizor agreement" prediction is untestable this round.
+- **Revizor (661 programs, 10 replays):** 285 vulnerable, 333 mitigated, 36 flaky (5.4%; prediction < 5% missed narrowly), 7 unrunnable. One 3-run "mitigated" label went flaky in phase b.
+- **Verified PHT set** = the harness-judged samples: 26 verified leak, 22 verified safe (Kocher, conformance, FastSpec). Spectector default-policy false alarms 2 of 61 negatives (R-3, W-1).
+- **Consequence (pre-registered):** the fallback "leak needs hardware, safe needs symbolic" governs PHT labels; the paper says so. Under it the hardware pairs' leak sides (285 vulnerable programs) can count, injected and Linux pairs cannot.
+
+What would lift coverage is a second voter on the pairs: the planted-pointer front end ("Planted-pointer front end for pointer-chasing gadgets") for the injected pairs, or Spectector on the hardware pairs (`pairs_hw`, currently not run: prediction row "Spectector not run on them").
