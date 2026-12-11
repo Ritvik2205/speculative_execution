@@ -21,6 +21,13 @@ Role (positive / negative) comes from the frozen control registry
 (oracle/controls/controls.json) via the matrix's control_id.
 
     python3 -m oracle.audit.samples > oracle/audit/inputs/pht_samples.jsonl
+
+Round 2 (prereg amendment 2026-12-11): --hw-spectector adds Spectector's vote on
+the Revizor control programs from oracle/audit/inputs/hw_spectector.jsonl,
+matched through the top-up plans by program sha256.
+
+    python3 -m oracle.audit.samples --hw-spectector oracle/audit/inputs/hw_spectector.jsonl \
+        > oracle/audit/inputs/pht_samples_round2.jsonl
 """
 from __future__ import annotations
 
@@ -57,7 +64,25 @@ def rejudge(batch: str, s: str, versions=None) -> tuple[str, list[str]] | None:
     return ("model_leak" if j.verdict == LEAK else j.verdict), j.reasons
 
 
-def main():
+def hw_spectector_cells(path: Path) -> dict:
+    """(violation group, variant) -> (verdict, reasons) from the round 2 hardware-program run."""
+    by_sha = {r["program_sha256"]: r for r in map(json.loads, open(path))}
+    out = {}
+    for ph in "abc":
+        f = ROOT / "oracle/revizor/results/v1_topup" / ph / "plan.jsonl"
+        for c in map(json.loads, open(f)):
+            r = by_sha.get(c["asm_sha256"])
+            if r:
+                out[(c["group"].split("_")[-1], c["variant"])] = (r["verdict"], r["reasons"])
+    return out
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hw-spectector")
+    a = ap.parse_args(argv)
+    hw = hw_spectector_cells(Path(a.hw_spectector)) if a.hw_spectector else {}
     controls = {c["id"]: c for c in json.load(open(ROOT / "oracle/controls/controls.json"))["controls"]}
     harness = {r["id"]: r for r in map(json.loads, open(BS / "harness_default.jsonl"))}
     broken = {r["id"]: r for r in map(json.loads, open(BS / "broken_check.jsonl"))}
@@ -89,6 +114,8 @@ def main():
             _, _, grp, var = row["id"].split("/")
             if (grp, var) in rev:
                 v["revizor"], reasons["revizor"] = rev[(grp, var)].verdict, rev[(grp, var)].reasons
+            if (grp, var) in hw and hw[(grp, var)][0] != "not_run":
+                v["spectector"], reasons["spectector"] = hw[(grp, var)]
             if row["class"] in MECH:
                 v.setdefault("broken_check", "safe")    # CT-SEQ: not broken by construction
         c = controls.get(row.get("control_id") or "")
