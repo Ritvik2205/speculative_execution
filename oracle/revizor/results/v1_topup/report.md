@@ -21,7 +21,7 @@
 
 | 3-run label | 10-replay verdict | programs |
 |---|---|---|
-| vulnerable | incomplete | 3 |
+| vulnerable | vulnerable | 3 |
 
 ## Pairs (leak side, safe side)
 
