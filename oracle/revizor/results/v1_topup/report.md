@@ -12,8 +12,10 @@
 
 | 3-run label | 10-replay verdict | programs |
 |---|---|---|
-| mitigated | incomplete | 185 |
-| vulnerable | incomplete | 159 |
+| mitigated | flaky | 1 |
+| mitigated | mitigated | 184 |
+| vulnerable | flaky | 15 |
+| vulnerable | vulnerable | 144 |
 
 ## Phase c: 3 programs
 
@@ -25,9 +27,8 @@
 
 | phase | leak side | safe side | pairs |
 |---|---|---|---|
-| a | flaky | incomplete | 25 |
-| a | flaky | mitigated | 30 |
-| a | vulnerable | incomplete | 152 |
-| a | vulnerable | mitigated | 245 |
-| b | incomplete | incomplete | 212 |
-| b | incomplete | mitigated | 127 |
+| a | flaky | flaky | 1 |
+| a | flaky | mitigated | 54 |
+| a | vulnerable | mitigated | 397 |
+| b | flaky | mitigated | 36 |
+| b | vulnerable | mitigated | 303 |
