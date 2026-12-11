@@ -1,7 +1,7 @@
 # Top up the V1 hardware labels to ten replays
 
 Type: task
-Status: claimed
+Status: closed
 Blocked by:
 Label: wayfinder:task
 Map: ../map.md
@@ -44,3 +44,7 @@ Run after phase b finishes, on the i5:
 **Phase b done 2026-12-11 ~10:30** (i5, SMT on, AC on, no reboot since 2026-12-08 17:02; kernel 7.0.0-44-generic, Revizor `df67198b` clean; 2,408 runs, 0 errors, 7 boots-records in `env.jsonl`, all the same boot). 10-replay verdicts over 344 programs: 184 mitigated -> mitigated, **1 mitigated -> flaky** (a 3-run "mitigated" label that violates on replay), 144 vulnerable -> vulnerable, 15 vulnerable -> flaky. Pairs: 303 vulnerable/mitigated, 36 flaky/mitigated. Report regenerated: `python3 oracle/revizor/scripts/v1_topup.py report --root oracle/revizor/results/v1_topup`.
 
 Phase c staged on the i5 (`~/rvzr_v1topup/c/{plan.jsonl,src}`) with `~/rvzr_v1topup/launch_c.sh` (preflight, then the same run flags in tmux `v1topup_c`). Needs sudo: `ssh -t i5 'sudo bash ~/rvzr_v1topup/launch_c.sh'`.
+
+## Answer (2026-12-11)
+
+All 664 programs (phase a 317, b 344, c 3 controls) now have 10 replays on the i5 (SMT on, one boot, kernel 7.0.0-44-generic, Revizor `df67198b`; 4,648 runs, 0 errors). Verdicts: 285 vulnerable at 10/10 among pair programs, 333 mitigated, 36 flaky (5.4%), 7 unrunnable; the 3 V1 positive controls are 10/10 vulnerable. Of 341 mitigated 3-run labels, 1 turned flaky; of 320 vulnerable 3-run labels, 35 turned flaky and none reversed. Report `oracle/revizor/results/v1_topup/report.md`; joined into PHT round 1.
