@@ -81,7 +81,7 @@ def build(a):
 
 
 def report(a, pairs, matrix, sources, samples):
-    L = ["# Cross-tool agreement audit, round 1: PHT", "",
+    L = [f"# Cross-tool agreement audit, round {getattr(a, 'round', 1)}: PHT", "",
          f"Pre-registration: `{PREREG}` at commit `{_git('log', '-1', '--format=%H', '--', PREREG)}`; "
          f"audit code at `{_git('rev-parse', 'HEAD')}` (dirty files: {len(_git('status', '--porcelain', 'oracle/audit').splitlines())}).",
          f"Revizor top-up phase reported: {a.phase or 'all'}.", ""]
@@ -205,6 +205,7 @@ def main(argv=None):
     ap.add_argument("--harness")
     ap.add_argument("--emulator")
     ap.add_argument("--samples")
+    ap.add_argument("--round", type=int, default=1, help="round number for the report title")
     ap.add_argument("--input-class", default=str(Path.home() / "specexec-archive/audit25/input_class.json"))
     a = ap.parse_args(argv)
     check_registry()
