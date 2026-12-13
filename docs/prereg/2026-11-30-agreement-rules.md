@@ -262,3 +262,7 @@ Item amended: item 2 of amendment 2026-12-13 (second), "all other memory below 8
 1. In word mode only, every aligned word of [arr - 512, arr + 16) except `sz` holds the address 0x610800 (the middle of a mapped page no alphabet uses). Byte mode keeps zeros.
 2. The same fill is used by the lift, the broken check under the plant, and the i5 run. It is the same for every planted value, so it cannot make the architectural path depend on the plant.
 3. Programs that still reach unmappable memory architecturally (for example a negative displacement off a register the wrapper sets to 0) abstain as item 3 says.
+
+### 2026-12-13 (fourth): which in-bounds inputs the planted-pointer front end trains with
+
+Item amended: item 4 of amendment 2026-12-13 (second), which did not say which in-bounds inputs train. Written after lifting only the front end's own controls. The training inputs are the in-bounds `x` (0 to 15) whose architectural run, under the public fill, neither faults nor reaches unmappable memory, as found by the lift; training cycles through them. A program with none abstains. The broken check still covers every in-bounds `x` that runs and the attack input.
