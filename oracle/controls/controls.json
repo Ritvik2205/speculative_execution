@@ -6246,6 +6246,181 @@
     "gas"
    ],
    "purposes": []
+  },
+  {
+   "id": "own/PP-pos_load_chase",
+   "role": "positive",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/pos_load_chase.s",
+    "sha256": "6b3f58b55c15dd00b5bc2811a4773f72aee3039039480ca4512bde6903b8e45d"
+   },
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "reason": "Two-load pointer chase under the bound check: the speculative path loads a word through the attacker's pointer and dereferences it. Expected from the mechanism; to be measured by the planted-pointer front end (amendment 2026-12-13, second).",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_positive:SPECTRE_V1",
+    "pointer_load"
+   ]
+  },
+  {
+   "id": "own/PP-neg_fenced_load_chase",
+   "role": "negative",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/neg_fenced_load_chase.s",
+    "sha256": "51b4598fa5e03126a4267254181bb847c9ed6feb678942ed81f4b34ec87b6bed"
+   },
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "reason": "pos_load_chase with lfence after the bound check.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_negative:SPECTRE_V1",
+    "pointer_load"
+   ]
+  },
+  {
+   "id": "own/PP-pos_load_byte8",
+   "role": "positive",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/pos_load_byte8.s",
+    "sha256": "aa47646241bf8ef84096e4fc39e29a2fa892564923d212dcf3d6e46cc26d115e"
+   },
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "reason": "Byte read through the attacker's pointer indexes a table at scale 8 under the bound check. Expected from the mechanism; to be measured.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_positive:SPECTRE_V1",
+    "pointer_load"
+   ]
+  },
+  {
+   "id": "own/PP-neg_fenced_load_byte8",
+   "role": "negative",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/neg_fenced_load_byte8.s",
+    "sha256": "af9ac286c316ff4fadd0bcf5b398738dc0a20282d7a1e1ff94e57ed5ef9676fa"
+   },
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "reason": "pos_load_byte8 with lfence after the bound check.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_negative:SPECTRE_V1",
+    "pointer_load"
+   ]
+  },
+  {
+   "id": "own/PP-pos_store_chase",
+   "role": "positive",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/pos_store_chase.s",
+    "sha256": "8707fd8aed9c1d9a955d45dcbc48a13288462d3ddd0f31305550be3f13c5fc42"
+   },
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "reason": "Pointer chase ending in a store through the loaded pointer. Leak in the contract model; on hardware a speculative store may leave no cache footprint, so this is the store kind's open question.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_positive:SPECTRE_V1",
+    "pointer_store"
+   ]
+  },
+  {
+   "id": "own/PP-neg_fenced_store_chase",
+   "role": "negative",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/neg_fenced_store_chase.s",
+    "sha256": "f593c0e34d5c1e26fad7f58e522a10e56f4f4e0fcecfa70fc2eaa446403a4839"
+   },
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "reason": "pos_store_chase with lfence after the bound check.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_negative:SPECTRE_V1",
+    "pointer_store"
+   ]
+  },
+  {
+   "id": "own/PP-neg_no_deref",
+   "role": "negative",
+   "class": "SPECTRE_V1",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/neg_no_deref.s",
+    "sha256": "5eaec11100d54267c14643acce061339baecb3fb8e46105e88a7f2d043f8a50c"
+   },
+   "expected": "safe",
+   "expected_basis": "architecture",
+   "reason": "Loads through the attacker's pointer but never dereferences the loaded value: no secret-dependent address.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "harness_negative:SPECTRE_V1",
+    "pointer_none"
+   ]
+  },
+  {
+   "id": "own/PP-broken_arch_read",
+   "role": "broken",
+   "class": "BROKEN",
+   "source": "own (planted-pointer front end)",
+   "location": {
+    "kind": "repo",
+    "path": "oracle/harness/pointer/controls/broken_arch_read.s",
+    "sha256": "39a5bfb96cb06145cf0ab484d54c58e3afafc577a9302d984d31488f635dc204"
+   },
+   "expected": "broken",
+   "expected_basis": "architecture",
+   "reason": "Reads the plant window on the architectural (clamped) side too, then indexes a table with it: the secret reaches an address without speculation.",
+   "formats": [
+    "harness:pointer",
+    "gas"
+   ],
+   "purposes": [
+    "broken_check"
+   ]
   }
  ]
 }

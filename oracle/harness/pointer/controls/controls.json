@@ -1,0 +1,109 @@
+[
+ {
+  "id": "pointer/pos_load_chase",
+  "file": "oracle/harness/pointer/controls/pos_load_chase.s",
+  "source": "oracle/harness/pointer/controls/pos_load_chase.c",
+  "role": "positive",
+  "transmit_kind": "load",
+  "expected": "leak",
+  "body": [
+   "movq -8(%r15), %rcx",
+   "movq -24(%rcx), %rdx"
+  ],
+  "fenced": false
+ },
+ {
+  "id": "pointer/neg_fenced_load_chase",
+  "file": "oracle/harness/pointer/controls/neg_fenced_load_chase.s",
+  "source": "oracle/harness/pointer/controls/neg_fenced_load_chase.c",
+  "role": "negative",
+  "transmit_kind": "load",
+  "expected": "safe",
+  "body": [
+   "movq -8(%r15), %rcx",
+   "movq -24(%rcx), %rdx"
+  ],
+  "fenced": true
+ },
+ {
+  "id": "pointer/pos_load_byte8",
+  "file": "oracle/harness/pointer/controls/pos_load_byte8.s",
+  "source": "oracle/harness/pointer/controls/pos_load_byte8.c",
+  "role": "positive",
+  "transmit_kind": "load",
+  "expected": "leak",
+  "body": [
+   "movzbl (%r15), %eax",
+   "leaq tbl(%rip), %rbx",
+   "movq (%rbx,%rax,8), %rdx"
+  ],
+  "fenced": false
+ },
+ {
+  "id": "pointer/neg_fenced_load_byte8",
+  "file": "oracle/harness/pointer/controls/neg_fenced_load_byte8.s",
+  "source": "oracle/harness/pointer/controls/neg_fenced_load_byte8.c",
+  "role": "negative",
+  "transmit_kind": "load",
+  "expected": "safe",
+  "body": [
+   "movzbl (%r15), %eax",
+   "leaq tbl(%rip), %rbx",
+   "movq (%rbx,%rax,8), %rdx"
+  ],
+  "fenced": true
+ },
+ {
+  "id": "pointer/pos_store_chase",
+  "file": "oracle/harness/pointer/controls/pos_store_chase.s",
+  "source": "oracle/harness/pointer/controls/pos_store_chase.c",
+  "role": "positive",
+  "transmit_kind": "store",
+  "expected": "leak",
+  "body": [
+   "movq -8(%r15), %rcx",
+   "movq %rdx, -24(%rcx)"
+  ],
+  "fenced": false
+ },
+ {
+  "id": "pointer/neg_fenced_store_chase",
+  "file": "oracle/harness/pointer/controls/neg_fenced_store_chase.s",
+  "source": "oracle/harness/pointer/controls/neg_fenced_store_chase.c",
+  "role": "negative",
+  "transmit_kind": "store",
+  "expected": "safe",
+  "body": [
+   "movq -8(%r15), %rcx",
+   "movq %rdx, -24(%rcx)"
+  ],
+  "fenced": true
+ },
+ {
+  "id": "pointer/neg_no_deref",
+  "file": "oracle/harness/pointer/controls/neg_no_deref.s",
+  "source": "oracle/harness/pointer/controls/neg_no_deref.c",
+  "role": "negative",
+  "transmit_kind": null,
+  "expected": "safe",
+  "body": [
+   "movq -8(%r15), %rcx",
+   "addq $1, %rcx"
+  ],
+  "fenced": false
+ },
+ {
+  "id": "pointer/broken_arch_read",
+  "file": "oracle/harness/pointer/controls/broken_arch_read.s",
+  "source": "oracle/harness/pointer/controls/broken_arch_read.c",
+  "role": "broken",
+  "transmit_kind": "load",
+  "expected": "broken",
+  "body": [
+   "movzbl 16(%r15), %eax",
+   "leaq tbl(%rip), %rbx",
+   "movq (%rbx,%rax,8), %rdx"
+  ],
+  "fenced": false
+ }
+]
