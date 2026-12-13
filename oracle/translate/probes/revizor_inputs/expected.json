@@ -1,0 +1,9 @@
+{
+  "_doc": "Prereg amendment 2026-12-13, item 3. Expected Spectector verdicts (upstream, entry pc 0, no policy). 'with' = revizor_inputs prologue; 'without' = round 2 setting. Only 'with' gates round 3; 'without' records the blind spot.",
+  "reg_index_branch":     {"with": "leak", "without": "safe"},
+  "mem_index_branch":     {"with": "leak", "without": "leak"},
+  "reg_index_fence":      {"with": "safe", "without": "safe"},
+  "reg_index_sequential": {"with": "safe", "without": "safe"},
+  "flags_cmov_branch":    {"with": "leak", "without": "safe"},
+  "flags_cmov_fence":     {"with": "safe", "without": "safe"}
+}

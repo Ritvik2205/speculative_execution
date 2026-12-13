@@ -47,6 +47,9 @@ class Sample:
     # policy is passed only when the sample's own source declares it (e.g. the
     # Spectector paper's Kocher configs); we never write or tune one.
     conf_source: str | None = None
+    # Harness text placed before the program after translation (never part of
+    # the fidelity check); e.g. oracle/translate/revizor_inputs.prologue().
+    prologue: str | None = None
 
 
 @dataclass
@@ -104,6 +107,8 @@ def run_batch(samples: list[Sample], versions: str | None = None, window=None,
             early.verifier_version = ver
             results[s.sample_id] = early
             continue
+        if s.prologue:
+            text = s.prologue + text
         (d / f"{s.sample_id}.s").write_text(text)
         if s.conf:
             (d / f"{s.sample_id}.conf").write_text(s.conf)
