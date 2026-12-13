@@ -1,0 +1,32 @@
+# Planted-pointer front end for pointer-chasing gadgets
+
+Type: task
+Status: in progress
+Blocked by: 45
+Label: wayfinder:task
+Map: ../map.md
+
+## Question
+
+Can the proof-of-concept harness get a front end that recovers a planted secret from pointer-chasing and byte-indexed gadgets without changing their machine code, and does it pass the harness gate on its own? Round 2 voter for PHT (owner decision 2026-12-08, kept for later).
+
+Why: the contract front end reads secrets only through `array2[secret * 512]`, so it wraps 0 of the injected V1 pairs ("Harness on the injected V1 pairs"). Their 111 distinct cores read a word through the attacker's pointer and dereference it (secret = pointer), or index by a byte at scale 1, 2 or 8.
+
+Idea: plant pointer-valued secrets, each pointing at a distinct probe line (at a stride the prefetcher does not join), run the tainted victim's entry, and read which line was touched. Recovery = the planted pointer's line, at a chance level fixed before any run, as the contract front end's 5-of-32 rule is.
+
+Must have before it votes:
+1. Its own positive and negative controls of the pointer-chasing kind (fenced twins; a body with no secret-dependent dereference), added to the control registry, which has none today.
+2. The harness gate, judged per front end ("Proof-of-concept harness validation"); a dated prereg amendment naming it as a round 2 PHT voter.
+3. Lessons from the failed Revizor adapter, whose replay readout was similar: low fire rates (2–4 % of processes) and one original that never recovered.
+
+Estimate: a few days of build plus one validation boot on the i5; a real chance of failing the gate.
+
+## Progress (2026-12-13): built, controls lifted, not yet run on the i5
+
+- **Pre-registration first:** amendment 2026-12-13 (second) names the front end, its lift, measurement, verdicts, controls and per-kind gate before anything was built; (third) public fill around `arr` and (fourth) training inputs were added after lifting only the front end's own controls, each with its reason.
+- **Code** (`oracle/harness/pointer/`, this branch; the shared C core and `verdicts.py` are taken from `harness/poc` at stage and score time until the owner merges):
+  - `lift.py` (Mac, Unicorn, the archleak tainted world): per program the attack input, plant mode (word or byte), transmit kind (load or store), training inputs, and an alphabet of up to 64 planted values on distinct cache lines, one per page and pages two apart where possible, clear of every other access; abstains with a reason otherwise.
+  - `pointer.c` (i5): maps the same world at the same addresses (own code above 1 GB), Kocher-style mistraining, Flush+Reload over the alphabet's lines, contract-shaped JSON.
+  - `stage.py`, `run_pointer.sh` (one sudo: SMT off and, only if needed, `vm.mmap_min_addr` = 0, both restored on exit), `report.py` (gate per kind, verdict per program).
+- **Controls** (registry `own/PP-*`, files in `oracle/harness/pointer/controls/`): positives `pos_load_chase`, `pos_load_byte8`, `pos_store_chase`; their fenced twins; `neg_no_deref` (lift: no cache transmit, so not run); `broken_arch_read` (lift: broken). All 7 runnable controls build and run under emulated amd64 (`-DSMOKE`, no timing), none needs page 0.
+- Found on the way: in-bounds training reads zeros around `arr` and dereferences them with negative displacements, which the i5 cannot map (the reason for the third amendment); unaligned training inputs read a pointer split across two words (the reason for the fourth).
