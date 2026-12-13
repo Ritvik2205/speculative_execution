@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOPUP = ROOT / "oracle/revizor/results/v1_topup"
 SEARCH = [ROOT / "oracle/revizor", Path.home() / "specexec-archive"]
 OUT = ROOT / "oracle/audit/inputs/hw_spectector.jsonl"
+OUT_R3 = ROOT / "oracle/audit/inputs/hw_spectector_r3.jsonl"   # amendment 2026-12-13
 PAIR_FILES = ["eval/pairs/data/pairs_hw.jsonl", "eval/pairs/data/pool2/pairs_hw_pool2.jsonl"]
 
 
@@ -69,14 +70,15 @@ def _timed_out(r: dict) -> bool:
     return r["verdict"] == "unrunnable" and any("137" in x or "time limit" in x for x in r["reasons"])
 
 
-def run_once(items: list[tuple[str, str]], tag: str, timeout: int, n_jobs: int) -> dict[str, dict]:
+def run_once(items: list[tuple[str, str]], tag: str, timeout: int, n_jobs: int,
+             pro: str | None = None) -> dict[str, dict]:
     from oracle.translate.spectector_run import Sample, run_batch
     size = max(1, -(-len(items) // max(1, n_jobs)))
     chunks = [items[k:k + size] for k in range(0, len(items), size)]
 
     def one(i_chunk):
         i, chunk = i_chunk
-        ss = [Sample(sha[:16], att, None, "SPECTRE_V1") for sha, att in chunk]
+        ss = [Sample(sha[:16], att, None, "SPECTRE_V1", prologue=pro) for sha, att in chunk]
         return [r.to_dict() for r in run_batch(ss, None, timeout=timeout, batch=f"hw_v1_{tag}_{i}")]
     out = {}
     with cf.ThreadPoolExecutor(n_jobs) as ex:
@@ -111,7 +113,15 @@ def pair_keys(cells: list[dict]) -> list[tuple[str, str]]:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--round", type=int, choices=(2, 3), default=2,
+                    help="3: Revizor inputs made secret by the input prologue (amendment 2026-12-13)")
     a = ap.parse_args(argv)
+    pro, out_path, pfx = None, OUT, ""
+    if a.round == 3:
+        from oracle.translate.revizor_inputs import VERSION, gate, prologue
+        if not gate():
+            sys.exit("input prologue gate failed; round 3 does not run (amendment 2026-12-13, item 3)")
+        pro, out_path, pfx = prologue(), OUT_R3, "r3_"
     cells = plan_cells()
     shas = {c["asm_sha256"] for c in cells}
     progs = find_programs(shas)
@@ -129,18 +139,21 @@ def main(argv=None):
     for sha in missing:
         per_sha[sha] = {"verdict": "unrunnable", "reasons": ["program not found locally"], "verifier_version": ""}
 
-    r1 = run_once(items, "r1", 300, a.jobs)
-    r2 = run_once(items, "r2", 300, a.jobs)
+    r1 = run_once(items, pfx + "r1", 300, a.jobs, pro)
+    r2 = run_once(items, pfx + "r2", 300, a.jobs, pro)
     slow = [(s, t) for s, t in items if _timed_out(r1[s[:16]]) or _timed_out(r2[s[:16]])]
     if slow:
         print(f"{len(slow)} killed at 300 s; rerunning at 3600 s", file=sys.stderr)
-        r1.update(run_once(slow, "r1long", 3600, a.jobs))
-        r2.update(run_once(slow, "r2long", 3600, a.jobs))
+        r1.update(run_once(slow, pfx + "r1long", 3600, a.jobs, pro))
+        r2.update(run_once(slow, pfx + "r2long", 3600, a.jobs, pro))
     slow_ids = {s for s, _ in slow}
     for sha, _ in items:
         per_sha[sha] = combine(r1[sha[:16]], r2[sha[:16]], 3600 if sha in slow_ids else 300)
 
-    with OUT.open("w") as f:
+    if pro:
+        for v in per_sha.values():
+            v["prologue"] = VERSION
+    with out_path.open("w") as f:
         for key, sha in pair_keys(cells):
             f.write(json.dumps({"key": key, "program_sha256": sha, **per_sha[sha]}) + "\n")
         for c in cells:
