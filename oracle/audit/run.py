@@ -36,7 +36,7 @@ PAIR_FILES = ["eval/pairs/data/pairs_hw.jsonl", "eval/pairs/data/pool2/pairs_hw_
               "eval/pairs/data/pairs_linux.jsonl"]
 MECH = "PHT"
 CONTROLS = "oracle/controls/controls.json"
-CONTROLS_SHA256 = "39f9feecb9800099292e8427bdf4ff35188d700e81c91913a3b45dda4855555c"   # amendment 2026-12-08, second
+CONTROLS_SHA256 = "3d214ddf6e21d3a734ea3139a6523065b1a762e3602cc48694ed7a03cd28e81b"   # amendment 2026-12-13 (second), item 6: own/PP-* appended (c50f737a7)
 
 
 def check_registry():
