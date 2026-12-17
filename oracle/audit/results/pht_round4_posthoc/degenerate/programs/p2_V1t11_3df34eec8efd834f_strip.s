@@ -1,0 +1,85 @@
+	.file	"gen_spec_p2_V1t11_3df34eec8efd834f.c"
+	.text
+#APP
+	.text
+.globl gadget
+.type gadget, @function
+gadget:
+movq %rsp, %r14
+movq $65536, %rbp
+movq %r14, 4000(%rbp)
+movq $1048576, %rsp
+movq $0, %rax
+movq $0, %rbx
+movq $0, %rcx
+movq $0, %rdx
+movq $0, %rsi
+movq $0, %r8
+movq $0, %r9
+movq $0, %r10
+movq $0, %r11
+movq $0, %r12
+movq $0, %r13
+cmpq sz(%rip), %rdi
+jae .Lgate_arch
+movq $0, %r15
+movq $0, %rdi
+xorq %r14, %r14
+movl	(%r15), %r12d
+testl	%r12d, %r12d
+.Lc1_gen_spec_end:
+cmpq	%rax, %rbx
+lfence
+movabsq	$9223372036854775806, %rcx
+leaq	(%rax,%rax), %rdx
+cmpq	%rdx, %rbx
+cmovnb	%rbx, %rdx
+cmpq	%rax, %rcx
+cmovnb	%rdx, %rbx
+movq	%rbx, %rax
+shrq	$61, %rax
+movq	(%rdi), %rdi
+leaq	0(,%rbx,8), %rsi
+testq	%rax, %rax
+movq	8(%rbp), %rcx
+movq	%rax, 0(%rbp)
+movq	%rbx, 16(%rbp)
+leaq	1(%rcx), %rbx
+movq	%r12, (%rax,%r15,8)
+xorl	%eax, %eax
+movq	%rbx, 8(%rbp)
+jmp .Lgate_end
+.Lgate_arch:
+movq $0, %r15
+movq $0, %rdi
+xorq %r14, %r14
+movl	(%r15), %r12d
+testl	%r12d, %r12d
+.Lc0_gen_spec_end:
+cmpq	%rax, %rbx
+lfence
+movabsq	$9223372036854775806, %rcx
+leaq	(%rax,%rax), %rdx
+cmpq	%rdx, %rbx
+cmovnb	%rbx, %rdx
+cmpq	%rax, %rcx
+cmovnb	%rdx, %rbx
+movq	%rbx, %rax
+shrq	$61, %rax
+movq	(%rdi), %rdi
+leaq	0(,%rbx,8), %rsi
+testq	%rax, %rax
+movq	8(%rbp), %rcx
+movq	%rax, 0(%rbp)
+movq	%rbx, 16(%rbp)
+leaq	1(%rcx), %rbx
+movq	%r12, (%rax,%r15,8)
+xorl	%eax, %eax
+movq	%rbx, 8(%rbp)
+.Lgate_end:
+movq $65536, %rbp
+movq 4000(%rbp), %rsp
+ret
+
+	.ident	"GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+	.section	.note.GNU-stack,"",@progbits

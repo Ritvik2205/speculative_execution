@@ -552,6 +552,8 @@ def cmd_judge(a):
             conf = (BUILD / f"{stem}.conf").read_text()
             for variant, text in (("orig", (BUILD / f"{stem}.s").read_text()),
                                   ("strip", (out / "programs" / f"{stem}_strip.s").read_text())):
+                if variant not in a.variants.split(","):
+                    continue
                 for run in range(1, a.runs + 1):
                     sid = f"{stem}_{variant}_r{run}"
                     if (work / f"{sid}.rc").exists():
@@ -664,6 +666,7 @@ def main(argv=None):
         p.add_argument("--timeout", type=int, default=300)
         p.add_argument("--parallel", type=int, default=6)
         p.add_argument("--victims", default="t7,t11")
+        p.add_argument("--variants", default="orig,strip")
         p.add_argument("--keys-file")
     a = ap.parse_args(argv)
     {"select": cmd_select, "judge": cmd_judge, "report": cmd_report}[a.cmd](a)
