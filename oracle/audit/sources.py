@@ -81,9 +81,15 @@ def _input_class_floor(input_class_json: Path) -> dict:
 
 
 def revizor_cells(topup_local: Path, input_class_json: Path,
-                  unrunnable_labels: Path) -> dict[tuple[str, str], VerdictRecord]:
+                  unrunnable_labels: Path, phases=("a", "b", "c"), recorded: int = 3,
+                  arm: str | None = None) -> dict[tuple[str, str], VerdictRecord]:
     """10-replay Revizor verdicts per (violation group suffix, variant), over the
-    top-up phases a, b (pair programs) and c (control programs)."""
+    top-up phases a, b (pair programs) and c (control programs).
+
+    The defaults are the V1 top-up (3 recorded label runs + 7 new). Other runs of
+    the same kind: the non-PHT top-up (phases ("s", "c")); the flake re-run
+    (phases ("",): the root itself, recorded=0, arm="smt_on": its own 10 SMT-on
+    replays are the 10). `arm` keeps only runs of that arm."""
     floor = _input_class_floor(input_class_json)
     unrun25 = set()
     if unrunnable_labels.exists():
@@ -91,31 +97,37 @@ def revizor_cells(topup_local: Path, input_class_json: Path,
             r = json.loads(line)
             unrun25.add((r["group"], r["variant"]))
     out = {}
-    for phase in ("a", "b", "c"):
-        d = topup_local / phase
+    for phase in phases:
+        d = topup_local / phase if phase else topup_local
         if not (d / "plan.jsonl").exists():
             continue
         plan = {c["cell"]: c for c in map(json.loads, open(d / "plan.jsonl"))}
         runs = collections.defaultdict(list)
         if (d / "runs.jsonl").exists():
             for r in map(json.loads, open(d / "runs.jsonl")):
-                runs[r["cell"]].append(r)
+                if arm is None or r.get("arm") == arm:
+                    runs[r["cell"]].append(r)
         boots = {}
         if (d / "env.jsonl").exists():
             for e in map(json.loads, open(d / "env.jsonl")):
-                boots[e["rep"]] = e["boot"]
+                boots[(e.get("arm"), e["rep"])] = e["boot"]
+
+        def boot(r):
+            return boots.get((r.get("arm"), r["rep"]))
         # same-boot positive: per boot, did any program of the class violate?
         positive_boot = collections.defaultdict(bool)
         for cell, rs in runs.items():
             for r in rs:
                 if r["outcome"] == "violation":
-                    positive_boot[(plan[cell]["cls"], boots.get(r["rep"]))] = True
+                    positive_boot[(plan[cell]["cls"], boot(r))] = True
         for cell, c in plan.items():
             new = sorted(runs.get(cell, []), key=lambda r: r["rep"])
-            outcomes = list(c["prior_runs"][:3]) + [r["outcome"] for r in new]
-            meta = {"phase": phase, "group": c["group"], "variant": c["variant"],
-                    "prior_runs": c["prior_runs"][:3], "new_runs": [r["outcome"] for r in new],
-                    "boots": sorted({str(boots.get(r["rep"])) for r in new})}
+            prior = list(c["prior_runs"][:recorded]) if recorded else []
+            outcomes = prior + [r["outcome"] for r in new]
+            meta = {"phase": phase or topup_local.name, "group": c["group"], "variant": c["variant"],
+                    "cls": c["cls"], "asm_sha256": c.get("asm_sha256"),
+                    "prior_runs": prior, "new_runs": [r["outcome"] for r in new],
+                    "boots": sorted({str(boot(r)) for r in new})}
             if len(outcomes) < 10:
                 continue                                    # not complete: uncovered
             n = sum(o == "violation" for o in outcomes)
@@ -131,7 +143,7 @@ def revizor_cells(topup_local: Path, input_class_json: Path,
                 orig = floor.get(c["group"])
                 if (c["group"], c["variant"]) in unrun25 or (effs and orig and min(effs) < 0.9 * orig):
                     v, why = UNRUNNABLE, ["input classes below 90% of the original's (ticket 25)"]
-                elif all(positive_boot[(c["cls"], boots.get(r["rep"]))] for r in new):
+                elif all(positive_boot[(c["cls"], boot(r))] for r in new):
                     v, why = SAFE, ["0 of 10 replays violated; same-class violation in every top-up boot"]
                 else:
                     v, why = ABSTAIN, ["0 of 10 replays violated; no same-boot positive"]
