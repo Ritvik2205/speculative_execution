@@ -258,14 +258,22 @@ def build(a):
 
 
 # ----------------------------------------------------------------- report
+UNCOVERED = "uncovered"      # no 10-replay Revizor verdict yet: shown apart from all_abstain
+
+
 def _bucket_table(rows, key):
+    cols = R.BUCKETS + (UNCOVERED,)
     by = collections.defaultdict(collections.Counter)
     for k, b in rows:
         by[k][b] += 1
-    L = ["| " + key + " | " + " | ".join(R.BUCKETS) + " |", "|---|" + "---|" * len(R.BUCKETS)]
+    L = ["| " + key + " | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
     for k, c in sorted(by.items()):
-        L.append(f"| {k} | " + " | ".join(str(c[b]) for b in R.BUCKETS) + " |")
+        L.append(f"| {k} | " + " | ".join(str(c[b]) for b in cols) + " |")
     return L
+
+
+def _shown_bucket(m) -> str:
+    return m["outcome"].bucket if "revizor" in m["verdicts"] else UNCOVERED
 
 
 def report(a, B) -> str:
@@ -318,8 +326,9 @@ def report(a, B) -> str:
         L += ["### Coverage (Revizor, 10 replays)", "", "| source | verdict | programs |", "|---|---|---|"]
         L += [f"| {s} | {v} | {n} |" for (s, v), n in sorted(cov.items())]
         L += ["", "### Buckets per pair kind and side (primary rule)", ""]
-        L += _bucket_table([(f"{p['kind']} / {s}", matrix[p[f'{s}_key']]["outcome"].bucket)
+        L += _bucket_table([(f"{p['kind']} / {s}", _shown_bucket(matrix[p[f'{s}_key']]))
                             for p in sp for s in ("leak", "safe")], "kind / side")
+        L += ["", f"`{UNCOVERED}`: no 10-replay Revizor verdict yet (the primary rule would put it in all_abstain)."]
         pc = collections.Counter()
         for p in sp:
             lo, so = matrix[p["leak_key"]]["outcome"], matrix[p["safe_key"]]["outcome"]
@@ -362,11 +371,16 @@ def report(a, B) -> str:
     for r in sorted(ctrl, key=lambda r: (MECH_ORDER.index(r["mechanism"]) if r["mechanism"] in MECH_ORDER else 99, r["id"])):
         vs = ", ".join(f"{k}={v}" for k, v in sorted(r["verdicts"].items()) if k != "broken_check") or "none"
         oc = R.control_outcome(r["role"], r["outcome"]) if r["role"] in ("positive", "negative") else "–"
+        if r["role"] == "negative" and r["outcome"].label is None:
+            oc += " (no vote)"
         L.append(f"| {r['id']} | {r['class']} | {r['mechanism']} | {r['role']} | {vs} | {r['outcome'].bucket} | {oc} |")
     oc = collections.Counter((m, r, R.control_outcome(r, o)) for m, r, o in rows)
-    L += ["", "| mechanism | role | ok | missed | uncovered | false leak |", "|---|---|---|---|---|---|"]
+    novote = collections.Counter((m, r) for m, r, o in rows if r == "negative" and o.label is None)
+    L += ["", "| mechanism | role | ok | of which negative with no label (no vote) | missed | uncovered | false leak |",
+          "|---|---|---|---|---|---|---|"]
     for m, r in sorted({(m, r) for m, r, _ in rows}, key=lambda x: (MECH_ORDER.index(x[0]) if x[0] in MECH_ORDER else 99, x[1])):
-        L.append(f"| {m} | {r} | {oc[(m, r, 'ok')]} | {oc[(m, r, 'missed')]} | {oc[(m, r, 'uncovered')]} | {oc[(m, r, 'false_leak')]} |")
+        L.append(f"| {m} | {r} | {oc[(m, r, 'ok')]} | {novote[(m, r)] if r == 'negative' else '–'} | "
+                 f"{oc[(m, r, 'missed')]} | {oc[(m, r, 'uncovered')]} | {oc[(m, r, 'false_leak')]} |")
     demoted = R.rejection([x for x in rows if x[0] != "PHT"], 1.0)["demoted_classes"]
     L += ["", f"Demoted classes (a missed positive or a negative labelled leak): {', '.join(demoted) or 'none'}. "
           "Rejection of the primary rule is evaluated on PHT only (PHT round 1).",
@@ -419,6 +433,7 @@ def main(argv=None):
                 f.write(json.dumps({"pair_id": p["pair_id"], "class": p["cls"], "mechanism": m["mechanism"],
                                     "file": p["file"], "set": p["set"], "kind": p["kind"], "side": s,
                                     "key": m["key"], "verdicts": m["verdicts"], "reasons": m["reasons"],
+                                    "covered": "revizor" in m["verdicts"],
                                     "bucket": o.bucket if o else None, "label": o.label if o else None,
                                     "flags": o.flags if o else []}) + "\n")
         for r in B["ctrl"]:
