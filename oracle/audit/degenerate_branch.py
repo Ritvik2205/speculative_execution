@@ -161,7 +161,7 @@ def _parse_op(t: str) -> Op:
     t = t.strip().lstrip("*")
     if t.startswith("$"):
         return Op(t, imm=True)
-    if "(" in t or not t.startswith("%"):
+    if "(" in t or not t.startswith("%") or re.match(r"^%[a-z]s:", t):   # segment-prefixed = memory
         m = re.match(r"^(?:%[a-z]s:)?[^()%]*(?:\(([^()]*)\))?$", t)
         if not m:
             raise Unsure(f"unparsable operand {t!r}")

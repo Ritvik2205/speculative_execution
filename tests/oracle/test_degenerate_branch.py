@@ -220,6 +220,19 @@ def test_escaped_pointer_without_reuse_qualifies():
     assert s.qualifies
 
 
+def test_segment_prefixed_operand_is_memory():
+    s = selector(T("""
+        movq %r15, %rbx
+        movl -16(%r15), %ebx
+        testl %ebx, %ebx
+        je .L1
+        .L1:
+        movq %fs:40, %r12
+        movq %r12, 8(%rsp)
+    """))
+    assert s.qualifies
+
+
 def test_unknown_instruction_while_tainted_excluded():
     s = selector(T("""
         movq -16(%r15), %rax
