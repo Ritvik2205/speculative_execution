@@ -538,13 +538,16 @@ def cmd_judge(a):
     program: stripped and original, t7 and t11, `--runs` times, in local Docker."""
     import subprocess
     out = Path(a.out)
-    work = Path(a.work)
+    work = Path(a.work).resolve()
     work.mkdir(parents=True, exist_ok=True)
     sel = [json.loads(l) for l in open(out / "selection.jsonl")]
     sel = [r for r in sel if r["qualifies"]]
+    if a.keys_file:
+        want = {l.strip()[:16] for l in open(a.keys_file) if l.strip()}
+        sel = [r for r in sel if r["key"][:16] in want]
     stems = []
     for r in sel:
-        for v in ("t7", "t11"):
+        for v in a.victims.split(","):
             stem = f"p2_V1{v}_{r['key'][:16]}"
             conf = (BUILD / f"{stem}.conf").read_text()
             for variant, text in (("orig", (BUILD / f"{stem}.s").read_text()),
@@ -560,61 +563,95 @@ def cmd_judge(a):
     print(f"{len(stems)} runs to do in {work}")
     if not stems:
         return
-    inner = ("cd /work && xargs -P {p} -I{{}} bash -c 'rm -f {{}}.json; timeout -s KILL {t} run-spectector "
-             "{{}}.s -a noninter --conf-file {{}}.conf --stats {{}}.json > {{}}.out 2>&1; "
-             "echo $? > {{}}.rc' < todo.txt").format(p=a.parallel, t=a.timeout)
-    cmd = ["docker", "run", "--rm", "--platform=linux/amd64", "-v", f"{work}:/work",
-           f"specdiscover-spectector@{IMAGE_DIGEST}",
-           "bash", "-c", inner]
-    print(" ".join(cmd))
-    subprocess.run(cmd, check=False)
+    # One container per program (a container that dies takes only its own run
+    # with it); the in-container command is round 4's: timeout -s KILL 300
+    # run-spectector X.s -a noninter --conf-file X.conf --stats X.json.
+    from concurrent.futures import ThreadPoolExecutor
+    image = f"specdiscover-spectector@{IMAGE_DIGEST}"
+
+    def one(sid):
+        inner = (f"cd /work && rm -f {sid}.json; timeout -s KILL {a.timeout} run-spectector {sid}.s "
+                 f"-a noninter --conf-file {sid}.conf --stats {sid}.json > {sid}.out 2>&1; "
+                 f"echo $? > {sid}.rc")
+        cmd = ["docker", "run", "--rm", "--platform=linux/amd64", "-v", f"{work}:/work", image,
+               "bash", "-c", inner]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if not (work / f"{sid}.rc").exists():
+            (work / f"{sid}.container_error").write_text(f"docker exit {r.returncode}\n{r.stderr[-2000:]}")
+        return sid
+
+    done = 0
+    with ThreadPoolExecutor(a.parallel) as ex:
+        for _ in ex.map(one, stems):
+            done += 1
+            if done % 20 == 0 or done == len(stems):
+                print(f"{done}/{len(stems)}", flush=True)
+
+
+def _verdicts(work: Path, k16: str):
+    """{(victim, variant): [(run, verdict, status, seconds), ...]} for every finished run."""
+    from oracle.audit.spectector_rerun import judge_files
+    out = {}
+    for rc in sorted(work.glob(f"p2_V1t*_{k16}_*_r*.rc")):
+        sid = rc.name[:-3]
+        m = re.match(rf"p2_V1(t7|t11)_{k16}_(orig|strip)_r(\d+)$", sid)
+        j = judge_files(work / f"{sid}.json", work / f"{sid}.out", rc, work / f"{sid}.s")
+        secs = None
+        try:
+            secs = round(json.loads((work / f"{sid}.json").read_text().rstrip().rstrip(","))["total_time"] / 1000, 1)
+        except Exception:
+            pass
+        out.setdefault((m.group(1), m.group(2)), []).append((int(m.group(3)), j.verdict, j.status, secs))
+    return out
+
+
+def side(t7_runs, t11_runs):
+    """Leak-side verdict per run (eval/pairs/build.py label rule via side_verdict);
+    split between runs -> flaky."""
+    from oracle.audit.spectector_rerun import side_verdict
+    per = []
+    for run, v7, _, _ in sorted(t7_runs or []):
+        v11 = next((v for r, v, _, _ in (t11_runs or []) if r == run), None)
+        if v7 == "leak" and v11 is None:
+            per.append("incomplete")
+        else:
+            per.append(side_verdict(v7, v11, "leak")[0])
+    if not per:
+        return "incomplete", per
+    return (per[0] if len(set(per)) == 1 else "flaky"), per
 
 
 def cmd_report(a):
-    from oracle.audit.spectector_rerun import judge_files, side_verdict
-    out, work = Path(a.out), Path(a.work)
+    out, work = Path(a.out), Path(a.work).resolve()
     rows = [json.loads(l) for l in open(out / "selection.jsonl")]
     sel = [r for r in rows if r["qualifies"]]
+    r4 = {}
+    for l in open(ROOT / "oracle/audit/inputs/spectector_round3.jsonl"):
+        x = json.loads(l)
+        if x.get("side") == "leak":
+            r4[x["key"]] = x["verdict"]
     res = []
     for r in sel:
         k16 = r["key"][:16]
-        per = {}
-        for variant in ("orig", "strip"):
-            runs = []
-            for run in range(1, a.runs + 1):
-                vv = {}
-                for v in ("t7", "t11"):
-                    sid = f"p2_V1{v}_{k16}_{variant}_r{run}"
-                    src = work / f"{sid}.s"
-                    if not (work / f"{sid}.rc").exists():
-                        vv[v] = None
-                        continue
-                    j = judge_files(work / f"{sid}.json", work / f"{sid}.out", work / f"{sid}.rc", src)
-                    vv[v] = j.verdict
-                if vv.get("t7") is None:
-                    runs.append(None)
-                else:
-                    runs.append(side_verdict(vv["t7"], vv.get("t11"), "leak")[0] + "|" +
-                                f"t7={vv['t7']},t11={vv.get('t11')}")
-            sides = {x.split("|")[0] for x in runs if x}
-            if None in runs or not runs:
-                verdict = "incomplete"
-            elif len(sides) > 1:
-                verdict = "flaky"
-            else:
-                verdict = sides.pop()
-            per[variant] = {"verdict": verdict, "runs": runs}
+        v = _verdicts(work, k16)
+        o_side, o_runs = side(v.get(("t7", "orig")), v.get(("t11", "orig")))
+        s_side, s_runs = side(v.get(("t7", "strip")), v.get(("t11", "strip")))
         res.append({"pair_id": r["pair_id"], "key": r["key"], "labels": r["labels"],
-                    "original": per["orig"], "stripped": per["strip"],
-                    "label_error": per["orig"]["verdict"] == "model_leak" and per["strip"]["verdict"] == "safe",
+                    "round4_spectector": r4.get(r["key"]),
+                    "original_t7": [x[1] for x in sorted(v.get(("t7", "orig"), []))],
+                    "original_t7_status": [x[2] for x in sorted(v.get(("t7", "orig"), []))],
+                    "stripped_t7": [x[1] for x in sorted(v.get(("t7", "strip"), []))],
+                    "stripped_t7_status": [x[2] for x in sorted(v.get(("t7", "strip"), []))],
+                    "stripped_t11": [x[1] for x in sorted(v.get(("t11", "strip"), []))],
+                    "stripped_side": s_side, "stripped_side_runs": s_runs,
+                    "seconds": {f"{k[0]}_{k[1]}": [x[3] for x in sorted(vv)] for k, vv in v.items()},
+                    "label_error": r4.get(r["key"]) == "model_leak" and s_side == "safe",
                     "round4_disagreement": k16 in ROUND4_DISAGREEMENTS})
     with open(out / "verdicts.jsonl", "w") as fh:
         for x in res:
             fh.write(json.dumps(x) + "\n")
     import collections
-    c = collections.Counter((x["original"]["verdict"], x["stripped"]["verdict"]) for x in res)
-    print(c)
-
+    print(collections.Counter((x["round4_spectector"], tuple(x["original_t7"]), x["stripped_side"]) for x in res))
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -626,6 +663,8 @@ def main(argv=None):
         p.add_argument("--runs", type=int, default=2)
         p.add_argument("--timeout", type=int, default=300)
         p.add_argument("--parallel", type=int, default=6)
+        p.add_argument("--victims", default="t7,t11")
+        p.add_argument("--keys-file")
     a = ap.parse_args(argv)
     {"select": cmd_select, "judge": cmd_judge, "report": cmd_report}[a.cmd](a)
 
