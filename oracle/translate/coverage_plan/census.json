@@ -1,0 +1,248 @@
+{
+ "scenarios_cumulative": {
+  "A0 lock dropped (bytes equal modulo F0)": {
+   "fixed": [
+    "lock prefix"
+   ],
+   "programs": 46,
+   "pair_sides": 117,
+   "pair_sides_total": 1582
+  },
+  "A1 exact straight-line rewrites": {
+   "fixed": [
+    "bsf/bsr",
+    "bswap",
+    "bt/bts/btr/btc",
+    "cc parity (jp/jnp)",
+    "cc sign (sets/setns)",
+    "cwtd/cwtl (acc sign-extend)",
+    "lock prefix"
+   ],
+   "programs": 265,
+   "pair_sides": 656,
+   "pair_sides_total": 1582
+  },
+  "A2 division (needs muAsm div/rem check)": {
+   "fixed": [
+    "bsf/bsr",
+    "bswap",
+    "bt/bts/btr/btc",
+    "cc parity (jp/jnp)",
+    "cc sign (sets/setns)",
+    "cwtd/cwtl (acc sign-extend)",
+    "div/idiv",
+    "lock prefix"
+   ],
+   "programs": 292,
+   "pair_sides": 717,
+   "pair_sides_total": 1582
+  },
+  "B  flag-model approximations (o/no, p/np in cmov/set, jo/jno)": {
+   "fixed": [
+    "bsf/bsr",
+    "bswap",
+    "bt/bts/btr/btc",
+    "cc overflow (cmovo/cmovno)",
+    "cc overflow (jo/jno)",
+    "cc overflow (seto/setno)",
+    "cc parity (cmovp/cmovnp)",
+    "cc parity (jp/jnp)",
+    "cc parity (setp/setnp)",
+    "cc sign (sets/setns)",
+    "cwtd/cwtl (acc sign-extend)",
+    "div/idiv",
+    "lock prefix"
+   ],
+   "programs": 639,
+   "pair_sides": 1544,
+   "pair_sides_total": 1582
+  },
+  "C  control-flow rewrites (loop/loopne, jrcxz)": {
+   "fixed": [
+    "bsf/bsr",
+    "bswap",
+    "bt/bts/btr/btc",
+    "cc overflow (cmovo/cmovno)",
+    "cc overflow (jo/jno)",
+    "cc overflow (seto/setno)",
+    "cc parity (cmovp/cmovnp)",
+    "cc parity (jp/jnp)",
+    "cc parity (setp/setnp)",
+    "cc sign (sets/setns)",
+    "cwtd/cwtl (acc sign-extend)",
+    "div/idiv",
+    "jrcxz",
+    "lock prefix",
+    "loop/loopne"
+   ],
+   "programs": 664,
+   "pair_sides": 1582,
+   "pair_sides_total": 1582
+  }
+ },
+ "programs": 664,
+ "r3_verdicts": {
+  "abstain": 650,
+  "model_leak": 9,
+  "safe": 5
+ },
+ "parse_source": {
+  "parser": 243,
+  "inferred": 421
+ },
+ "blocker_free_now": 14,
+ "blocker_free_now_r3_verdicts": {
+  "model_leak": 9,
+  "safe": 5
+ },
+ "programs_per_blocker": {
+  "lock prefix": 539,
+  "bt/bts/btr/btc": 439,
+  "cc overflow (cmovo/cmovno)": 186,
+  "div/idiv": 131,
+  "bsf/bsr": 130,
+  "cc parity (cmovp/cmovnp)": 121,
+  "cc overflow (seto/setno)": 81,
+  "cc sign (sets/setns)": 72,
+  "cwtd/cwtl (acc sign-extend)": 56,
+  "cc parity (setp/setnp)": 50,
+  "cc parity (jp/jnp)": 44,
+  "bswap": 32,
+  "cc overflow (jo/jno)": 32,
+  "loop/loopne": 14,
+  "jrcxz": 11
+ },
+ "sole_blocker": {
+  "lock prefix": 32,
+  "cc parity (cmovp/cmovnp)": 17,
+  "bt/bts/btr/btc": 12,
+  "div/idiv": 11,
+  "cc overflow (cmovo/cmovno)": 8,
+  "cc parity (setp/setnp)": 6
+ },
+ "n_blockers_per_program": {
+  "0": 14,
+  "1": 86,
+  "2": 159,
+  "3": 157,
+  "4": 182,
+  "5": 61,
+  "6": 5
+ },
+ "greedy_cumulative": [
+  {
+   "fix": "lock prefix",
+   "programs_blocker_free": 46,
+   "of": 664
+  },
+  {
+   "fix": "bt/bts/btr/btc",
+   "programs_blocker_free": 158,
+   "of": 664
+  },
+  {
+   "fix": "bsf/bsr",
+   "programs_blocker_free": 207,
+   "of": 664
+  },
+  {
+   "fix": "cc overflow (cmovo/cmovno)",
+   "programs_blocker_free": 264,
+   "of": 664
+  },
+  {
+   "fix": "cc parity (cmovp/cmovnp)",
+   "programs_blocker_free": 318,
+   "of": 664
+  },
+  {
+   "fix": "div/idiv",
+   "programs_blocker_free": 370,
+   "of": 664
+  },
+  {
+   "fix": "cc overflow (seto/setno)",
+   "programs_blocker_free": 416,
+   "of": 664
+  },
+  {
+   "fix": "cc sign (sets/setns)",
+   "programs_blocker_free": 464,
+   "of": 664
+  },
+  {
+   "fix": "cwtd/cwtl (acc sign-extend)",
+   "programs_blocker_free": 508,
+   "of": 664
+  },
+  {
+   "fix": "cc parity (setp/setnp)",
+   "programs_blocker_free": 543,
+   "of": 664
+  },
+  {
+   "fix": "cc parity (jp/jnp)",
+   "programs_blocker_free": 579,
+   "of": 664
+  },
+  {
+   "fix": "cc overflow (jo/jno)",
+   "programs_blocker_free": 611,
+   "of": 664
+  },
+  {
+   "fix": "bswap",
+   "programs_blocker_free": 639,
+   "of": 664
+  },
+  {
+   "fix": "loop/loopne",
+   "programs_blocker_free": 653,
+   "of": 664
+  },
+  {
+   "fix": "jrcxz",
+   "programs_blocker_free": 664,
+   "of": 664
+  }
+ ],
+ "learnt_unsupported_keys": [
+  "bsf",
+  "bsr",
+  "bswap",
+  "bt",
+  "btc",
+  "btr",
+  "bts",
+  "cwtd",
+  "div",
+  "lock adc",
+  "lock addb",
+  "lock addl",
+  "lock addq",
+  "lock addw",
+  "lock andb",
+  "lock andl",
+  "lock andq",
+  "lock andw",
+  "lock btc",
+  "lock btr",
+  "lock bts",
+  "lock decb",
+  "lock decq",
+  "lock decw",
+  "lock incl",
+  "lock incq",
+  "lock neg",
+  "lock not",
+  "lock orb",
+  "lock orq",
+  "lock orw",
+  "lock sbb",
+  "lock subb",
+  "lock subw",
+  "lock xorb",
+  "loopne"
+ ],
+ "mixed_keys": []
+}
