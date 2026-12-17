@@ -386,7 +386,9 @@ def report(a, B) -> str:
           "Rejection of the primary rule is evaluated on PHT only (PHT round 1).",
           "Revizor upstream `spectre_v2` / `spectre_ret` controls: Revizor has no vote (its hardware runs in "
           "ticket 31 used 4 seeds, not 10 replays of recorded inputs); Spectector-Combined was not run on them "
-          "(the matrix's abstain is its default cell for Revizor programs). They are uncovered."]
+          "(the matrix's abstain is its default cell for Revizor programs). They are uncovered.",
+          "Spectector-Combined is shown on the store-bypass rows as context: it is not a round 1 voter on store "
+          "bypass (amendment 2026-12-08, fourth), so the primary rule ignores it there."]
     # separately judged samples
     smp = [r for r in B["ctrl"] if r["kind"] == "sample"]
     if smp:
