@@ -279,3 +279,15 @@ What went wrong: both word-mode positive controls, and both word-mode fenced neg
 2. Run `default_261217_142331` is void in full, controls included; none of its numbers is reported as a result. It is kept, with this amendment, as the record of why it was rerun.
 3. The whole session (both positive controls at start and end, the controls, every staged program) is rerun once with the fixed driver. If the gate fails again, the failure is the result; there is no further fix-and-rerun under this amendment.
 4. A process that crashes is recorded as `abstain_crashed`, as the scorer already did.
+
+### 2026-12-17 (second): post hoc analyses of PHT round 4
+
+Written after PHT round 4 was reported and after a read-only review of it, before any number of the analyses below exists. All are **post hoc and exploratory**: none replaces round 4's primary-rule result, and each is reported in `oracle/audit/results/pht_round4_posthoc/` beside round 4, never instead of it.
+
+What was seen before writing this: round 4's report and disagreements; that Spectector's re-run agrees with the label it made on every adjudicated injected side; that every verified-safe injected program is a `barrier` or `fence` twin; that 380 of 1,466 `barrier` leak sides contain, before the fence, a conditional jump whose target is the next instruction (counted with a regex, an upper-bound screen).
+
+1. **Label source out of the quorum.** Round 4 re-scored with the verifier that produced a set's labels removed from the vote on that set (Spectector on `injected` and `injected2`), under the same primary rule. Reported as the verified share and the per-set buckets.
+2. **Cluster bootstrap.** The agreement statistics recomputed with a bootstrap that resamples whole clusters (programs sharing an injected core), 10,000 resamples, seed 20261217.
+3. **Pointer recoveries as model leak.** Round 4 re-scored with the planted-pointer front end's `leak` mapped to `model_leak` (mechanism named, as for the Revizor-program adapter). Reported side by side with item 1 and with both changes together.
+4. **Degenerate-branch control.** For every `barrier` leak side whose only use of the out-of-bounds value before the fence is a conditional jump to the next instruction (judged by a script; the script is committed before it runs), the jump is removed and the program re-judged by Spectector with round 4's judge settings. A program that becomes safe once the jump is removed gets the new disagreement category **label error** (the label rests on an observation with no control-flow difference); the category is added for this analysis and for later rounds, not applied to round 4 retroactively.
+5. **Lift input disclosure and sensitivity.** The planted-pointer lift tried only `x` in {16, 272, 1040} (`lift.py`, `XS`), not every `x` from 16 up as amendment 2026-12-13 (second), item 3, says; this item records that narrowing. Sensitivity: the lift is re-run on the Mac with every 8-byte-aligned `x` from 16 to 2,040, and the report counts programs whose transmit or wrappability changes. No hardware rerun under this item.
