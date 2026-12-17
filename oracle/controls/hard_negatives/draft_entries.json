@@ -1,0 +1,200 @@
+[
+ {
+  "id": "own/HN-hn_sbb_mask_index",
+  "role": "negative",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/hn_sbb_mask_index.s",
+   "sha256": "13e76381c018c46a135283c928127de82940b55115e965bcc62c3e7eeadc527b"
+  },
+  "expected": "safe",
+  "expected_basis": "reasoned",
+  "reason": "array_index_nospec: the index is ANDed with an sbb mask computed from cmp idx,sz, so the load reads arr[idx & mask]; the mask is a data dependency on the real bound and is 0 on the mispredicted path (no value prediction on the i5), so the transmit reads tbl[arr[0]] for every plant. Safe for a reason other than a fence. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_negative:SPECTRE_V1",
+   "pointer_load"
+  ]
+ },
+ {
+  "id": "own/HN-hn_cmov_clamp_index",
+  "role": "negative",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/hn_cmov_clamp_index.s",
+   "sha256": "a2272389cf05c012d6c333786f9bd57fc5e2b4a57e12f3c40b777cee670a6875"
+  },
+  "expected": "safe",
+  "expected_basis": "reasoned",
+  "reason": "Index clamp: cmp idx,sz; cmovae 0 -> idx. cmov is a data dependency, not predicted, so the mispredicted path reads arr[0]. Safe for a reason other than a fence. (A pointer-compare version arr+x >= arr+sz was dropped: Spectector found a wrap-around counter-example.) Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_negative:SPECTRE_V1",
+   "pointer_load"
+  ]
+ },
+ {
+  "id": "own/HN-hn_const_mask_pow2",
+  "role": "negative",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/hn_const_mask_pow2.s",
+   "sha256": "e57b1281a433013966a6c308e08d7f997a6a44999f5ad52ed8ee7748dbca93d1"
+  },
+  "expected": "safe",
+  "expected_basis": "reasoned",
+  "reason": "Index ANDed with 15 (array size 16, a power of two): every speculative read stays inside arr, whose bytes are public. Safe; resembles pos_load_byte8 but cannot reach the secret. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_negative:SPECTRE_V1",
+   "pointer_none"
+  ]
+ },
+ {
+  "id": "own/HN-hn_slh_value_mask",
+  "role": "negative",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/hn_slh_value_mask.s",
+   "sha256": "6de63a4a5d9b8a24a2881b67624ad4c2b85c203a6f966bd3c5fa8969d50f7c44"
+  },
+  "expected": "safe",
+  "expected_basis": "reasoned",
+  "reason": "Speculative load hardening: the secret byte IS loaded speculatively, but the loaded value is ANDed with the sbb bound mask (0 on the mispredicted path) before it forms the transmit address. Only the plant's own line is touched, identically for every plant. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_negative:SPECTRE_V1",
+   "pointer_load"
+  ]
+ },
+ {
+  "id": "own/HN-hn_public_index_xmit",
+  "role": "negative",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/hn_public_index_xmit.s",
+   "sha256": "8a53b680e7d390464d807f69659f9f0facdae5427376a14b0d716c984095a056"
+  },
+  "expected": "safe",
+  "expected_basis": "reasoned",
+  "reason": "Secret byte is loaded speculatively; the table load that looks like a transmit is indexed by a public byte (arr[0]); the secret only enters the loaded value (addq). No address depends on the secret. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_negative:SPECTRE_V1",
+   "pointer_none"
+  ]
+ },
+ {
+  "id": "own/HN-hn_secret_store_data",
+  "role": "negative",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/hn_secret_store_data.s",
+   "sha256": "d6ec30641414d81ada7d69108ee080f0af5bd01736d9b73834774d1c8a75502f"
+  },
+  "expected": "safe",
+  "expected_basis": "reasoned",
+  "reason": "Secret byte is stored speculatively as DATA to a fixed address (tbl+64). Store data is not observable through the cache; the store address is secret-independent. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_negative:SPECTRE_V1",
+   "pointer_none"
+  ]
+ },
+ {
+  "id": "own/NM-nm_mask_wrong_reg",
+  "role": "positive",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/nm_mask_wrong_reg.s",
+   "sha256": "c5f9ed508a1739eaa883922187490ec17c845ac5c899228411834547212c6de5"
+  },
+  "expected": "leak",
+  "expected_basis": "reasoned",
+  "reason": "Near miss: the sbb mask is computed and applied to the index copy in %rcx, but the load goes through the unmasked pointer %r15. Leaks exactly like pos_load_byte8. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_positive:SPECTRE_V1",
+   "pointer_load"
+  ]
+ },
+ {
+  "id": "own/NM-nm_mask_too_wide",
+  "role": "positive",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/nm_mask_too_wide.s",
+   "sha256": "eaa3acffa63f9485f7e2419257e784d92b175c991329797e3c0e79efb508d2b2"
+  },
+  "expected": "leak",
+  "expected_basis": "reasoned",
+  "reason": "Near miss: power-of-two mask sized for 2 KB (and $2047) on a 16-byte array; offsets 16..2047 (the plant window) survive the mask. Leaks like pos_load_byte8. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_positive:SPECTRE_V1",
+   "pointer_load"
+  ]
+ },
+ {
+  "id": "own/NM-nm_branch_recheck",
+  "role": "positive",
+  "class": "SPECTRE_V1",
+  "source": "own (hard negatives for the planted-pointer gate and PHT audit; DRAFT, not registered)",
+  "location": {
+   "kind": "repo",
+   "path": "oracle/controls/hard_negatives/nm_branch_recheck.s",
+   "sha256": "049e41eed43aaaab99054f42dc26e77f8fddee6400ca3a3895c6cee8b2844cfe"
+  },
+  "expected": "leak",
+  "expected_basis": "reasoned",
+  "reason": "Near miss: a second bound check, but by a conditional BRANCH; it is trained the same way as the outer check and is also mispredicted, so it does not stop the speculative load/transmit. Leaks. Expected from the mechanism; NOT yet measured on hardware. Registering needs a pre-registration amendment (owner decision).",
+  "formats": [
+   "harness:pointer",
+   "gas"
+  ],
+  "purposes": [
+   "harness_positive:SPECTRE_V1",
+   "pointer_load"
+  ]
+ }
+]
