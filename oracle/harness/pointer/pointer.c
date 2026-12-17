@@ -76,7 +76,12 @@ static int map_world(void) {
     uintptr_t lo = needs_page0 ? 0 : PAGE0_END;
     void *p = mmap((void *)lo, WORLD_END - lo, PROT_READ | PROT_WRITE,
                    MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
-    return p == (void *)lo ? 0 : -1;
+    if (p != (void *)lo) return -1;
+    /* Write every page once. An anonymous page that is only ever read maps to the kernel's
+     * shared zero page, so every untouched alphabet line would be the same physical line and
+     * one reload would make all of them hit (run default_261217_142331, amendment fifth). */
+    for (uintptr_t a = lo; a < WORLD_END; a += 4096) *(volatile uint8_t *)a = 0;
+    return 0;
 }
 
 /* public fill (amendment third), sz, and the planted window; same for every plant except the

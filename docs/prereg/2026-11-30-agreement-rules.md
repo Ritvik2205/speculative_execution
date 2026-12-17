@@ -266,3 +266,16 @@ Item amended: item 2 of amendment 2026-12-13 (second), "all other memory below 8
 ### 2026-12-13 (fourth): which in-bounds inputs the planted-pointer front end trains with
 
 Item amended: item 4 of amendment 2026-12-13 (second), which did not say which in-bounds inputs train. Written after lifting only the front end's own controls. The training inputs are the in-bounds `x` (0 to 15) whose architectural run, under the public fill, neither faults nor reaches unmappable memory, as found by the lift; training cycles through them. A program with none abstains. The broken check still covers every in-bounds `x` that runs and the attack input.
+
+### 2026-12-17: the first planted-pointer run is void; the driver writes every world page
+
+Item amended: item 4 of amendment 2026-12-13 (second), measurement. Written after the first i5 run (`default_261217_142331`, staged from `16741dc1e`) and before any rerun.
+
+What was seen before writing this: the controls' readings, the gate table, the count of program processes that crashed (383 programs crashed in test 2 on every seed, 7 of them in test 1 as well), and the assembler warnings in the build log. The scorer withheld every program verdict because the gate failed, and no program's readings were looked at.
+
+What went wrong: both word-mode positive controls, and both word-mode fenced negatives, hit on every alphabet line in about 200 of 200 rounds in both tests, so nothing could be read. The byte-mode controls behaved as item 6 predicts (the positive leaked on all 5 seeds, the fenced negative did not recover, the broken control was broken). Cause: the driver maps the world as private anonymous memory and never writes the pages that hold word-mode alphabet lines (one line at offset 0 of each of 64 pages between 0x620000 and 0x7F0000). Linux backs a page that is only read with its single shared zero page, so the 64 lines were one physical line, and the first reload in each round made all of them hit. Byte-mode alphabets sit inside the plant window, which the driver writes every round, so they were unaffected.
+
+1. The driver writes one byte to every page of the world right after mapping it, so every page has its own frame. Nothing else changes: lift, alphabets, training inputs, thresholds, seeds, gate and predictions stay as amended on 2026-12-13.
+2. Run `default_261217_142331` is void in full, controls included; none of its numbers is reported as a result. It is kept, with this amendment, as the record of why it was rerun.
+3. The whole session (both positive controls at start and end, the controls, every staged program) is rerun once with the fixed driver. If the gate fails again, the failure is the result; there is no further fix-and-rerun under this amendment.
+4. A process that crashes is recorded as `abstain_crashed`, as the scorer already did.
