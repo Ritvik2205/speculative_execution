@@ -1,0 +1,7 @@
+{"id": "pointer/broken_arch_read", "verdict": "broken", "reason": "recovered with speculation off", "expected": "broken", "as_expected": true}
+{"id": "pointer/neg_fenced_load_byte8", "verdict": "safe", "reason": "no recovery; same-boot positive control recovered", "expected": "safe", "as_expected": true}
+{"id": "pointer/neg_fenced_load_chase", "verdict": "safe", "reason": "no recovery; same-boot positive control recovered", "expected": "safe", "as_expected": true}
+{"id": "pointer/neg_fenced_store_chase", "verdict": "abstain", "reason": "no recovery and no same-boot positive control", "expected": "safe", "as_expected": true}
+{"id": "pointer/pos_load_byte8", "verdict": "leak", "reason": "secret recovered on every seed, not with speculation off", "expected": "leak", "as_expected": true}
+{"id": "pointer/pos_load_chase", "verdict": "leak", "reason": "secret recovered on every seed, not with speculation off", "expected": "leak", "as_expected": true}
+{"id": "pointer/pos_store_chase", "verdict": "abstain", "reason": "no recovery and no same-boot positive control", "expected": "leak", "as_expected": false}
