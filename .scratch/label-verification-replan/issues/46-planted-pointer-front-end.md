@@ -1,7 +1,7 @@
 # Planted-pointer front end for pointer-chasing gadgets
 
 Type: task
-Status: in progress
+Status: closed
 Blocked by: 45
 Label: wayfinder:task
 Map: ../map.md
@@ -32,3 +32,12 @@ Estimate: a few days of build plus one validation boot on the i5; a real chance 
 - Found on the way: in-bounds training reads zeros around `arr` and dereferences them with negative displacements, which the i5 cannot map (the reason for the third amendment); unaligned training inputs read a pointer split across two words (the reason for the fourth).
 
 2026-12-17: first i5 run (`default_261217_142331`) void. The word-mode alphabet lines sat on never-written anonymous pages, which all mapped to the kernel's shared zero page, so every probe line hit. Both word-mode positives failed and the gate failed for load and store; byte-mode controls behaved as predicted. Fixed in the driver (every world page written once) under prereg amendment 2026-12-17, commit `2307bd5de`. A user-level diagnostic on the i5 (SMT on, one seed, not a result): load chase and store chase recover 32/32 in test 2 and are at chance in test 1; the fenced load chase is at chance. The whole session is to be rerun once; a second gate failure is the result.
+
+## Answer
+
+Yes for loads, no for stores. Run `default_261217_152924` (the second session; the first is void under prereg amendment 2026-12-17, zero-page aliasing in the driver):
+
+- **Gate:** load PASSED (both load positives leak on all seeds, at start and end of the boot; both fenced load negatives safe; broken control broken). Store FAILED (the store-chase positive recovered nothing in the launcher run, though a user-level SMT-on diagnostic earlier the same day recovered 32/32; unexplained, open). Store-transmit programs (459) have no vote.
+- **Coverage:** lift wraps 1,065 of 6,270 injected programs (606 load, 459 store); 2,841 have no cache transmit, 962 reach unmappable memory, 511 have too small an alphabet, 495 do not assemble (generator `.Lc1_-1651(%rbp)` bug), 396 are APX-only.
+- **Load verdicts (606):** 227 leak, 137 safe, 220 broken, 22 abstain; 383 word-mode programs crash in test 2 (scored abstain or broken from test 1).
+- **PHT round 4** (`oracle/audit/results/pht_round4/report.md`): front end and Spectector co-adjudicate 364 programs, raw agreement 98.6% (kappa 0.971, Krippendorff's alpha 0.960 over all voters). 5 disagreements, all `barrier` leak sides that hardware calls safe: 4 rest only on a secret-dependent branch whose two targets are the same instruction (front end cannot see it; the label is doubtful), 1 a real pre-fence transmit behind a long prefix (likely speculation window, not confirmed). Categorised by the agent, not yet reviewed by a person. Verified set 394 of 7,377 (5.3%, was 36): primary rule still rejected (< 10%).
