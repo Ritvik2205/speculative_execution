@@ -155,6 +155,52 @@
     }
    },
    "recovered_for_existing_labels": "per-run: the repository commit at run time."
+  },
+  "haunted": {
+   "image": "specdiscover-haunted@sha256:77c635531942332c9a67cbd8441bf07bf7baba55e8dfc3ac9b759ca0109f7714",
+   "local_tag": "specdiscover-haunted:pinned",
+   "image_created": "2026-12-18T10:55:13Z",
+   "image_arch": "amd64 (run emulated on this Mac)",
+   "dockerfile": "oracle/docker/Dockerfile.haunted",
+   "base_image": {
+    "source": "Zenodo record 4442337 (authors' NDSS 2021 artefact), binsec-haunted.tar",
+    "md5": "0b7e09b6d4a17592a628204fbc12bf4f",
+    "bytes": 3236287488,
+    "loaded_id": "binsec-haunted@sha256:7bd3228ce91041eef42dde8ebda638f53d1ee207d572325cc104ae78ca5333ac",
+    "note": "its checkout was a3bb479 (2021-01-14); the Dockerfile moves it to the pinned commit and rebuilds"
+   },
+   "components": {
+    "haunted": {
+     "repo": "https://github.com/binsec/haunted",
+     "commit": "2508b224910791fe4d50bf8adc5e8a04bd3553b3",
+     "files_matched": "git checkout in image, `git rev-parse HEAD` checked at build; repository head since 2023-10-19",
+     "version": "Binsec 0.3+devel"
+    },
+    "boolector": {
+     "version": "3.2.0",
+     "path": "/home/boolector-3.2.0 (from the Zenodo base, not rebuilt)"
+    },
+    "ocaml": {
+     "version": "4.05.0"
+    },
+    "gcc": {
+     "version": "8.3.0 (Debian 10), used with -m32 -nostdlib to build the ports"
+    }
+   },
+   "recovered_for_existing_labels": "no earlier Haunted runs exist: first run 2026-12-18 with this image (oracle/haunted/).",
+   "runner": {
+    "image": "specdiscover-haunted-qemu@sha256:422a4dcd9f4dbf59c62ef4e9f1f2cd7f9baf4c7b96109ba7aaf39f88db96b49d",
+    "local_tag": "specdiscover-haunted-qemu:pinned",
+    "image_created": "2026-12-18T11:05:30Z",
+    "image_arch": "arm64",
+    "dockerfile": "oracle/docker/Dockerfile.haunted_qemu",
+    "why": "under Docker's Rosetta amd64 emulation binsec hangs at its first solver call; this arm64 image holds the pinned amd64 image's filesystem unchanged at /x86root and starts binsec through QEMU user-mode",
+    "qemu": {
+     "version": "qemu-x86_64 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+     "sha256": "16ce7dbb6626f3c0e1f932f831817dbf3b506c848a168d16f2172151e9666594"
+    },
+    "base": "debian:bookworm-slim (arm64)"
+   }
   }
  }
 }

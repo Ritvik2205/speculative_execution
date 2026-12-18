@@ -1,0 +1,29 @@
+# oracle/docker/Dockerfile.haunted
+# Binsec/Haunted (Daniel, Bardin, Rezk, "Hunting the Haunter", NDSS 2021) at a pinned commit.
+#
+# Base: the authors' artefact image, Zenodo record 4442337 (binsec-haunted.tar,
+# md5 0b7e09b6d4a17592a628204fbc12bf4f, 3236287488 bytes). It holds OCaml 4.05.0, the opam
+# dependencies, boolector 3.2.0 (/home/boolector-3.2.0, the version the benchmark README asks for),
+# gcc 8.3.0 (Debian 10) and a checkout of github.com/binsec/haunted at a3bb479 (2021-01-14).
+# Load it first:  docker load < binsec-haunted.tar   (tag binsec-haunted:latest,
+# image id sha256:7bd3228ce91041eef42dde8ebda638f53d1ee207d572325cc104ae78ca5333ac).
+#
+# This file moves the checkout to the pinned commit 2508b22 (2023-10-19, the repository head,
+# "Bugfix: fence always processed for Spectre-STL with haunted-ite") and rebuilds, as the image's
+# own update.sh does but without `git pull` to an unpinned head. The two 2023 commits change fence
+# handling, which store-bypass negative controls depend on, so the 2021 binary is not used.
+#
+# Also installs binutils for 32-bit assembly (gcc -m32 -nostdlib works without multilib libc).
+#
+#   docker build --platform linux/amd64 -f oracle/docker/Dockerfile.haunted -t specdiscover-haunted:pinned oracle/docker
+FROM binsec-haunted@sha256:7bd3228ce91041eef42dde8ebda638f53d1ee207d572325cc104ae78ca5333ac
+
+ARG HAUNTED_COMMIT=2508b224910791fe4d50bf8adc5e8a04bd3553b3
+RUN cd /home/binsec && git fetch origin && git checkout --detach ${HAUNTED_COMMIT} \
+ && test "$(git rev-parse HEAD)" = "${HAUNTED_COMMIT}" \
+ && autoconf && ./configure && cd src && make clean && make depend && make binsec
+ENV PATH=/home/binsec/src:/home/boolector-3.2.0/build/bin:${PATH}
+# Self-test: the build fails unless binsec runs and boolector is on PATH (a missing solver makes
+# Haunted "crash silently", haunted_bench Readme.org).
+RUN binsec -version && boolector --version && command -v binsec boolector
+WORKDIR /work

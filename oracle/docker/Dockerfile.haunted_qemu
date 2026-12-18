@@ -1,0 +1,18 @@
+# oracle/docker/Dockerfile.haunted_qemu
+# Runs the pinned Haunted image's binsec under QEMU user-mode instead of Rosetta.
+#
+# Why: on this Mac, Docker's amd64 emulation is Rosetta (colima vz). Under Rosetta binsec hangs
+# forever (0 CPU, futex wait, ignores SIGTERM) at its first solver call: the process never spawns
+# the solver. Diagnosed 2026-12-18 with -relse-debug-level 10: exploration reaches the end of the
+# path, then the insecurity check blocks. QEMU user-mode does not hang.
+#
+# The amd64 filesystem is the pinned image, copied unchanged to /x86root; this arm64 image only adds
+# qemu-x86_64-static. Inside the chroot, binsec is started through qemu; everything else (bash, gcc,
+# and binsec's solver child boolector) runs through the VM's normal amd64 handler.
+#
+#   docker build --platform linux/arm64 -f oracle/docker/Dockerfile.haunted_qemu -t specdiscover-haunted-qemu:pinned oracle/docker
+FROM --platform=linux/amd64 specdiscover-haunted:pinned AS x86
+FROM --platform=linux/arm64 debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends qemu-user-static && rm -rf /var/lib/apt/lists/*
+COPY --from=x86 / /x86root/
+RUN cp /usr/bin/qemu-x86_64-static /x86root/usr/local/bin/qemu-x86_64-static
