@@ -119,22 +119,29 @@ def _arch_accesses(tr):
     return [e[1] for e in tr if e[0] in ("r", "w")]
 
 
-def lift_code(code: bytes) -> dict:
-    out = {"lift_version": VERSION}
-    # --- find attack input and transmit
-    probe = {"word": (0x6A0000, 0x7A4000), "byte": (0x5C, 0xE8)}
-    found = None
-    for x in XS:
+PROBE = {"word": (0x6A0000, 0x7A4000), "byte": (0x5C, 0xE8)}
+
+
+def find_transmit(code: bytes, xs=XS):
+    """First (x, mode, transmit index, kind) over xs in order, word before byte; else None.
+    The committed lift uses xs = XS; prereg amendment 2026-12-17 (second), item 5, re-runs
+    it with a wider xs (oracle/harness/pointer/lift_sensitivity.py)."""
+    for x in xs:
         for mode in ("word", "byte"):
-            v1, v2 = probe[mode]
+            v1, v2 = PROBE[mode]
             t1 = _trace(code, x, window(mode, v1), BIG_SZ, mode)
             t2 = _trace(code, x, window(mode, v2), BIG_SZ, mode)
             i, kind = first_dependence(t1, t2)
             if i is not None:
-                found = (x, mode, i, kind)
-                break
-        if found:
-            break
+                return x, mode, i, kind
+    return None
+
+
+def lift_code(code: bytes, xs=XS) -> dict:
+    out = {"lift_version": VERSION}
+    # --- find attack input and transmit
+    probe = PROBE
+    found = find_transmit(code, xs)
     if not found:
         return {**out, "status": "abstain", "reason": "no cache transmit"}
     x, mode, ti, kind = found
@@ -229,11 +236,11 @@ def lift_code(code: bytes) -> dict:
             "alphabet": alphabet, "needs_page0": needs_page0}
 
 
-def lift_text(text: str) -> dict:
+def lift_text(text: str, xs=XS) -> dict:
     code, err = T.assemble(text)
     if code is None:
         return {"lift_version": VERSION, "status": "abstain", "reason": err}
-    return lift_code(code)
+    return lift_code(code, xs)
 
 
 def _job(args):
