@@ -14,6 +14,14 @@ in the shape oracle.audit.sources.spectector_results reads. Only coverage is
 printed.
 
     python3 -m oracle.audit.hw_spectector --jobs 6
+
+Round 5 (amendment 2026-12-18): programs made readable by hw-rewrites@1
+(oracle/translate/rewrite.py; per-program check in
+oracle/translate/results/hw_rewrites_programs.jsonl) run again, one container
+per program, with round 3's prologue, command and judge; every other program
+keeps its round 3 row. Output oracle/audit/inputs/hw_spectector_r5.jsonl.
+
+    python3 -m oracle.audit.hw_spectector --round 5 --jobs 6
 """
 from __future__ import annotations
 
@@ -31,6 +39,9 @@ TOPUP = ROOT / "oracle/revizor/results/v1_topup"
 SEARCH = [ROOT / "oracle/revizor", Path.home() / "specexec-archive"]
 OUT = ROOT / "oracle/audit/inputs/hw_spectector.jsonl"
 OUT_R3 = ROOT / "oracle/audit/inputs/hw_spectector_r3.jsonl"   # amendment 2026-12-13
+OUT_R5 = ROOT / "oracle/audit/inputs/hw_spectector_r5.jsonl"   # amendment 2026-12-18
+RW_GATE = ROOT / "oracle/translate/results/hw_rewrites_gate.jsonl"
+RW_PROGRAMS = ROOT / "oracle/translate/results/hw_rewrites_programs.jsonl"
 PAIR_FILES = ["eval/pairs/data/pairs_hw.jsonl", "eval/pairs/data/pool2/pairs_hw_pool2.jsonl"]
 
 
@@ -71,9 +82,11 @@ def _timed_out(r: dict) -> bool:
 
 
 def run_once(items: list[tuple[str, str]], tag: str, timeout: int, n_jobs: int,
-             pro: str | None = None) -> dict[str, dict]:
+             pro: str | None = None, per_program: bool = False) -> dict[str, dict]:
+    """Spectector on every (sha, AT&T text). One container per chunk of programs, or with
+    `per_program` one container per program (round 5)."""
     from oracle.translate.spectector_run import Sample, run_batch
-    size = max(1, -(-len(items) // max(1, n_jobs)))
+    size = 1 if per_program else max(1, -(-len(items) // max(1, n_jobs)))
     chunks = [items[k:k + size] for k in range(0, len(items), size)]
 
     def one(i_chunk):
@@ -110,12 +123,89 @@ def pair_keys(cells: list[dict]) -> list[tuple[str, str]]:
     return out
 
 
+def rewrite_gate_passed() -> bool:
+    """hw-rewrites@1 gate (amendment 2026-12-18, item 3): every Unicorn unit check passed and
+    every Spectector probe on rewritten text gave its committed expected verdict."""
+    from oracle.translate.rewrite import VERSION
+    if not RW_GATE.exists():
+        return False
+    rows = [json.loads(l) for l in open(RW_GATE)]
+    uni = [r for r in rows if r["check"] == "unicorn"]
+    spec = [r for r in rows if r["check"] == "spectector" and r["mode"] == "rewritten"]
+    return (bool(uni) and bool(spec) and all(r["pass"] for r in uni) and all(r["match"] for r in spec)
+            and all(r["rewrite_version"] == VERSION for r in spec))
+
+
+def round5(jobs: int) -> None:
+    """PHT round 5 (amendment 2026-12-18): Spectector on the programs hw-rewrites@1 made
+    readable, with round 3's prologue, command and judge; every other program keeps its
+    round 3 row."""
+    from oracle.translate.revizor_inputs import VERSION as PRO, prologue
+    from oracle.translate.rewrite import VERSION as RW, rewrite
+    if not rewrite_gate_passed():
+        sys.exit("hw-rewrites@1 gate not passed; round 5 does not run (amendment 2026-12-18, item 3)")
+    prog = {r["sha"]: r for r in map(json.loads, open(RW_PROGRAMS))}
+    r3 = {}
+    for l in open(OUT_R3):
+        r = json.loads(l)
+        r3.setdefault(r["program_sha256"], {k: v for k, v in r.items() if k not in ("key", "program_sha256")})
+    cells = plan_cells()
+    shas = {c["asm_sha256"] for c in cells}
+    progs = find_programs(shas)
+    items, per_sha = [], {}
+    for sha in sorted(shas):
+        p = prog.get(sha, {"status": "missing"})
+        base = dict(r3[sha])
+        if p["status"] == "ready":
+            att, err = to_att(progs[sha])
+            rw = rewrite(att)
+            assert rw.ok and rw.rules == p["rules"], sha
+            items.append((sha, rw.text))
+            per_sha[sha] = {"rewrite": {"version": RW, "rules": rw.rules, "window": rw.window,
+                                        "n_ins_before": rw.n_ins_before, "n_ins_after": rw.n_ins_after}}
+            continue
+        base["round5"] = {"status": p["status"], "rewrite_version": RW,
+                          **({"why": p["abstain"]} if p.get("abstain") else {}),
+                          **({"static_losses": p["static_losses"]} if p.get("static_losses") else {}),
+                          **({"unicorn": p["unicorn"]} if p.get("unicorn") else {})}
+        if p["status"] in ("rewrite_abstain", "unicorn_mismatch"):
+            assert base["verdict"] not in ("model_leak", "safe"), sha
+            why = p.get("abstain") or [f"Unicorn equivalence failed: {p['unicorn']['first_mismatch']}"]
+            base["reasons"] = ["hw-rewrites@1 abstained: " + w for w in why] + base["reasons"]
+        per_sha[sha] = base
+    print(f"round 5: {len(items)} rewritten programs to run", file=sys.stderr)
+    r1 = run_once(items, "r5_r1", 300, jobs, prologue(), per_program=True)
+    r2 = run_once(items, "r5_r2", 300, jobs, prologue(), per_program=True)
+    slow = [(s, t) for s, t in items if _timed_out(r1[s[:16]]) or _timed_out(r2[s[:16]])]
+    if slow:
+        print(f"{len(slow)} killed at 300 s; rerunning at 3600 s", file=sys.stderr)
+        r1.update(run_once(slow, "r5_r1long", 3600, jobs, prologue(), per_program=True))
+        r2.update(run_once(slow, "r5_r2long", 3600, jobs, prologue(), per_program=True))
+    slow_ids = {s for s, _ in slow}
+    for sha, _ in items:
+        rw = per_sha[sha]["rewrite"]
+        per_sha[sha] = {**combine(r1[sha[:16]], r2[sha[:16]], 3600 if sha in slow_ids else 300),
+                        "prologue": PRO, "rewrite": rw, "round": 5}
+    with OUT_R5.open("w") as f:
+        for key, sha in pair_keys(cells):
+            f.write(json.dumps({"key": key, "program_sha256": sha, **per_sha[sha]}) + "\n")
+        for c in cells:
+            if c["phase"] == "c":
+                f.write(json.dumps({"key": f"control:{c['group']}:{c['variant']}",
+                                    "program_sha256": c["asm_sha256"], **per_sha[c["asm_sha256"]]}) + "\n")
+    run5 = [per_sha[s] for s, _ in items]
+    print("round 5 runs:", dict(collections.Counter(v["verdict"] for v in run5)), file=sys.stderr)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=6)
-    ap.add_argument("--round", type=int, choices=(2, 3), default=2,
-                    help="3: Revizor inputs made secret by the input prologue (amendment 2026-12-13)")
+    ap.add_argument("--round", type=int, choices=(2, 3, 5), default=2,
+                    help="3: Revizor inputs made secret by the input prologue (amendment 2026-12-13); "
+                         "5: plus hw-rewrites@1 (amendment 2026-12-18)")
     a = ap.parse_args(argv)
+    if a.round == 5:
+        return round5(a.jobs)
     pro, out_path, pfx = None, OUT, ""
     if a.round == 3:
         from oracle.translate.revizor_inputs import VERSION, gate, prologue

@@ -1,0 +1,199 @@
+{
+ "_doc": "Prereg amendment 2026-12-18 (PHT round 5), item 3. Expected Spectector verdicts (upstream, entry pc 0, no policy, revizor-inputs@1 prologue, same command and judge as round 3). 'rewritten' = after hw-rewrites@1 (gates round 5: every 'rewritten' verdict must match). 'original' = the same probe without the rewrite (informational: the blind spot). Written before any probe is run.",
+ "bsf_reg_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bsf_reg_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bsf_reg_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bsr_mem_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bsr_mem_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bsr_mem_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bswap_l_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bswap_l_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bswap_l_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bswap_q_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bswap_q_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bswap_q_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bt_imm_mem_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bt_imm_mem_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bt_imm_mem_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bt_imm_reg_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bt_imm_reg_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bt_imm_reg_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bt_reg_mem_addr_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bt_reg_mem_addr_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bt_reg_mem_addr_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "btc_imm_mem_value_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "btc_imm_mem_value_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "btc_imm_mem_value_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "btr_reg_mem_addr_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bts_reg_reg_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "bts_reg_reg_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "bts_reg_reg_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "cbtw_fence": {
+  "rewritten": "safe",
+  "original": "safe"
+ },
+ "cbtw_leak": {
+  "rewritten": "leak",
+  "original": "leak"
+ },
+ "cbtw_offpath": {
+  "rewritten": "safe",
+  "original": "safe"
+ },
+ "cltd_fence": {
+  "rewritten": "safe",
+  "original": "safe"
+ },
+ "cltd_leak": {
+  "rewritten": "leak",
+  "original": "safe"
+ },
+ "cltd_offpath": {
+  "rewritten": "safe",
+  "original": "safe"
+ },
+ "jnp_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "jnp_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "jnp_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "lock_between_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "lock_between_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "lock_between_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "lock_transmit_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "lock_transmit_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "lock_transmit_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "setns_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "setns_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "setns_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "sets_fence": {
+  "rewritten": "safe",
+  "original": "abstain"
+ },
+ "sets_leak": {
+  "rewritten": "leak",
+  "original": "abstain"
+ },
+ "sets_offpath": {
+  "rewritten": "safe",
+  "original": "abstain"
+ }
+}
