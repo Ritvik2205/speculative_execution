@@ -1,0 +1,117 @@
+{
+ "_doc": "Ticket 50 (Spectector flag translation fault), step 2. Written and committed 2026-12-18 BEFORE any probe is run. Setting = PHT round 5's: upstream Spectector, entry pc 0, no policy, revizor-inputs@1 prologue (rax rbx rcx rdx rsi rdi secret, r14 public), same command and judge (oracle/translate/spectector_run.py). Every probe ends in the leak block `andq $4032,%rcx; movq (%r14,%rcx),%rdx` (rcx secret). 'spectector' = verdict predicted from the pinned source if the fault is real (muasm_translator d895fe4 x86_to_muasm.pl/x86_table.pl): neg/and/or write no flag state; add/adc/sub/inc/dec/not write c1=result, c2=0; jb=ul(c1,c2), jae=uge(c1,c2). 'x86' = verdict a correct flag model gives (the leak block sits behind an input-dependent branch iff x86 says leak). 'combined' = Spectector-Combined -v 1 (informational; predicted equal to 'spectector' because its x86_to_muasm.pl differs from upstream only in label-init, call/ret markers and endbr). The fault is CONFIRMED if every a_/b_ probe gives 'spectector' and every c_/f_ probe gives its (equal) prediction; REFUTED if the a_/b_ probes whose 'spectector' and 'x86' differ give 'x86'.",
+ "a_neg_js": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "neg writes no flag state; js reads stale cmp rbx,rbx (never taken), leak block sequential",
+  "combined": "safe"
+ },
+ "a_and_jne": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "and writes no flag state; jne reads stale c1=c2",
+  "combined": "safe"
+ },
+ "a_and_ja": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "and writes no flag state; ja reads stale ug(rbx,rbx)=false",
+  "combined": "safe"
+ },
+ "a_or_jne": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "or writes no flag state (same catch-all as and)",
+  "combined": "safe"
+ },
+ "b_add_jb": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "jb = ul(rax+rbx, 0) = false: never taken, leak block sequential",
+  "combined": "safe"
+ },
+ "b_sub_jb": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "jb = ul(rax-rbx, 0) = false",
+  "combined": "safe"
+ },
+ "b_sub_jae_taken": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "round 5 shape: jae = uge(r,0) = true: always taken to the leak block, sequential",
+  "combined": "safe"
+ },
+ "b_adc_jae_taken": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "adc = add without carry; jae always taken",
+  "combined": "safe"
+ },
+ "b_add_jae_fall": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "constant jae always taken: the fall-through leak block is only ever speculative, so the fault does not hide it",
+  "combined": "leak"
+ },
+ "b_inc_jb": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "inc keeps CF on x86 (jb reads the cmp); Spectector overwrites c1/c2 with (rsi+1, 0)",
+  "combined": "safe"
+ },
+ "b_not_jb": {
+  "spectector": "safe",
+  "x86": "leak",
+  "why": "not writes no flags on x86; Spectector overwrites c1/c2 with (~rsi, 0)",
+  "combined": "safe"
+ },
+ "c_cmp_jb": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "cmp is exact",
+  "combined": "leak"
+ },
+ "c_cmp_jae_taken": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "cmp is exact",
+  "combined": "leak"
+ },
+ "c_cmp_jb_fence": {
+  "spectector": "safe",
+  "x86": "safe",
+  "why": "lfence before the leak block",
+  "combined": "safe"
+ },
+ "c_const_js": {
+  "spectector": "safe",
+  "x86": "safe",
+  "why": "branch is genuinely constant (cmp rbx,rbx): leak block sequential in both models",
+  "combined": "safe"
+ },
+ "f_neg_cmp_js": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "fix shape: neg flags restated as cmp orig,$0-register",
+  "combined": "leak"
+ },
+ "f_and_test_ja": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "fix shape: and flags restated as test r,r",
+  "combined": "leak"
+ },
+ "f_sub_cmp_jae_taken": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "fix shape: sub flags restated as cmp src,orig-dst (exact for every cc)",
+  "combined": "leak"
+ },
+ "f_add_cmp_jb": {
+  "spectector": "leak",
+  "x86": "leak",
+  "why": "fix shape: add CF restated as cmp orig-dst,result (result <u orig)",
+  "combined": "leak"
+ }
+}
