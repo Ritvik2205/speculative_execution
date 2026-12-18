@@ -40,16 +40,16 @@ The 3 FastSpec gadgets are not in either registry. They belong to the ticket "Fa
 
 | verifier | hit | miss | false alarm | abstain | out of model | circular | not run | no expected |
 |---|---|---|---|---|---|---|---|---|
-| harness (contract front end) | 74 | 0 | 0 | 0 | 109 | 0 | 41 | 1 |
-| Spectector upstream | 135 | 2 | 3 | 45 | 0 | 0 | 2 | 38 |
-| Spectector-Combined | 136 | 7 | 2 | 39 | 0 | 0 | 2 | 39 |
-| InvisiSpec | 0 | 0 | 0 | 2 | 0 | 0 | 223 | 0 |
-| Revizor | 0 | 0 | 0 | 0 | 197 | 28 | 0 | 0 |
-| speculative emulator | 4 | 2 | 0 | 0 | 213 | 0 | 6 | 0 |
-| broken check (Unicorn) | 76 | 0 | 0 | 0 | 109 | 0 | 27 | 13 |
-| Haunted (2026-12-18) | 5 | 0 | 0 | 2 | 36 | 0 | 181 | 1 |
+| harness (contract front end) | 74 | 0 | 0 | 0 | 109 | 0 | 42 | 1 |
+| Spectector upstream | 135 | 2 | 3 | 45 | 0 | 0 | 3 | 38 |
+| Spectector-Combined | 136 | 7 | 2 | 39 | 0 | 0 | 3 | 39 |
+| InvisiSpec | 0 | 0 | 0 | 2 | 0 | 0 | 224 | 0 |
+| Revizor | 0 | 0 | 0 | 0 | 198 | 28 | 0 | 0 |
+| speculative emulator | 4 | 2 | 0 | 0 | 214 | 0 | 6 | 0 |
+| broken check (Unicorn) | 76 | 0 | 0 | 0 | 109 | 0 | 28 | 13 |
+| Haunted (2026-12-18, with -m32 rebuilds) | 62 | 2 | 0 | 62 | 36 | 0 | 61 | 3 |
 
-Per class: `results/summary.json` → `<verifier>.by_class`.
+Per class: `results/summary.json` → `<verifier>.by_class`. The 2026-12-18 regeneration added one row, conformance V4-4 (V4-2 with `mfence`, not a control), which moves every other verifier's `not run` or `out of model` by one; nothing else changed for them.
 
 ### Which verdicts the audit may count
 
@@ -74,9 +74,10 @@ Per class: `results/summary.json` → `<verifier>.by_class`.
   - On Revizor V1 programs it finds 4 of 6 (one original leak, three fenced versions safe).
 - **Broken check:** 76/76 against expected, including BR-1. It is the speculation-off column for every `victim(x)` sample. It cannot express Kocher's non-contract shapes.
 - **Haunted** (added 2026-12-18, `oracle/haunted/README.md`): run on 32-bit ports of 8 conformance samples (V4-1, V4-2, V4-3, F-1, F-2, F-4, W-1, BR-1), each with a speculation-off run.
-  - Store bypass: model leak on V4-1 and V4-3 (hits; Combined misses V4-3), unrunnable on V4-2 because the pinned decoder has no `lfence` (`0f ae e8` is "unsupported"). The `mfence` twin of V4-2 is Secure (context cell `haunted_mfence_variant`, not scored).
+  - Store bypass: model leak on V4-1 and V4-3 (hits; Combined misses V4-3), unrunnable on V4-2 because the pinned decoder has no `lfence` (`0f ae e8` is "unsupported"). The `mfence` twin of V4-2 is Secure; since 2026-12-18 it is scored on its own row, conformance V4-4 (expected safe, reasoned, written after the Haunted run; harness run staged for the i5).
   - V1 sanity: F-1 hit, W-1 hit, BR-1 broken (hit), F-2 unrunnable (`lfence`), F-4 Secure (no expected verdict).
-  - Out of model: every Revizor program (64-bit; the decoder reads IA-32 only) and the V2 and return-misprediction samples. Kocher and the other conformance samples are `not_run` (portable to IA-32, not ported).
+  - Out of model: every Revizor program (64-bit; the decoder reads IA-32 only) and the V2 and return-misprediction samples. The other conformance samples are `not_run` (portable to IA-32, not ported).
+  - Kocher (2026-12-18, second run): cells from gcc `-m32` rebuilds of the same C source (`oracle/haunted/run_m32.py`). That is a different binary; the expected verdict carries over only when the rebuild has the registry file's shape. `any` rows: 56 hit, 2 miss (06.o2: gcc masks the index, so the rebuild is safe), 2 no_expected (08.o2: branch, not cmov). `lfence` rows abstain (not rebuildable by gcc; undecodable anyway). SLH rows not run. Each rebuild serves a Clang row and an ICC row.
 
 ### Misses and false alarms, explained
 

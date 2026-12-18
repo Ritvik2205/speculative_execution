@@ -63,10 +63,29 @@ def test_matrix_haunted_cell_scope():
     from oracle.blindspot.build_matrix import haunted_cell
     run = {"conformance/V4-1": {"verdict": "model_leak", "why": "w", "port": "V4-1",
                                 "scored_config": "stl", "runs": {}}}
-    assert haunted_cell("conformance/V4-1", {"class": "SPECTRE_V4"}, run)["verdict"] == "model_leak"
+    assert haunted_cell("conformance/V4-1", {"class": "SPECTRE_V4"}, run, {})["verdict"] == "model_leak"
     # 64-bit Revizor programs can never be judged: IA-32 decoder only
-    assert haunted_cell("revizor/SPECTRE_V4/x", {"class": "SPECTRE_V4"}, run)["verdict"] == "out_of_model"
+    assert haunted_cell("revizor/SPECTRE_V4/x", {"class": "SPECTRE_V4"}, run, {})["verdict"] == "out_of_model"
     # classes Haunted does not model
-    assert haunted_cell("conformance/V2-1", {"class": "SPECTRE_V2"}, run)["verdict"] == "out_of_model"
+    assert haunted_cell("conformance/V2-1", {"class": "SPECTRE_V2"}, run, {})["verdict"] == "out_of_model"
     # portable but not ported
-    assert haunted_cell("conformance/F-3", {"class": "SPECTRE_V1"}, run)["verdict"] == "not_run"
+    assert haunted_cell("conformance/F-3", {"class": "SPECTRE_V1"}, run, {})["verdict"] == "not_run"
+
+
+def test_matrix_kocher_cells_from_m32_rebuilds():
+    from oracle.blindspot.build_matrix import haunted_cell
+    branch = {"conditional_branches": 1, "cmov": 0, "lfence": 0}
+    cmov = {"conditional_branches": 0, "cmov": 1, "lfence": 0}
+    m32 = {"kocher/08.O2": {"tag": "kocher/08.O2", "verdict": "model_leak", "why": "w", "facts": branch,
+                            "scored_config": "pht", "runs": {}}}
+    v1 = {"class": "SPECTRE_V1"}
+    # same shape as the registry file: the row's expected verdict carries over
+    c = haunted_cell("kocher/intel/08/any.o2", {**v1, "facts": branch}, {}, m32)
+    assert c["verdict"] == "model_leak" and c["expected_transfers"] is True
+    # the registry file used cmov, the rebuild kept a branch: expected verdict does not carry over
+    assert haunted_cell("kocher/clang/08/any.o2", {**v1, "facts": cmov}, {}, m32)["expected_transfers"] is False
+    # lfence variants cannot be rebuilt by gcc and would not decode anyway: abstain, never run
+    c = haunted_cell("kocher/clang/08/lfence.o2", v1, {}, m32)
+    assert c["verdict"] == "abstain" and c["run"] is False
+    assert haunted_cell("kocher/clang/08/slh.o2", v1, {}, m32)["verdict"] == "not_run"
+    assert haunted_cell("kocher/clang/01/any.o0", v1, {}, m32)["verdict"] == "not_run"   # no rebuild row

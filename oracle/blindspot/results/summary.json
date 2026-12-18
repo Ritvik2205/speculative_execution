@@ -4,7 +4,7 @@
    "hit": 74,
    "no_expected": 1,
    "out_of_model": 109,
-   "not_run": 41
+   "not_run": 42
   },
   "by_class": {
    "?": {
@@ -40,6 +40,7 @@
    },
    "SPECTRE_V4": {
     "hit": 3,
+    "not_run": 1,
     "out_of_model": 6
    }
   },
@@ -53,7 +54,7 @@
    "no_expected": 38,
    "abstain": 45,
    "false_alarm": 3,
-   "not_run": 2
+   "not_run": 3
   },
   "by_class": {
    "?": {
@@ -90,7 +91,8 @@
     "not_run": 1
    },
    "SPECTRE_V4": {
-    "abstain": 9
+    "abstain": 9,
+    "not_run": 1
    }
   },
   "misses": [
@@ -110,7 +112,7 @@
    "no_expected": 39,
    "abstain": 39,
    "false_alarm": 2,
-   "not_run": 2
+   "not_run": 3
   },
   "by_class": {
    "?": {
@@ -149,6 +151,7 @@
    "SPECTRE_V4": {
     "hit": 2,
     "miss": 1,
+    "not_run": 1,
     "abstain": 6
    }
   },
@@ -169,7 +172,7 @@
  "invisispec": {
   "total": {
    "abstain": 2,
-   "not_run": 223
+   "not_run": 224
   },
   "by_class": {
    "?": {
@@ -201,7 +204,7 @@
     "not_run": 6
    },
    "SPECTRE_V4": {
-    "not_run": 9
+    "not_run": 10
    }
   },
   "misses": [],
@@ -209,7 +212,7 @@
  },
  "revizor": {
   "total": {
-   "out_of_model": 197,
+   "out_of_model": 198,
    "circular": 28
   },
   "by_class": {
@@ -244,7 +247,7 @@
     "circular": 2
    },
    "SPECTRE_V4": {
-    "out_of_model": 3,
+    "out_of_model": 4,
     "circular": 6
    }
   },
@@ -253,7 +256,7 @@
  },
  "emulator": {
   "total": {
-   "out_of_model": 213,
+   "out_of_model": 214,
    "not_run": 6,
    "hit": 4,
    "miss": 2
@@ -291,7 +294,7 @@
     "not_run": 3
    },
    "SPECTRE_V4": {
-    "out_of_model": 9
+    "out_of_model": 10
    }
   },
   "misses": [
@@ -304,8 +307,8 @@
   "total": {
    "hit": 76,
    "out_of_model": 109,
-   "no_expected": 13,
-   "not_run": 27
+   "not_run": 28,
+   "no_expected": 13
   },
   "by_class": {
    "?": {
@@ -341,6 +344,7 @@
    },
    "SPECTRE_V4": {
     "hit": 3,
+    "not_run": 1,
     "out_of_model": 6
    }
   },
@@ -349,11 +353,12 @@
  },
  "haunted": {
   "total": {
-   "hit": 5,
-   "abstain": 2,
-   "not_run": 181,
-   "no_expected": 1,
-   "out_of_model": 36
+   "hit": 62,
+   "abstain": 62,
+   "not_run": 61,
+   "no_expected": 3,
+   "out_of_model": 36,
+   "miss": 2
   },
   "by_class": {
    "?": {
@@ -379,22 +384,26 @@
     "out_of_model": 3
    },
    "SPECTRE_V1": {
-    "hit": 1,
-    "abstain": 1,
-    "not_run": 179,
-    "no_expected": 1,
+    "hit": 57,
+    "abstain": 61,
+    "not_run": 59,
+    "no_expected": 3,
+    "miss": 2,
     "out_of_model": 6
    },
    "SPECTRE_V2": {
     "out_of_model": 6
    },
    "SPECTRE_V4": {
-    "hit": 2,
+    "hit": 3,
     "abstain": 1,
     "out_of_model": 6
    }
   },
-  "misses": [],
+  "misses": [
+   "kocher/clang/06/any.o2",
+   "kocher/intel/06/any.o2"
+  ],
   "false_alarms": []
  },
  "harness_adapter": {
@@ -449,20 +458,8 @@
   "misses": [],
   "false_alarms": []
  },
- "haunted_mfence_variant": {
-  "total": {
-   "no_expected": 1
-  },
-  "by_class": {
-   "SPECTRE_V4": {
-    "no_expected": 1
-   }
-  },
-  "misses": [],
-  "false_alarms": []
- },
  "predictions": {
-  "emulator:n/a": 1,
+  "emulator:n/a": 2,
   "emulator:untestable (no symbol layout)": 35,
   "invisispec:untested": 1,
   "invisispec:untested (attacker does not fire in gem5)": 1,
@@ -478,7 +475,8 @@
   "spectector_upstream:resolved: leak": 1,
   "spectector_upstream:superseded (translation layer refused it)": 4,
   "spectector_upstream:superseded (translation layer rewrote it)": 4,
-  "spectector_upstream:superseded (translation layer's assembler check)": 2
+  "spectector_upstream:superseded (translation layer's assembler check)": 2,
+  "spectector_upstream:untested": 1
  },
  "predictions_refuted": [
   {

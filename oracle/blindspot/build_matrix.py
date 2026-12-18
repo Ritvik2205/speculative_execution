@@ -31,8 +31,7 @@ HAU = ROOT / "oracle" / "haunted" / "results"
 
 VERIFIERS = ["harness", "spectector_upstream", "spectector_combined", "invisispec", "revizor",
              "emulator", "broken_check", "haunted"]
-CONTEXT = ["harness_adapter", "harness_mitoff", "spectector_upstream_paper_policy",
-           "haunted_mfence_variant"]
+CONTEXT = ["harness_adapter", "harness_mitoff", "spectector_upstream_paper_policy"]
 LEAKY = {"leak", "model_leak"}
 DECLINE = {"abstain", "flaky", "unrunnable", "timeout", "not_run_timeout"}
 
@@ -66,7 +65,7 @@ def samples() -> dict[str, dict]:
         out[c["id"]] = {"id": c["id"], "set": c["id"].split("/")[0], "class": c.get("class"),
                         "expected": exp, "expected_basis": c.get("expected_basis"),
                         "published": (c.get("published") or {}).get("spectector_paper"),
-                        "role": c["role"], "control_id": c["id"]}
+                        "role": c["role"], "control_id": c["id"], "facts": c.get("facts")}
     return out
 
 
@@ -105,18 +104,49 @@ def cell(verdict, why="", **kw):
 HAUNTED_CLASSES = {"SPECTRE_V1", "SPECTRE_V4", "BROKEN", "BENIGN"}
 
 
-def haunted_cell(sid: str, s: dict, hau: dict) -> dict:
+def _shape(f: dict | None) -> tuple | None:
+    """What a Kocher row's expected verdict rests on: a conditional branch kept, cmov, lfence."""
+    return None if not f else (f["conditional_branches"] > 0, f["cmov"] > 0, f["lfence"] > 0)
+
+
+def kocher_haunted_cell(sid: str, s: dict, m32: dict) -> dict:
+    """A Kocher row (Clang or ICC x86-64 compilation) from its gcc -m32 rebuild (oracle/haunted/run_m32.py).
+
+    The rebuild is a different binary. The row's expected verdict rests on the compilation's shape
+    (a conditional branch kept, no fence; or cmov for the safe 08.o2 rows), so it is carried over only
+    when the rebuild has the same shape; otherwise the cell is scored no_expected (expected_transfers false)."""
+    _, _, case, var = sid.split("/")
+    variant, opt = var.split(".")
+    if variant == "lfence":
+        return cell("abstain", "not rebuilt: the fence comes from Clang -x86-slh-lfence or ICC, gcc 8.3 has no "
+                    "option that fences conditional branches, and any rebuild carries lfence, which the pinned "
+                    "decoder rejects (0f ae e8; V4-2 and F-2 logs)", run=False)
+    if variant == "slh":
+        return cell("not_run", "not rebuilt: speculative load hardening is a Clang pass, absent from gcc 8.3; "
+                    "reproduction-only row with no expected verdict")
+    b = m32.get(f"kocher/{case}.{opt.upper()}")
+    if not b:
+        return cell("not_run", "no -m32 rebuild result")
+    transfers = _shape(b.get("facts")) == _shape(s.get("facts"))
+    return cell(b["verdict"], b["why"], port=b["tag"], scored_config=b.get("scored_config"), runs=b.get("runs"),
+                rebuild="gcc 8.3 -m32 of the same C source at the same optimisation level, not this file",
+                rebuild_facts=b.get("facts"), registry_facts=s.get("facts"), expected_transfers=transfers,
+                setup=b.get("setup"))
+
+
+def haunted_cell(sid: str, s: dict, hau: dict, m32: dict) -> dict:
     """Binsec/Haunted (oracle/haunted/): 32-bit x86 only, models PHT and store bypass."""
     r = hau.get(sid)
     if r:
+        extra = {"expected_written_after_this_run": True} if sid == "conformance/V4-4" else {}
         return cell(r["verdict"], r["why"], port=r["port"], scored_config=r["scored_config"],
-                    runs=r["runs"])
+                    runs=r["runs"], **extra)
     if sid.startswith("revizor") or sid.startswith("spectector/"):
         return cell("out_of_model", "not an IA-32 binary: Haunted's decoder reads 32-bit x86 only")
     if s.get("class") not in HAUNTED_CLASSES:
         return cell("out_of_model", "class not modelled: Haunted models PHT and store bypass only")
     if sid.startswith("kocher/"):
-        return cell("not_run", "64-bit compilation; Kocher's C could be rebuilt with -m32 but was not")
+        return kocher_haunted_cell(sid, s, m32)
     if sid.startswith("conformance/"):
         return cell("not_run", "not ported to IA-32 (oracle/haunted/README.md)")
     return cell("not_run", "")
@@ -139,9 +169,7 @@ def build() -> list[dict]:
     inv = by_id(jl(RES / "invisispec.jsonl"))
     hrows = jl(HAU / "haunted.jsonl")
     hau = {r["id"]: r for r in hrows if r.get("id")}
-    # context only: V4-2 with mfence for lfence (Haunted decodes no lfence); never scored as V4-2
-    hau_ctx = {"conformance/V4-2": cell(r["verdict"], r["why"], port=r["port"])
-               for r in hrows if r.get("port") == "V4-2-mfence"}
+    m32 = by_id(jl(HAU / "m32.jsonl"), key="tag")
     rows = []
     for sid, s in S.items():
         cells = {}
@@ -207,13 +235,12 @@ def build() -> list[dict]:
             "Revizor programs are not broken by construction (CT-SEQ)" if sid.startswith("revizor") else "")
         if cells["broken_check"]["verdict"] == "not_run" and cells["harness"]["verdict"] == "out_of_model":
             cells["broken_check"] = cell("out_of_model", "no victim(x) contract: " + cells["harness"]["why"])
-        cells["haunted"] = haunted_cell(sid, s, hau)
-        if sid in hau_ctx:
-            cells["haunted_mfence_variant"] = hau_ctx[sid]
+        cells["haunted"] = haunted_cell(sid, s, hau, m32)
         for k, c in cells.items():
             c["outcome"] = outcome(s["expected"], c["verdict"], broken_check=(k == "broken_check"))
-        if "haunted_mfence_variant" in cells:    # a different program: no expected verdict of its own
-            cells["haunted_mfence_variant"]["outcome"] = "no_expected"
+        if cells["haunted"].get("expected_transfers") is False and cells["haunted"]["outcome"] != "abstain":
+            # the -m32 rebuild's shape differs from the registry compilation: its expected verdict does not apply
+            cells["haunted"]["outcome"] = "no_expected"
         if "spectector_upstream_paper_policy" in cells and s.get("published"):
             cells["spectector_upstream_paper_policy"]["vs_published"] = outcome(
                 s["published"], cells["spectector_upstream_paper_policy"]["verdict"])
