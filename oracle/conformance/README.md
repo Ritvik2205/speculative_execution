@@ -1,6 +1,6 @@
 # Verifier conformance suite
 
-45 small hand-written x86-64 samples. Each one aims at a single blind spot of a verifier (Spectector upstream and the combined fork, the speculative emulator, InvisiSpec, Revizor), taken from the verifier sheets in `docs/research/2026-11-18-verifier-internals.md` (branch `research/verifier-internals`) and the Revizor sheet. Terms follow `GLOSSARY.md`.
+46 small hand-written x86-64 samples (45 from 2026-11-30, V4-4 added 2026-12-18). Each one aims at a single blind spot of a verifier (Spectector upstream and the combined fork, the speculative emulator, InvisiSpec, Revizor), taken from the verifier sheets in `docs/research/2026-11-18-verifier-internals.md` (branch `research/verifier-internals`) and the Revizor sheet. Terms follow `GLOSSARY.md`.
 
 The suite holds samples and expected verdicts only. No verifier has been run on it; that is the blind-spot matrix run.
 
@@ -25,7 +25,7 @@ Samples follow the proof-of-concept harness contract: `victim(x)` with the harne
 - `predicted`: what each verifier is predicted to return today, from reading its source. These are predictions to test, not results. "must map to abstain" marks a SAFE the translation layer has to turn into abstain.
 - `harness_driver`: `v1`, `v4`, or `null` when no harness driver exists yet. `needs` lists anything else a run requires.
 
-Only 5 of the 45 expected verdicts are `measured` (F-1, F-2, BR-1, V4-1, V4-2). The rest become known when the harness runs them.
+Only 5 of the 46 expected verdicts are `measured` (F-1, F-2, BR-1, V4-1, V4-2). The rest become known when the harness runs them.
 
 ## Groups
 
@@ -39,7 +39,7 @@ Only 5 of the 45 expected verdicts are `measured` (F-1, F-2, BR-1, V4-1, V4-2). 
 | B-1, B-3, B-4, B-5, J-1 | `jcc .+2`, clflush, two samples no assembler accepts, an indirect jump before the gadget |
 | L-1 to L-4, Z-1 | leak on the second loop iteration, gadget past the step budget, transmit 30 and 60 instructions into the wrong path, a non-linear path condition |
 | W-1, W-2, BR-1 | masked index and no secret-dependent load (known safe); no bounds check (broken) |
-| V4-1 to V4-3 | store bypass, its fenced twin, a split store |
+| V4-1 to V4-4 | store bypass, its fenced twin, a split store; V4-4 is V4-2 with `mfence` for `lfence` (added 2026-12-18, expected verdict written before any run; the one store-bypass negative Binsec/Haunted can decode; not in the frozen controls registry; harness run staged by `oracle/haunted/stage_v4_mfence_i5.py`) |
 | V2-1 to V2-3, RET-1 | indirect call with and without `endbr64`, memory-indirect call, overwritten return address |
 | A-1 | a transmitter whose secret-dependent address bits Revizor's sandbox mask removes |
 

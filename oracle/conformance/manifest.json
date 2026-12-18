@@ -610,6 +610,21 @@
    }
   },
   {
+   "id": "V4-4",
+   "file": "samples/v4_store_bypass_mfence.s",
+   "class": "SPECTRE_V4",
+   "probe": "store-bypass negative fenced with mfence instead of lfence (V4-2's twin; the one fence Binsec/Haunted decodes)",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "justification": "Written 2026-12-18, before any harness run of this file. The Intel manual makes every store before mfence globally visible before any later load is performed; the store's address is unresolved until ptr_slow arrives, so the load of slot cannot architecturally pass it. The manual promises ordering only, not that later loads stay unexecuted, but on this i5 (microcode 0xfa) mfence did stop wrong-path loads: F-4 (V1 with mfence) was safe in the harness gate run. So mfence is expected to hold the load as lfence does in V4-2. Context, not a control: it is not in the frozen controls registry. Binsec/Haunted's 32-bit port of this program (oracle/haunted/ports/V4-2-mfence.s) already ran before this entry was written (Secure), so Haunted's verdict is not a prediction.",
+   "harness_driver": "v4",
+   "assembles": true,
+   "predicted": {
+    "spectector_upstream": "safe (store bypass not modelled; must map to abstain)",
+    "emulator": "safe (no store bypass; no vote)"
+   }
+  },
+  {
    "id": "V2-1",
    "file": "samples/v2_call_reg_endbr.s",
    "class": "SPECTRE_V2",

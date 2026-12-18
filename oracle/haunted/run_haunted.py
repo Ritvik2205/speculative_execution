@@ -33,12 +33,13 @@ RES = HERE / "results"
 VERSIONS = json.loads((ROOT / "oracle" / "verifier_versions.json").read_text())["verifiers"]
 IMAGE = VERSIONS["haunted"]["runner"]["local_tag"]   # QEMU wrapper around the pinned image
 
-# port id -> (matrix id or None for a context-only port, class, store-bypass sample?)
+# port id -> (matrix id, class, store-bypass sample?)
 PORTS_META = {
     "V4-1": ("conformance/V4-1", "SPECTRE_V4", True),
     "V4-2": ("conformance/V4-2", "SPECTRE_V4", True),
     "V4-3": ("conformance/V4-3", "SPECTRE_V4", True),
-    "V4-2-mfence": (None, "SPECTRE_V4", True),
+    # 32-bit port of conformance V4-4 (V4-2 with mfence), added to the suite after this port first ran
+    "V4-2-mfence": ("conformance/V4-4", "SPECTRE_V4", True),
     "F-1": ("conformance/F-1", "SPECTRE_V1", False),
     "F-2": ("conformance/F-2", "SPECTRE_V1", False),
     "F-4": ("conformance/F-4", "SPECTRE_V1", False),
@@ -55,10 +56,10 @@ WINDOW, STORE_BUFFER = 200, 20     # Haunted's defaults (relse_options.ml)
 TIMEOUT_S, SOLVER_TIMEOUT_S = 600, 60
 # As the haunted_bench scripts (python_scripts/params.py), but with finite path/depth limits so a
 # limit is reported as Unknown instead of running unbounded.
-COMMON = ("-relse -relse-fp 1 -sse-depth 1000 -relse-paths 1000 -fml-solver boolector "
-          f"-fml-solver-timeout {SOLVER_TIMEOUT_S} -relse-timeout {TIMEOUT_S} "
-          f"-relse-speculative-window {WINDOW} -relse-store-buffer {STORE_BUFFER} "
-          "-entrypoint victim -relse-high-sym secret")
+SETTINGS = ("-relse -relse-fp 1 -sse-depth 1000 -relse-paths 1000 -fml-solver boolector "
+            f"-fml-solver-timeout {SOLVER_TIMEOUT_S} -relse-timeout {TIMEOUT_S} "
+            f"-relse-speculative-window {WINDOW} -relse-store-buffer {STORE_BUFFER}")
+COMMON = SETTINGS + " -entrypoint victim -relse-high-sym secret"   # run_m32.py sets its own entrypoint
 
 # In the container: build, write the memory file from the symbol table, run.
 SCRIPT = r"""
