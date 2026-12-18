@@ -10,6 +10,8 @@
 {"family": "hw variants", "view": "all", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 287, "n_total": 698, "clusters": 38, "acc": 0.7390243902439024, "seed_sd": 0.14169194222081163, "ci": [0.698876404494382, 0.7785714285714286]}
 {"family": "hw variants", "view": "all", "detector": "GINE v2_labels", "strat": "all", "n": 287, "n_total": 698, "clusters": 38, "acc": 0.7066202090592335, "seed_sd": 0.04113269564703471, "ci": [0.670446735395189, 0.7427586206896551]}
 {"family": "hw variants", "view": "all", "detector": "GINE v2_pairwise", "strat": "all", "n": 287, "n_total": 698, "clusters": 38, "acc": 0.49407665505226483, "seed_sd": 0.0972219095559319, "ci": [0.46202090592334494, 0.5269230769230769]}
+{"family": "hw variants", "view": "all", "detector": "FastSpec (max window)", "strat": "all", "n": 698, "n_total": 698, "clusters": 86, "acc": 0.5494269340974212, "seed_sd": 0.0, "ci": [0.5237410071942447, 0.5720461095100865]}
+{"family": "hw variants", "view": "all", "detector": "FastSpec (mean window)", "strat": "all", "n": 698, "n_total": 698, "clusters": 86, "acc": 0.4584527220630373, "seed_sd": 0.0, "ci": [0.43377001455604075, 0.4852941176470588]}
 {"family": "hw variants", "view": "verified", "detector": "length", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.2517241379310345, "seed_sd": 0.0, "ci": [0.25, 0.25572519083969464]}
 {"family": "hw variants", "view": "verified", "detector": "shorter", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.7482758620689656, "seed_sd": 0.0, "ci": [0.7442748091603053, 0.75]}
 {"family": "hw variants", "view": "verified", "detector": "fewer fences", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.7482758620689656, "seed_sd": 0.0, "ci": [0.7442748091603053, 0.75]}
@@ -22,6 +24,8 @@
 {"family": "hw variants", "view": "verified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 58, "n_total": 145, "clusters": 12, "acc": 0.8258620689655173, "seed_sd": 0.19770532607189373, "ci": [0.7672413793103449, 0.8774193548387097]}
 {"family": "hw variants", "view": "verified", "detector": "GINE v2_labels", "strat": "all", "n": 58, "n_total": 145, "clusters": 12, "acc": 0.7379310344827587, "seed_sd": 0.05495647396727319, "ci": [0.6857142857142857, 0.8055555555555556]}
 {"family": "hw variants", "view": "verified", "detector": "GINE v2_pairwise", "strat": "all", "n": 58, "n_total": 145, "clusters": 12, "acc": 0.39655172413793105, "seed_sd": 0.1495136785426124, "ci": [0.3596153846153846, 0.43846153846153846]}
+{"family": "hw variants", "view": "verified", "detector": "FastSpec (max window)", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.4, "seed_sd": 0.0, "ci": [0.37142857142857144, 0.42105263157894735]}
+{"family": "hw variants", "view": "verified", "detector": "FastSpec (mean window)", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.32413793103448274, "seed_sd": 0.0, "ci": [0.296551724137931, 0.3458646616541353]}
 {"family": "hw variants", "view": "sceptical", "detector": "length", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.2517241379310345, "seed_sd": 0.0, "ci": [0.25, 0.25572519083969464]}
 {"family": "hw variants", "view": "sceptical", "detector": "shorter", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.7482758620689656, "seed_sd": 0.0, "ci": [0.7442748091603053, 0.75]}
 {"family": "hw variants", "view": "sceptical", "detector": "fewer fences", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.7482758620689656, "seed_sd": 0.0, "ci": [0.7442748091603053, 0.75]}
@@ -34,6 +38,8 @@
 {"family": "hw variants", "view": "sceptical", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 58, "n_total": 145, "clusters": 12, "acc": 0.8258620689655173, "seed_sd": 0.19770532607189373, "ci": [0.7672413793103449, 0.8774193548387097]}
 {"family": "hw variants", "view": "sceptical", "detector": "GINE v2_labels", "strat": "all", "n": 58, "n_total": 145, "clusters": 12, "acc": 0.7379310344827587, "seed_sd": 0.05495647396727319, "ci": [0.6857142857142857, 0.8055555555555556]}
 {"family": "hw variants", "view": "sceptical", "detector": "GINE v2_pairwise", "strat": "all", "n": 58, "n_total": 145, "clusters": 12, "acc": 0.39655172413793105, "seed_sd": 0.1495136785426124, "ci": [0.3596153846153846, 0.43846153846153846]}
+{"family": "hw variants", "view": "sceptical", "detector": "FastSpec (max window)", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.4, "seed_sd": 0.0, "ci": [0.37142857142857144, 0.42105263157894735]}
+{"family": "hw variants", "view": "sceptical", "detector": "FastSpec (mean window)", "strat": "all", "n": 145, "n_total": 145, "clusters": 29, "acc": 0.32413793103448274, "seed_sd": 0.0, "ci": [0.296551724137931, 0.3458646616541353]}
 {"family": "hw variants", "view": "unverified", "detector": "length", "strat": "all", "n": 553, "n_total": 553, "clusters": 86, "acc": 0.3589511754068716, "seed_sd": 0.0, "ci": [0.35084745762711866, 0.36815415821501013]}
 {"family": "hw variants", "view": "unverified", "detector": "shorter", "strat": "all", "n": 553, "n_total": 553, "clusters": 86, "acc": 0.6410488245931284, "seed_sd": 0.0, "ci": [0.6318458417849898, 0.6491525423728813]}
 {"family": "hw variants", "view": "unverified", "detector": "fewer fences", "strat": "all", "n": 553, "n_total": 553, "clusters": 86, "acc": 0.6410488245931284, "seed_sd": 0.0, "ci": [0.6318458417849898, 0.6491525423728813]}
@@ -46,6 +52,8 @@
 {"family": "hw variants", "view": "unverified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 229, "n_total": 553, "clusters": 38, "acc": 0.7170305676855895, "seed_sd": 0.13005185013896056, "ci": [0.6709401709401709, 0.76]}
 {"family": "hw variants", "view": "unverified", "detector": "GINE v2_labels", "strat": "all", "n": 229, "n_total": 553, "clusters": 38, "acc": 0.6986899563318777, "seed_sd": 0.03987930150857947, "ci": [0.6547263681592039, 0.7412935323383084]}
 {"family": "hw variants", "view": "unverified", "detector": "GINE v2_pairwise", "strat": "all", "n": 229, "n_total": 553, "clusters": 38, "acc": 0.5187772925764192, "seed_sd": 0.0841515421515871, "ci": [0.4769230769230769, 0.5629464285714285]}
+{"family": "hw variants", "view": "unverified", "detector": "FastSpec (max window)", "strat": "all", "n": 553, "n_total": 553, "clusters": 86, "acc": 0.5886075949367089, "seed_sd": 0.0, "ci": [0.5591304347826087, 0.6174757281553398]}
+{"family": "hw variants", "view": "unverified", "detector": "FastSpec (mean window)", "strat": "all", "n": 553, "n_total": 553, "clusters": 86, "acc": 0.4936708860759494, "seed_sd": 0.0, "ci": [0.46345811051693403, 0.525830258302583]}
 {"family": "hw counterfactual+nofence", "view": "all", "detector": "length", "strat": "all", "n": 93, "n_total": 93, "clusters": 59, "acc": 0.4838709677419355, "seed_sd": 0.0, "ci": [0.43023255813953487, 0.5388888888888889]}
 {"family": "hw counterfactual+nofence", "view": "all", "detector": "shorter", "strat": "all", "n": 93, "n_total": 93, "clusters": 59, "acc": 0.5161290322580645, "seed_sd": 0.0, "ci": [0.46111111111111114, 0.5697674418604651]}
 {"family": "hw counterfactual+nofence", "view": "all", "detector": "fewer fences", "strat": "all", "n": 93, "n_total": 93, "clusters": 59, "acc": 0.510752688172043, "seed_sd": 0.0, "ci": [0.47023809523809523, 0.5555555555555556]}
@@ -58,6 +66,8 @@
 {"family": "hw counterfactual+nofence", "view": "all", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 37, "n_total": 93, "clusters": 22, "acc": 0.34054054054054056, "seed_sd": 0.06531376201943012, "ci": [0.24883720930232556, 0.45666666666666667]}
 {"family": "hw counterfactual+nofence", "view": "all", "detector": "GINE v2_labels", "strat": "all", "n": 37, "n_total": 93, "clusters": 22, "acc": 0.5432432432432432, "seed_sd": 0.08148547800908829, "ci": [0.4357142857142857, 0.6684210526315789]}
 {"family": "hw counterfactual+nofence", "view": "all", "detector": "GINE v2_pairwise", "strat": "all", "n": 37, "n_total": 93, "clusters": 22, "acc": 0.4783783783783784, "seed_sd": 0.046890139386209374, "ci": [0.39, 0.5758620689655172]}
+{"family": "hw counterfactual+nofence", "view": "all", "detector": "FastSpec (max window)", "strat": "all", "n": 93, "n_total": 93, "clusters": 59, "acc": 0.532258064516129, "seed_sd": 0.0, "ci": [0.45604395604395603, 0.6041666666666666]}
+{"family": "hw counterfactual+nofence", "view": "all", "detector": "FastSpec (mean window)", "strat": "all", "n": 93, "n_total": 93, "clusters": 59, "acc": 0.45161290322580644, "seed_sd": 0.0, "ci": [0.36363636363636365, 0.5425531914893617]}
 {"family": "hw counterfactual+nofence", "view": "verified", "detector": "length", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.2857142857142857, "seed_sd": 0.0, "ci": [0.08333333333333333, 0.4444444444444444]}
 {"family": "hw counterfactual+nofence", "view": "verified", "detector": "shorter", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.7142857142857143, "seed_sd": 0.0, "ci": [0.5555555555555556, 0.9166666666666666]}
 {"family": "hw counterfactual+nofence", "view": "verified", "detector": "fewer fences", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.7142857142857143, "seed_sd": 0.0, "ci": [0.5555555555555556, 0.9166666666666666]}
@@ -70,6 +80,8 @@
 {"family": "hw counterfactual+nofence", "view": "verified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 2, "n_total": 7, "clusters": 2, "acc": 0.1, "seed_sd": 0.3, "ci": [0.1, 0.1]}
 {"family": "hw counterfactual+nofence", "view": "verified", "detector": "GINE v2_labels", "strat": "all", "n": 2, "n_total": 7, "clusters": 2, "acc": 0.8, "seed_sd": 0.33166247903553997, "ci": [0.7, 0.9]}
 {"family": "hw counterfactual+nofence", "view": "verified", "detector": "GINE v2_pairwise", "strat": "all", "n": 2, "n_total": 7, "clusters": 2, "acc": 0.1, "seed_sd": 0.3, "ci": [0.1, 0.1]}
+{"family": "hw counterfactual+nofence", "view": "verified", "detector": "FastSpec (max window)", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.5714285714285714, "seed_sd": 0.0, "ci": [0.25, 0.8333333333333334]}
+{"family": "hw counterfactual+nofence", "view": "verified", "detector": "FastSpec (mean window)", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.42857142857142855, "seed_sd": 0.0, "ci": [0.14285714285714285, 0.75]}
 {"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "length", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.2857142857142857, "seed_sd": 0.0, "ci": [0.08333333333333333, 0.4444444444444444]}
 {"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "shorter", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.7142857142857143, "seed_sd": 0.0, "ci": [0.5555555555555556, 0.9166666666666666]}
 {"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "fewer fences", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.7142857142857143, "seed_sd": 0.0, "ci": [0.5555555555555556, 0.9166666666666666]}
@@ -82,6 +94,8 @@
 {"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 2, "n_total": 7, "clusters": 2, "acc": 0.1, "seed_sd": 0.3, "ci": [0.1, 0.1]}
 {"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "GINE v2_labels", "strat": "all", "n": 2, "n_total": 7, "clusters": 2, "acc": 0.8, "seed_sd": 0.33166247903553997, "ci": [0.7, 0.9]}
 {"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "GINE v2_pairwise", "strat": "all", "n": 2, "n_total": 7, "clusters": 2, "acc": 0.1, "seed_sd": 0.3, "ci": [0.1, 0.1]}
+{"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "FastSpec (max window)", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.5714285714285714, "seed_sd": 0.0, "ci": [0.25, 0.8333333333333334]}
+{"family": "hw counterfactual+nofence", "view": "sceptical", "detector": "FastSpec (mean window)", "strat": "all", "n": 7, "n_total": 7, "clusters": 6, "acc": 0.42857142857142855, "seed_sd": 0.0, "ci": [0.14285714285714285, 0.75]}
 {"family": "hw counterfactual+nofence", "view": "unverified", "detector": "length", "strat": "all", "n": 86, "n_total": 86, "clusters": 56, "acc": 0.5, "seed_sd": 0.0, "ci": [0.4444444444444444, 0.5588235294117647]}
 {"family": "hw counterfactual+nofence", "view": "unverified", "detector": "shorter", "strat": "all", "n": 86, "n_total": 86, "clusters": 56, "acc": 0.5, "seed_sd": 0.0, "ci": [0.4411764705882353, 0.5555555555555556]}
 {"family": "hw counterfactual+nofence", "view": "unverified", "detector": "fewer fences", "strat": "all", "n": 86, "n_total": 86, "clusters": 56, "acc": 0.4941860465116279, "seed_sd": 0.0, "ci": [0.45263157894736844, 0.5372340425531915]}
@@ -94,6 +108,8 @@
 {"family": "hw counterfactual+nofence", "view": "unverified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 35, "n_total": 86, "clusters": 21, "acc": 0.35428571428571426, "seed_sd": 0.06285714285714286, "ci": [0.26304347826086955, 0.4727272727272727]}
 {"family": "hw counterfactual+nofence", "view": "unverified", "detector": "GINE v2_labels", "strat": "all", "n": 35, "n_total": 86, "clusters": 21, "acc": 0.5285714285714286, "seed_sd": 0.07477858473315659, "ci": [0.41428571428571426, 0.6558823529411765]}
 {"family": "hw counterfactual+nofence", "view": "unverified", "detector": "GINE v2_pairwise", "strat": "all", "n": 35, "n_total": 86, "clusters": 21, "acc": 0.5, "seed_sd": 0.05150787536377127, "ci": [0.4135135135135135, 0.6]}
+{"family": "hw counterfactual+nofence", "view": "unverified", "detector": "FastSpec (max window)", "strat": "all", "n": 86, "n_total": 86, "clusters": 56, "acc": 0.5290697674418605, "seed_sd": 0.0, "ci": [0.4504950495049505, 0.6]}
+{"family": "hw counterfactual+nofence", "view": "unverified", "detector": "FastSpec (mean window)", "strat": "all", "n": 86, "n_total": 86, "clusters": 56, "acc": 0.45348837209302323, "seed_sd": 0.0, "ci": [0.36633663366336633, 0.550561797752809]}
 {"family": "injected", "view": "all", "detector": "length", "strat": "all", "n": 982, "n_total": 982, "clusters": 30, "acc": 0.5035641547861507, "seed_sd": 0.0, "ci": [0.5, 0.5063405797101449]}
 {"family": "injected", "view": "all", "detector": "shorter", "strat": "all", "n": 982, "n_total": 982, "clusters": 30, "acc": 0.4964358452138493, "seed_sd": 0.0, "ci": [0.4936594202898551, 0.5]}
 {"family": "injected", "view": "all", "detector": "fewer fences", "strat": "all", "n": 982, "n_total": 982, "clusters": 30, "acc": 0.6817718940936863, "seed_sd": 0.0, "ci": [0.6765447667087011, 0.6870554765291608]}
@@ -106,6 +122,8 @@
 {"family": "injected", "view": "all", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 982, "n_total": 982, "clusters": 30, "acc": 0.40341140529531566, "seed_sd": 0.027966137979094734, "ci": [0.3691801619433198, 0.44197154471544714]}
 {"family": "injected", "view": "all", "detector": "GINE v2_labels", "strat": "all", "n": 982, "n_total": 982, "clusters": 30, "acc": 0.894806517311609, "seed_sd": 0.04147504201234413, "ci": [0.8774, 0.9140350877192982]}
 {"family": "injected", "view": "all", "detector": "GINE v2_pairwise", "strat": "all", "n": 982, "n_total": 982, "clusters": 30, "acc": 0.6353869653767821, "seed_sd": 0.107496880647066, "ci": [0.608296943231441, 0.6737623762376238]}
+{"family": "injected", "view": "all", "detector": "FastSpec (max window)", "strat": "all", "n": 902, "n_total": 982, "clusters": 28, "acc": 0.47172949002217296, "seed_sd": 0.0, "ci": [0.46406513194834365, 0.4884836852207294]}
+{"family": "injected", "view": "all", "detector": "FastSpec (mean window)", "strat": "all", "n": 902, "n_total": 982, "clusters": 28, "acc": 0.24556541019955655, "seed_sd": 0.0, "ci": [0.22550486163051608, 0.27645502645502645]}
 {"family": "injected", "view": "verified", "detector": "length", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 0.0, "seed_sd": 0.0, "ci": [0.0, 0.0]}
 {"family": "injected", "view": "verified", "detector": "shorter", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 1.0, "seed_sd": 0.0, "ci": [1.0, 1.0]}
 {"family": "injected", "view": "verified", "detector": "fewer fences", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 1.0, "seed_sd": 0.0, "ci": [1.0, 1.0]}
@@ -118,6 +136,8 @@
 {"family": "injected", "view": "verified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 23, "n_total": 23, "clusters": 10, "acc": 0.0, "seed_sd": 0.0, "ci": [0.0, 0.0]}
 {"family": "injected", "view": "verified", "detector": "GINE v2_labels", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 0.8521739130434782, "seed_sd": 0.12779946484086147, "ci": [0.765, 0.9473684210526315]}
 {"family": "injected", "view": "verified", "detector": "GINE v2_pairwise", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 0.21739130434782608, "seed_sd": 0.2824414220680298, "ci": [0.18, 0.27647058823529413]}
+{"family": "injected", "view": "verified", "detector": "FastSpec (max window)", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 0.391304347826087, "seed_sd": 0.0, "ci": [0.3275862068965517, 0.5]}
+{"family": "injected", "view": "verified", "detector": "FastSpec (mean window)", "strat": "all", "n": 23, "n_total": 23, "clusters": 10, "acc": 0.17391304347826086, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.3157894736842105]}
 {"family": "injected", "view": "sceptical", "detector": "length", "strat": "all", "n": 0}
 {"family": "injected", "view": "sceptical", "detector": "shorter", "strat": "all", "n": 0}
 {"family": "injected", "view": "sceptical", "detector": "fewer fences", "strat": "all", "n": 0}
@@ -130,6 +150,8 @@
 {"family": "injected", "view": "sceptical", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 0}
 {"family": "injected", "view": "sceptical", "detector": "GINE v2_labels", "strat": "all", "n": 0}
 {"family": "injected", "view": "sceptical", "detector": "GINE v2_pairwise", "strat": "all", "n": 0}
+{"family": "injected", "view": "sceptical", "detector": "FastSpec (max window)", "strat": "all", "n": 0}
+{"family": "injected", "view": "sceptical", "detector": "FastSpec (mean window)", "strat": "all", "n": 0}
 {"family": "injected", "view": "unverified", "detector": "length", "strat": "all", "n": 959, "n_total": 959, "clusters": 30, "acc": 0.5156412930135558, "seed_sd": 0.0, "ci": [0.5098756400877835, 0.5244444444444445]}
 {"family": "injected", "view": "unverified", "detector": "shorter", "strat": "all", "n": 959, "n_total": 959, "clusters": 30, "acc": 0.48435870698644423, "seed_sd": 0.0, "ci": [0.47555555555555556, 0.49012435991221653]}
 {"family": "injected", "view": "unverified", "detector": "fewer fences", "strat": "all", "n": 959, "n_total": 959, "clusters": 30, "acc": 0.6741397288842544, "seed_sd": 0.0, "ci": [0.6653439153439153, 0.6807535641547862]}
@@ -142,6 +164,8 @@
 {"family": "injected", "view": "unverified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 959, "n_total": 959, "clusters": 30, "acc": 0.41308654848800835, "seed_sd": 0.028636858702263835, "ci": [0.3744978165938865, 0.45902527075812277]}
 {"family": "injected", "view": "unverified", "detector": "GINE v2_labels", "strat": "all", "n": 959, "n_total": 959, "clusters": 30, "acc": 0.8958289885297185, "seed_sd": 0.0397737438283411, "ci": [0.8769523809523809, 0.9173252279635259]}
 {"family": "injected", "view": "unverified", "detector": "GINE v2_pairwise", "strat": "all", "n": 959, "n_total": 959, "clusters": 30, "acc": 0.6454118873826903, "seed_sd": 0.10333161369518065, "ci": [0.6177310293012773, 0.6896039603960396]}
+{"family": "injected", "view": "unverified", "detector": "FastSpec (max window)", "strat": "all", "n": 879, "n_total": 959, "clusters": 28, "acc": 0.4738339021615472, "seed_sd": 0.0, "ci": [0.4646067415730337, 0.49284253578732107]}
+{"family": "injected", "view": "unverified", "detector": "FastSpec (mean window)", "strat": "all", "n": 879, "n_total": 959, "clusters": 28, "acc": 0.24744027303754265, "seed_sd": 0.0, "ci": [0.22713529856387, 0.28]}
 {"family": "injected2", "view": "all", "detector": "length", "strat": "all", "n": 2556, "n_total": 2556, "clusters": 33, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
 {"family": "injected2", "view": "all", "detector": "shorter", "strat": "all", "n": 2556, "n_total": 2556, "clusters": 33, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
 {"family": "injected2", "view": "all", "detector": "fewer fences", "strat": "all", "n": 2556, "n_total": 2556, "clusters": 33, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
@@ -154,6 +178,8 @@
 {"family": "injected2", "view": "all", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 0}
 {"family": "injected2", "view": "all", "detector": "GINE v2_labels", "strat": "all", "n": 764, "n_total": 2556, "clusters": 21, "acc": 0.9075916230366492, "seed_sd": 0.015322524216399892, "ci": [0.8462659380692168, 0.9447035957240039]}
 {"family": "injected2", "view": "all", "detector": "GINE v2_pairwise", "strat": "all", "n": 764, "n_total": 2556, "clusters": 21, "acc": 0.9200916230366492, "seed_sd": 0.01305115600904137, "ci": [0.8947589098532495, 0.9399773499433749]}
+{"family": "injected2", "view": "all", "detector": "FastSpec (max window)", "strat": "all", "n": 2316, "n_total": 2556, "clusters": 33, "acc": 0.5746977547495682, "seed_sd": 0.0, "ci": [0.5587291399229781, 0.58590978205778]}
+{"family": "injected2", "view": "all", "detector": "FastSpec (mean window)", "strat": "all", "n": 2316, "n_total": 2556, "clusters": 33, "acc": 0.6152849740932642, "seed_sd": 0.0, "ci": [0.5871369294605809, 0.6361293345829429]}
 {"family": "injected2", "view": "verified", "detector": "length", "strat": "all", "n": 88, "n_total": 88, "clusters": 11, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
 {"family": "injected2", "view": "verified", "detector": "shorter", "strat": "all", "n": 88, "n_total": 88, "clusters": 11, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
 {"family": "injected2", "view": "verified", "detector": "fewer fences", "strat": "all", "n": 88, "n_total": 88, "clusters": 11, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
@@ -166,6 +192,8 @@
 {"family": "injected2", "view": "verified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 0}
 {"family": "injected2", "view": "verified", "detector": "GINE v2_labels", "strat": "all", "n": 34, "n_total": 88, "clusters": 6, "acc": 0.9529411764705882, "seed_sd": 0.0269563276173873, "ci": [0.85, 1.0]}
 {"family": "injected2", "view": "verified", "detector": "GINE v2_pairwise", "strat": "all", "n": 34, "n_total": 88, "clusters": 6, "acc": 0.9382352941176471, "seed_sd": 0.024431246655641402, "ci": [0.809375, 1.0]}
+{"family": "injected2", "view": "verified", "detector": "FastSpec (max window)", "strat": "all", "n": 88, "n_total": 88, "clusters": 11, "acc": 0.5909090909090909, "seed_sd": 0.0, "ci": [0.525, 0.6477272727272727]}
+{"family": "injected2", "view": "verified", "detector": "FastSpec (mean window)", "strat": "all", "n": 88, "n_total": 88, "clusters": 11, "acc": 0.6590909090909091, "seed_sd": 0.0, "ci": [0.5373134328358209, 0.7647058823529411]}
 {"family": "injected2", "view": "sceptical", "detector": "length", "strat": "all", "n": 0}
 {"family": "injected2", "view": "sceptical", "detector": "shorter", "strat": "all", "n": 0}
 {"family": "injected2", "view": "sceptical", "detector": "fewer fences", "strat": "all", "n": 0}
@@ -178,6 +206,8 @@
 {"family": "injected2", "view": "sceptical", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 0}
 {"family": "injected2", "view": "sceptical", "detector": "GINE v2_labels", "strat": "all", "n": 0}
 {"family": "injected2", "view": "sceptical", "detector": "GINE v2_pairwise", "strat": "all", "n": 0}
+{"family": "injected2", "view": "sceptical", "detector": "FastSpec (max window)", "strat": "all", "n": 0}
+{"family": "injected2", "view": "sceptical", "detector": "FastSpec (mean window)", "strat": "all", "n": 0}
 {"family": "injected2", "view": "unverified", "detector": "length", "strat": "all", "n": 2468, "n_total": 2468, "clusters": 33, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
 {"family": "injected2", "view": "unverified", "detector": "shorter", "strat": "all", "n": 2468, "n_total": 2468, "clusters": 33, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
 {"family": "injected2", "view": "unverified", "detector": "fewer fences", "strat": "all", "n": 2468, "n_total": 2468, "clusters": 33, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
@@ -190,6 +220,8 @@
 {"family": "injected2", "view": "unverified", "detector": "GINE v57_cfg", "strat": "not in v57 train", "n": 0}
 {"family": "injected2", "view": "unverified", "detector": "GINE v2_labels", "strat": "all", "n": 730, "n_total": 2468, "clusters": 21, "acc": 0.9054794520547945, "seed_sd": 0.015291009602603647, "ci": [0.8418655097613883, 0.9426153846153846]}
 {"family": "injected2", "view": "unverified", "detector": "GINE v2_pairwise", "strat": "all", "n": 730, "n_total": 2468, "clusters": 21, "acc": 0.9192465753424658, "seed_sd": 0.013754850387270857, "ci": [0.895326409495549, 0.9387351778656127]}
+{"family": "injected2", "view": "unverified", "detector": "FastSpec (max window)", "strat": "all", "n": 2228, "n_total": 2468, "clusters": 33, "acc": 0.5740574506283662, "seed_sd": 0.0, "ci": [0.5584884162552222, 0.5856793145654835]}
+{"family": "injected2", "view": "unverified", "detector": "FastSpec (mean window)", "strat": "all", "n": 2228, "n_total": 2468, "clusters": 33, "acc": 0.6135547576301615, "seed_sd": 0.0, "ci": [0.5832666132906325, 0.6377118644067796]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "length", "verified": true, "n": 2, "acc": 0.5, "ci": [0.5, 0.5]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "length", "verified": false, "n": 49, "acc": 0.4897959183673469, "ci": [0.41836734693877553, 0.5714285714285714]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "shorter", "verified": true, "n": 2, "acc": 0.5, "ci": [0.5, 0.5]}
@@ -204,6 +236,10 @@
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "GINE v57_cfg", "verified": false, "n": 18, "acc": 0.46111111111111114, "ci": [0.3111111111111111, 0.6111111111111112]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "GINE v2_labels", "verified": false, "n": 18, "acc": 0.5722222222222222, "ci": [0.4277777777777778, 0.7166666666666667]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "GINE v2_pairwise", "verified": false, "n": 18, "acc": 0.5444444444444445, "ci": [0.38333333333333336, 0.7]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "FastSpec (max window)", "verified": true, "n": 2, "acc": 0.75, "ci": [0.5, 1.0]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "FastSpec (max window)", "verified": false, "n": 49, "acc": 0.5306122448979592, "ci": [0.4387755102040816, 0.6224489795918368]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "FastSpec (mean window)", "verified": true, "n": 2, "acc": 1.0, "ci": [1.0, 1.0]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nofence_ess", "detector": "FastSpec (mean window)", "verified": false, "n": 49, "acc": 0.40816326530612246, "ci": [0.2857142857142857, 0.5510204081632653]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "length", "verified": true, "n": 5, "acc": 0.2, "ci": [0.0, 0.42857142857142855]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "length", "verified": false, "n": 36, "acc": 0.5277777777777778, "ci": [0.43243243243243246, 0.6212121212121212]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "shorter", "verified": true, "n": 5, "acc": 0.8, "ci": [0.5714285714285714, 1.0]}
@@ -222,6 +258,10 @@
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "GINE v2_labels", "verified": false, "n": 16, "acc": 0.46875, "ci": [0.3, 0.676923076923077]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "GINE v2_pairwise", "verified": true, "n": 2, "acc": 0.1, "ci": [0.1, 0.1]}
 {"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "GINE v2_pairwise", "verified": false, "n": 16, "acc": 0.475, "ci": [0.37058823529411766, 0.58125]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "FastSpec (max window)", "verified": true, "n": 5, "acc": 0.5, "ci": [0.0, 0.8333333333333334]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "FastSpec (max window)", "verified": false, "n": 36, "acc": 0.5416666666666666, "ci": [0.43243243243243246, 0.6486486486486487]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "FastSpec (mean window)", "verified": true, "n": 5, "acc": 0.2, "ci": [0.0, 0.42857142857142855]}
+{"type": "kind_matched", "family": "hw counterfactual+nofence", "kind": "cf_nonleak", "detector": "FastSpec (mean window)", "verified": false, "n": 36, "acc": 0.5277777777777778, "ci": [0.4444444444444444, 0.6216216216216216]}
 {"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "length", "verified": true, "n": 72, "acc": 0.0, "ci": [0.0, 0.0]}
 {"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "length", "verified": false, "n": 156, "acc": 0.0, "ci": [0.0, 0.0]}
 {"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "shorter", "verified": true, "n": 72, "acc": 1.0, "ci": [1.0, 1.0]}
@@ -240,6 +280,10 @@
 {"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "GINE v2_labels", "verified": false, "n": 65, "acc": 0.7584615384615385, "ci": [0.707936507936508, 0.8017241379310345]}
 {"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "GINE v2_pairwise", "verified": true, "n": 29, "acc": 0.10344827586206896, "ci": [0.1, 0.1125]}
 {"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "GINE v2_pairwise", "verified": false, "n": 65, "acc": 0.11384615384615385, "ci": [0.10363636363636364, 0.1242857142857143]}
+{"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "FastSpec (max window)", "verified": true, "n": 72, "acc": 0.0, "ci": [0.0, 0.0]}
+{"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "FastSpec (max window)", "verified": false, "n": 156, "acc": 0.0, "ci": [0.0, 0.0]}
+{"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "FastSpec (mean window)", "verified": true, "n": 72, "acc": 0.0, "ci": [0.0, 0.0]}
+{"type": "kind_matched", "family": "hw variants", "kind": "fence_all", "detector": "FastSpec (mean window)", "verified": false, "n": 156, "acc": 0.0, "ci": [0.0, 0.0]}
 {"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "length", "verified": true, "n": 73, "acc": 0.5, "ci": [0.5, 0.5]}
 {"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "length", "verified": false, "n": 155, "acc": 0.5, "ci": [0.5, 0.5]}
 {"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "shorter", "verified": true, "n": 73, "acc": 0.5, "ci": [0.5, 0.5]}
@@ -258,6 +302,10 @@
 {"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "GINE v2_labels", "verified": false, "n": 65, "acc": 0.6523076923076923, "ci": [0.593939393939394, 0.7053571428571429]}
 {"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "GINE v2_pairwise", "verified": true, "n": 29, "acc": 0.6896551724137931, "ci": [0.6153846153846154, 0.7692307692307693]}
 {"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "GINE v2_pairwise", "verified": false, "n": 65, "acc": 0.6615384615384615, "ci": [0.6, 0.7166666666666667]}
+{"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "FastSpec (max window)", "verified": true, "n": 73, "acc": 0.7945205479452054, "ci": [0.7357142857142858, 0.8354430379746836]}
+{"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "FastSpec (max window)", "verified": false, "n": 155, "acc": 0.8193548387096774, "ci": [0.7753164556962026, 0.8538961038961039]}
+{"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "FastSpec (mean window)", "verified": true, "n": 73, "acc": 0.6438356164383562, "ci": [0.5882352941176471, 0.6891891891891891]}
+{"type": "kind_matched", "family": "hw variants", "kind": "twin", "detector": "FastSpec (mean window)", "verified": false, "n": 155, "acc": 0.6838709677419355, "ci": [0.6385542168674698, 0.7243589743589743]}
 {"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "length", "verified": true, "n": 23, "acc": 0.0, "ci": [0.0, 0.0]}
 {"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "length", "verified": false, "n": 334, "acc": 0.0, "ci": [0.0, 0.0]}
 {"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "shorter", "verified": true, "n": 23, "acc": 1.0, "ci": [1.0, 1.0]}
@@ -276,6 +324,10 @@
 {"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "GINE v2_labels", "verified": false, "n": 334, "acc": 0.8032934131736527, "ci": [0.7817391304347826, 0.83515625]}
 {"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "GINE v2_pairwise", "verified": true, "n": 23, "acc": 0.21739130434782608, "ci": [0.18, 0.27647058823529413]}
 {"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "GINE v2_pairwise", "verified": false, "n": 334, "acc": 0.17694610778443115, "ci": [0.16279069767441862, 0.20898876404494385]}
+{"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "FastSpec (max window)", "verified": true, "n": 23, "acc": 0.391304347826087, "ci": [0.3275862068965517, 0.5]}
+{"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "FastSpec (max window)", "verified": false, "n": 306, "acc": 0.4264705882352941, "ci": [0.41273584905660377, 0.4406779661016949]}
+{"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "FastSpec (mean window)", "verified": true, "n": 23, "acc": 0.17391304347826086, "ci": [0.05555555555555555, 0.3157894736842105]}
+{"type": "kind_matched", "family": "injected", "kind": "fence", "detector": "FastSpec (mean window)", "verified": false, "n": 306, "acc": 0.17973856209150327, "ci": [0.1519434628975265, 0.210727969348659]}
 {"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "length", "verified": true, "n": 88, "acc": 0.5, "ci": [0.5, 0.5]}
 {"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "length", "verified": false, "n": 1378, "acc": 0.5, "ci": [0.5, 0.5]}
 {"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "shorter", "verified": true, "n": 88, "acc": 0.5, "ci": [0.5, 0.5]}
@@ -290,3 +342,7 @@
 {"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "GINE v2_labels", "verified": false, "n": 368, "acc": 0.9521739130434783, "ci": [0.9297734627831715, 0.9686147186147186]}
 {"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "GINE v2_pairwise", "verified": true, "n": 34, "acc": 0.9382352941176471, "ci": [0.809375, 1.0]}
 {"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "GINE v2_pairwise", "verified": false, "n": 368, "acc": 0.9239130434782609, "ci": [0.8979289940828402, 0.9463541666666666]}
+{"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "FastSpec (max window)", "verified": true, "n": 88, "acc": 0.5909090909090909, "ci": [0.525, 0.6477272727272727]}
+{"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "FastSpec (max window)", "verified": false, "n": 1248, "acc": 0.6402243589743589, "ci": [0.6212121212121212, 0.6583143507972665]}
+{"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "FastSpec (mean window)", "verified": true, "n": 88, "acc": 0.6590909090909091, "ci": [0.5373134328358209, 0.7647058823529411]}
+{"type": "kind_matched", "family": "injected2", "kind": "barrier", "detector": "FastSpec (mean window)", "verified": false, "n": 1248, "acc": 0.7091346153846154, "ci": [0.6743169398907104, 0.742215416028586]}

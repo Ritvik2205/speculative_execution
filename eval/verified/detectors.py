@@ -26,8 +26,8 @@ Detectors (no new models):
   GINE        stored pair scores in eval/cluster_out/ (v57_plain, v57_cfg, v2_labels,
               v2_pairwise; 10 seeds each; v2_plain duplicates v57_plain, mean of per-seed pair accuracy);
               only pairs every seed scored; v2 arms trained on pairs_injected2_train
-  FastSpec    not run: running the released TF checkpoint is third-party code and needs
-              the owner's go-ahead (map Notes)
+  FastSpec    released checkpoint (owner go-ahead 2026-12-18), run by
+              eval/verified/fastspec_score.py; side score = max (and mean) window confidence
 Metric: pair accuracy (leak side scores higher; tie = 1/2). 95% interval: bootstrap over
 clusters (injected pairs: gadget core, union-found as in posthoc_round4; hardware pairs:
 the violation `base`), 2,000 resamples, seed 20261218; for multi-seed detectors the
@@ -166,6 +166,14 @@ def main():
             rows.append([outcome(m[(p["pair_id"], "leak")], m[(p["pair_id"], "safe")])
                          if (p["pair_id"], "leak") in m and (p["pair_id"], "safe") in m else None for p in pairs])
         det[f"GINE {g}"] = rows
+    fs = OUT / "fastspec" / "pairs_scores.jsonl"
+    if fs.exists():
+        sc = {r["id"]: r for r in map(json.loads, open(fs))}
+        for agg in ("max", "mean"):
+            def o(p, agg=agg):
+                a, b = sc.get(p["leak_key"], {}).get(agg), sc.get(p["safe_key"], {}).get(agg)
+                return None if a is None or b is None else outcome(a, b)
+            det[f"FastSpec ({agg} window)"] = [[o(p) for p in pairs]]
     views = {"all": lambda p: True, "verified": lambda p: p["verified"], "sceptical": lambda p: p["sceptical"],
              "unverified": lambda p: not p["verified"]}
     fams = ["hw variants", "hw counterfactual+nofence", "injected", "injected2"]
@@ -201,7 +209,8 @@ def main():
          "are identical by construction; the table compares the verified subset with the whole assumed pool and with the "
          "unverified rest. Pair accuracy, mean over seeds; 95% cluster-bootstrap interval in brackets (clusters = gadget "
          "core for injected pairs, violation for hardware pairs). n = pairs scored (of the view's pairs).", "",
-         "FastSpec's released model is **not run** (needs the owner's go-ahead to execute third-party code).", ""]
+         "FastSpec: released checkpoint run through its own scan pipeline (`eval/verified/fastspec_score.py`; config "
+         "with 8 encoder layers to match the checkpoint; reproduction check in `fastspec/check_scores.jsonl`).", ""]
     for fam in fams:
         L += [f"## {fam}", "", "| detector | " + " | ".join(views) + " |", "|---|" + "---|" * len(views)]
         for d in det:
