@@ -1,7 +1,7 @@
 # Freeze and re-score the PHT verified set
 
 Type: task
-Status: open
+Status: claimed (freeze and re-score done; hard negatives wait for an amendment)
 Blocked by: none (51 resolved 2026-12-18)
 Label: wayfinder:task
 Map: ../map.md
@@ -9,3 +9,17 @@ Map: ../map.md
 ## Question
 
 After PHT round 6, what is the frozen PHT verified set, and how does it look when re-scored the way a sceptical reviewer would score it? Freeze the set (programs, pair sides, per-verifier verdicts, tiers) at a commit, then report under the post hoc analyses already pre-registered (amendment 2026-12-17 second: label source out of the quorum on items it labelled, cluster bootstrap by gadget core, degenerate-branch label errors as their own category) plus hard negatives (masked indices, data-dependent non-transmitting code; draft in commit 22eed9edb), which need a dated amendment before they run. Coverage work aimed at the 10% bar stops here: the rule is rejected and prereg §5's fallback wording governs. Plan of record 2026-12-18, Path A step 1–2 (`assets/2026-12-18-strategy-review.md`, after Arp et al. USENIX Sec 2022 P1/P2 and PrimeVul's sample audit).
+
+## Answer (partial, 2026-12-18)
+
+Owner: freeze now, round 6's 50 disagreements uncategorised. read_by: agent (Claude); not yet reviewed by a person.
+
+- **Frozen:** `oracle/audit/frozen/pht_r6/` (`verified_set.jsonl` 858 rows = 546 programs/samples across sets and sides; `verified_samples.jsonl` 26; `manifest.json` with sha256 of every input, built from 264cea39d). Script `oracle/audit/freeze_round6.py`, asserts round 6's 546 of 7,377. By tier: harness leak (A) 308 injected sides; two model leaks (B) 243 hardware sides; verified safe 307. The 50 disagreements stay disagreements, `category: null`.
+- **Re-score** (`oracle/audit/results/pht_round6_posthoc/rescore.md`, amendment 2026-12-17 second, post hoc):
+  - label source out of the quorum: 414 (5.6%); injected and injected2 lose all verified pairs (23 + 88 → 0).
+  - planted-pointer leak as model leak: 546, no change alone.
+  - both: **188 (2.5%)**, 152 verified pairs, all hardware (variants 58, variants_pool2 87, counterfactual 5, nofence_pool2 2).
+  - degenerate-branch label errors: 263 sides carried over from round 4's control, **none** is in the verified set (all were Spectector-only labels), so no change.
+- **Cluster bootstrap:** harness/Spectector 98.6% on 364 programs, but they come from **15 injected cores**; the cluster CI barely widens (0.974–0.997) because agreement is near-uniform, but the effective diversity is 15 gadgets. Spectector/Revizor 76.4% on 212 programs (program level, vs 79.3% on pair sides); clustering hardware programs by Revizor violation group (33 groups, not pre-registered) gives 0.730–0.794.
+- **Reading:** under a sceptical score the verified PHT set is the hardware pairs only (152 pairs, two-verifier model-leak tier B and verified safe), resting on 162 hardware programs from 32 Revizor violation groups. The injected set's verified status rests on Spectector having made its labels plus the planted-pointer front end.
+- **Not done:** hard negatives (draft 22eed9edb) need a dated amendment before they run.

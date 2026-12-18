@@ -1,0 +1,48 @@
+{
+ "frozen": "PHT verified set after round 6",
+ "built_from_commit": "264cea39dd24cdb2899f75212df0880c870925a0",
+ "dirty_paths_at_build": [
+  "?? oracle/audit/freeze_round6.py",
+  "?? oracle/audit/frozen/"
+ ],
+ "verified": 546,
+ "audited": 7377,
+ "by_set_and_bucket": {
+  "counterfactual|verified_model_leak": 4,
+  "counterfactual|verified_safe": 2,
+  "counterfactual_pool2|verified_model_leak": 7,
+  "counterfactual_pool2|verified_safe": 4,
+  "injected|verified_leak": 71,
+  "injected|verified_safe": 23,
+  "injected2|verified_leak": 237,
+  "injected2|verified_safe": 109,
+  "nofence|verified_model_leak": 4,
+  "nofence_pool2|verified_model_leak": 7,
+  "nofence_pool2|verified_safe": 2,
+  "variants|verified_model_leak": 88,
+  "variants|verified_safe": 68,
+  "variants_pool2|verified_model_leak": 133,
+  "variants_pool2|verified_safe": 99
+ },
+ "input_sha256": {
+  "docs/prereg/2026-11-30-agreement-rules.md": "c31fa5784f02e524d80fbfbdf91110f076090d6abe3f1404e7636529bfa91223",
+  "eval/pairs/data/pairs_hw.jsonl": "c6c409150af0999492721d4cc718d13fd580d0ebc1c0f90b57b9b18130e5a1d5",
+  "eval/pairs/data/pairs_injected.jsonl": "9563ab3a62516e16f1c06e21dcb61803d8ccfd82794a12f50e42f96f96160ebc",
+  "eval/pairs/data/pairs_linux.jsonl": "33f45c411b84cd575bb8a3f73d955d27c0fee0df2c8d1c8aaa2cac500c479b70",
+  "eval/pairs/data/pool2/pairs_hw_pool2.jsonl": "250f7aaca6a85eecae4b48464d9bb5228696e2d676f187445ef6599e52699fb1",
+  "eval/pairs/data/v2/pairs_injected2_test.jsonl": "de3643d4cae2e8719ca406fb26de452a908a0dead22ace989b4b6c3ac2955596",
+  "eval/pairs/data/v2/pairs_injected2_train.jsonl": "afb313cba7cf0a27dfc6a77b3a0a6daa02acff88f00defe11112bbbb2cb401ba",
+  "eval/pairs/data/v2/pairs_injected2_val.jsonl": "239e264788fe09606673579ca296163e9e4978c3b7e19775badcacda0648c899",
+  "oracle/audit/inputs/hw_spectector_r6.jsonl": "a7749b5b79fbe4afd268b4965cad8776e82de51818b454fa4db95e8462563313",
+  "oracle/audit/inputs/injected_broken.jsonl": "22854ccb2a0fbca2376acee7a6d8163882a55cd3a90e54712609f43cae7ae717",
+  "oracle/audit/inputs/pht_samples_round6.jsonl": "10c2a85156318273230a849810937ec794c2664e2557d4304f5c14d7469fd9d4",
+  "oracle/audit/inputs/pointer_round4.jsonl": "cbc2abda7469edc2ffd108e7785c1a0c5ecd3e560818916f6238f186e234f83e",
+  "oracle/audit/inputs/spectector_round6.jsonl": "76b07a4d8431ebef1519a91932586e75beacb95043efe725d47f84c9c8ecbbd1",
+  "oracle/audit/results/pht_round4_posthoc/degenerate/verdicts.jsonl": "228127cee6c64949e7f87cee591f8befe5deaf26c3a2ff28f2ce058529894695",
+  "oracle/controls/controls.json": "3d214ddf6e21d3a734ea3139a6523065b1a762e3602cc48694ed7a03cd28e81b",
+  "oracle/revizor/results/v1_topup/a/plan.jsonl": "c0130e330eb9331c5379bfbc443a7c64819c4ecab0ab9c7a9557a1d5beb79aa6",
+  "oracle/revizor/results/v1_topup/b/plan.jsonl": "0b6df297979316d48946005ea3ad0e517cff181edb1d3fe794867c1b4bf45597",
+  "oracle/revizor/results/v1_topup/c/plan.jsonl": "ba976374d90bd1203a3d190f113b615a49264895454c96866f7b5b917835d1db"
+ },
+ "rule": "prereg \u00a72 primary rule (rules.primary), unchanged; voters as round 6"
+}
