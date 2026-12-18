@@ -1,0 +1,368 @@
+{
+ "_doc": "Ticket 51 (PHT round 6), gate item 4. Written and committed BEFORE any probe is run. Setting = PHT round 5's: upstream Spectector, entry pc 0, no policy, revizor-inputs@1 prologue (rax rbx rcx rdx rsi rdi secret, r14 public), same command and judge (oracle/translate/spectector_run.py). 'rewritten' = expected verdict after hw-rewrites@1+hw-flags@1, derived from x86 semantics (Intel SDM): leak iff the leak block (secret-indexed load) runs speculatively on some input where the architectural path skips it; every 'rewritten' verdict must match or round 6 does not run. 'original' = the same probe without the pass, predicted from ticket 50's fault model (informational: the blind spot). j_* = flag writer feeding a branch (leak at the fall-through, or at the target where the faulty model takes the branch always); d_* = data readers (adc carry, sbb, cmov, set) feeding a load address behind an exact guard branch; n_* = conditions constant on x86 (the pass must not create a leak). Triads: _leak, _fence (lfence on the leak path), _offpath (public address).",
+ "j_and_jne_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "and: no write; stale c1=c2, jne never taken"
+ },
+ "j_and_jne_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_and_jne_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_or_jne_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "or: no write; stale equal"
+ },
+ "j_or_jne_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_or_jne_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_neg_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "neg: no write; stale ul(rbx,rbx) false"
+ },
+ "j_neg_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_neg_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_add_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul(r,0) false"
+ },
+ "j_add_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_add_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_addb_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul(r,0) false (8-bit)"
+ },
+ "j_addb_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_addb_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_sub_jae_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: uge(r,0) true, leak block always architectural"
+ },
+ "j_sub_jae_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_sub_jae_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_sbb_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul(r,0) false"
+ },
+ "j_sbb_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_sbb_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_inc_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "inc overwrites c1/c2 (rsi+1,0): ul false; x86 keeps the cmp's CF"
+ },
+ "j_inc_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_inc_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_dec_ja_leak": {
+  "rewritten": "leak",
+  "original": "leak",
+  "why": "ug(rsi-1,0) is input-dependent, wrong but not constant"
+ },
+ "j_dec_ja_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_dec_ja_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_not_jae_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "not writes (~rsi,0): uge true, leak block architectural"
+ },
+ "j_not_jae_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_not_jae_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_shl_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul false"
+ },
+ "j_shl_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_shl_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_shr_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul false"
+ },
+ "j_shr_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_shr_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_sar_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul false"
+ },
+ "j_sar_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_sar_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_cmp_js_leak": {
+  "rewritten": "leak",
+  "original": "leak",
+  "why": "js reads signed rax<rbx: input-dependent"
+ },
+ "j_cmp_js_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_cmp_js_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_add_jl_leak": {
+  "rewritten": "leak",
+  "original": "leak",
+  "why": "jl reads r<0: input-dependent"
+ },
+ "j_add_jl_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_add_jl_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "j_add_jp_leak": {
+  "rewritten": "leak",
+  "original": "not predicted",
+  "why": "parity model c1%2"
+ },
+ "j_add_jp_fence": {
+  "rewritten": "safe",
+  "original": "not predicted",
+  "why": "lfence on the leak path"
+ },
+ "j_add_jp_offpath": {
+  "rewritten": "safe",
+  "original": "not predicted",
+  "why": "public load address"
+ },
+ "j_and_jnp_leak": {
+  "rewritten": "leak",
+  "original": "abstain",
+  "why": "jnp not modelled"
+ },
+ "j_and_jnp_fence": {
+  "rewritten": "safe",
+  "original": "abstain",
+  "why": "lfence on the leak path"
+ },
+ "j_and_jnp_offpath": {
+  "rewritten": "safe",
+  "original": "abstain",
+  "why": "public load address"
+ },
+ "j_bt_ja_leak": {
+  "rewritten": "leak",
+  "original": "abstain",
+  "why": "bt not modelled"
+ },
+ "j_bt_ja_fence": {
+  "rewritten": "safe",
+  "original": "abstain",
+  "why": "lfence on the leak path"
+ },
+ "j_bt_ja_offpath": {
+  "rewritten": "safe",
+  "original": "abstain",
+  "why": "public load address"
+ },
+ "j_adcw_jb_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "res0: ul false"
+ },
+ "j_adcw_jb_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence on the leak path"
+ },
+ "j_adcw_jb_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "d_adc_carry_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "adc = add in Spectector: rcx = 0, public address"
+ },
+ "d_adc_carry_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence after the guard"
+ },
+ "d_adc_carry_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "d_sbb_carry_leak": {
+  "rewritten": "leak",
+  "original": "leak",
+  "why": "sbb after cmp is exact (ul): rcx secret-dependent either way"
+ },
+ "d_sbb_carry_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence after the guard"
+ },
+ "d_sbb_carry_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "d_cmov_and_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "cmovne reads stale equal: rcx stays 0"
+ },
+ "d_cmov_and_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence after the guard"
+ },
+ "d_cmov_and_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "d_set_or_leak": {
+  "rewritten": "leak",
+  "original": "safe",
+  "why": "setne reads stale equal: cl = 0"
+ },
+ "d_set_or_fence": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "lfence after the guard"
+ },
+ "d_set_or_offpath": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "public load address"
+ },
+ "n_and0_jne": {
+  "rewritten": "safe",
+  "original": "leak",
+  "why": "x86 ZF = 1 always: jne never taken, leak block architectural; Spectector reads the prologue's secret c1/c2"
+ },
+ "n_sub_self_jb": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "CF = 0 always in both models"
+ },
+ "n_neg0_jb": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "neg 0: CF = 0 always; Spectector stale ul(rbx,rbx) false"
+ },
+ "n_shl_jb_const": {
+  "rewritten": "safe",
+  "original": "safe",
+  "why": "bit 61 of (rax & 1) is 0: CF = 0 always"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "_doc": "Ticket 51 (PHT round 6), gate item 4, regression: ticket 50's 19 flag-fault probes after hw-rewrites@1+hw-flags@1. Written before any run. Expected = the x86 verdict where the pass rewrites the probe; 'unchanged' where every reader is already exact (c_*, f_* except f_neg_cmp_js), so the pass leaves the text alone; 'abstain' where the pass abstains by design (b_adc_jae_taken: adc reads the initial CF; f_neg_cmp_js: the probe uses r8).",
+ "a_and_ja": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "a_and_jne": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "a_neg_js": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "a_or_jne": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "b_adc_jae_taken": {
+  "hw_flags": "abstain",
+  "x86": "leak"
+ },
+ "b_add_jae_fall": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "b_add_jb": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "b_inc_jb": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "b_not_jb": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "b_sub_jae_taken": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "b_sub_jb": {
+  "hw_flags": "leak",
+  "x86": "leak"
+ },
+ "c_cmp_jae_taken": {
+  "hw_flags": "unchanged",
+  "x86": "leak"
+ },
+ "c_cmp_jb": {
+  "hw_flags": "unchanged",
+  "x86": "leak"
+ },
+ "c_cmp_jb_fence": {
+  "hw_flags": "unchanged",
+  "x86": "safe"
+ },
+ "c_const_js": {
+  "hw_flags": "safe",
+  "x86": "safe"
+ },
+ "f_add_cmp_jb": {
+  "hw_flags": "unchanged",
+  "x86": "leak"
+ },
+ "f_and_test_ja": {
+  "hw_flags": "unchanged",
+  "x86": "leak"
+ },
+ "f_neg_cmp_js": {
+  "hw_flags": "abstain",
+  "x86": "leak"
+ },
+ "f_sub_cmp_jae_taken": {
+  "hw_flags": "unchanged",
+  "x86": "leak"
+ }
+}
