@@ -349,38 +349,49 @@
  },
  "haunted": {
   "total": {
-   "not_run": 225
+   "hit": 5,
+   "abstain": 2,
+   "not_run": 181,
+   "no_expected": 1,
+   "out_of_model": 36
   },
   "by_class": {
    "?": {
-    "not_run": 1
+    "out_of_model": 1
    },
    "BENIGN": {
-    "not_run": 3
+    "not_run": 2,
+    "hit": 1
    },
    "BROKEN": {
-    "not_run": 1
+    "hit": 1
    },
    "INVALID": {
-    "not_run": 2
+    "out_of_model": 2
    },
    "L1TF": {
-    "not_run": 6
+    "out_of_model": 6
    },
    "MDS": {
-    "not_run": 6
+    "out_of_model": 6
    },
    "SPECTRE_RSB": {
-    "not_run": 3
+    "out_of_model": 3
    },
    "SPECTRE_V1": {
-    "not_run": 188
+    "hit": 1,
+    "abstain": 1,
+    "not_run": 179,
+    "no_expected": 1,
+    "out_of_model": 6
    },
    "SPECTRE_V2": {
-    "not_run": 6
+    "out_of_model": 6
    },
    "SPECTRE_V4": {
-    "not_run": 9
+    "hit": 2,
+    "abstain": 1,
+    "out_of_model": 6
    }
   },
   "misses": [],
@@ -433,6 +444,18 @@
    "SPECTRE_V1": {
     "hit": 112,
     "no_expected": 38
+   }
+  },
+  "misses": [],
+  "false_alarms": []
+ },
+ "haunted_mfence_variant": {
+  "total": {
+   "no_expected": 1
+  },
+  "by_class": {
+   "SPECTRE_V4": {
+    "no_expected": 1
    }
   },
   "misses": [],

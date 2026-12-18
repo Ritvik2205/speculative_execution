@@ -27,10 +27,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "oracle" / "blindspot" / "results"
 TR = ROOT / "oracle" / "translate" / "results"
+HAU = ROOT / "oracle" / "haunted" / "results"
 
 VERIFIERS = ["harness", "spectector_upstream", "spectector_combined", "invisispec", "revizor",
              "emulator", "broken_check", "haunted"]
-CONTEXT = ["harness_adapter", "harness_mitoff", "spectector_upstream_paper_policy"]
+CONTEXT = ["harness_adapter", "harness_mitoff", "spectector_upstream_paper_policy",
+           "haunted_mfence_variant"]
 LEAKY = {"leak", "model_leak"}
 DECLINE = {"abstain", "flaky", "unrunnable", "timeout", "not_run_timeout"}
 
@@ -53,7 +55,10 @@ def samples() -> dict[str, dict]:
                                          "predicted": x.get("predicted", {}), "control_id": None}
     for c in json.loads((ROOT / "oracle/controls/controls.json").read_text())["controls"]:
         if c["id"].startswith("own/"):
-            out["conformance/" + c["id"][4:]]["control_id"] = c["id"]
+            # own/PP-* (planted-pointer front end, added after the matrix) have no conformance
+            # sample; they are not matrix rows
+            if "conformance/" + c["id"][4:] in out:
+                out["conformance/" + c["id"][4:]]["control_id"] = c["id"]
             continue
         exp = c.get("expected")
         if c["role"] == "broken":
@@ -97,6 +102,26 @@ def cell(verdict, why="", **kw):
     return {"verdict": verdict, "why": why, **kw}
 
 
+HAUNTED_CLASSES = {"SPECTRE_V1", "SPECTRE_V4", "BROKEN", "BENIGN"}
+
+
+def haunted_cell(sid: str, s: dict, hau: dict) -> dict:
+    """Binsec/Haunted (oracle/haunted/): 32-bit x86 only, models PHT and store bypass."""
+    r = hau.get(sid)
+    if r:
+        return cell(r["verdict"], r["why"], port=r["port"], scored_config=r["scored_config"],
+                    runs=r["runs"])
+    if sid.startswith("revizor") or sid.startswith("spectector/"):
+        return cell("out_of_model", "not an IA-32 binary: Haunted's decoder reads 32-bit x86 only")
+    if s.get("class") not in HAUNTED_CLASSES:
+        return cell("out_of_model", "class not modelled: Haunted models PHT and store bypass only")
+    if sid.startswith("kocher/"):
+        return cell("not_run", "64-bit compilation; Kocher's C could be rebuilt with -m32 but was not")
+    if sid.startswith("conformance/"):
+        return cell("not_run", "not ported to IA-32 (oracle/haunted/README.md)")
+    return cell("not_run", "")
+
+
 def build() -> list[dict]:
     S = samples()
     hd, hm = by_id(jl(RES / "harness_default.jsonl")), by_id(jl(RES / "harness_mitoff.jsonl"))
@@ -112,6 +137,11 @@ def build() -> list[dict]:
            **by_id(jl(RES / "revizor_emulator.jsonl"))}
     brk = by_id(jl(RES / "broken_check.jsonl"))
     inv = by_id(jl(RES / "invisispec.jsonl"))
+    hrows = jl(HAU / "haunted.jsonl")
+    hau = {r["id"]: r for r in hrows if r.get("id")}
+    # context only: V4-2 with mfence for lfence (Haunted decodes no lfence); never scored as V4-2
+    hau_ctx = {"conformance/V4-2": cell(r["verdict"], r["why"], port=r["port"])
+               for r in hrows if r.get("port") == "V4-2-mfence"}
     rows = []
     for sid, s in S.items():
         cells = {}
@@ -177,9 +207,13 @@ def build() -> list[dict]:
             "Revizor programs are not broken by construction (CT-SEQ)" if sid.startswith("revizor") else "")
         if cells["broken_check"]["verdict"] == "not_run" and cells["harness"]["verdict"] == "out_of_model":
             cells["broken_check"] = cell("out_of_model", "no victim(x) contract: " + cells["harness"]["why"])
-        cells["haunted"] = cell("not_run", "ticket 'Haunted on store-bypass samples'")
+        cells["haunted"] = haunted_cell(sid, s, hau)
+        if sid in hau_ctx:
+            cells["haunted_mfence_variant"] = hau_ctx[sid]
         for k, c in cells.items():
             c["outcome"] = outcome(s["expected"], c["verdict"], broken_check=(k == "broken_check"))
+        if "haunted_mfence_variant" in cells:    # a different program: no expected verdict of its own
+            cells["haunted_mfence_variant"]["outcome"] = "no_expected"
         if "spectector_upstream_paper_policy" in cells and s.get("published"):
             cells["spectector_upstream_paper_policy"]["vs_published"] = outcome(
                 s["published"], cells["spectector_upstream_paper_policy"]["verdict"])

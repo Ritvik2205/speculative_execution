@@ -9,10 +9,12 @@ Every verifier on every control and conformance sample: verifier × sample → v
 | `build_matrix.py` | joins every result into `results/matrix.jsonl` (one row per sample, one cell per verifier) and `results/summary.json` |
 | `results/*.jsonl` | per-verifier verdicts, ids only (no third-party content) |
 | `results/invisispec_gate.json` | the InvisiSpec lfence control |
+| `oracle/haunted/results/haunted.jsonl` | Haunted on the 32-bit ports (written by `oracle/haunted/run_haunted.py`) |
 
 ```bash
 python3 -m oracle.blindspot.run_spectector kocher_upstream_noconf kocher_combined_v1 conformance_combined conformance_upstream_long
 python3 -m oracle.blindspot.run_emulator suite && python3 -m oracle.blindspot.run_emulator revizor
+python3 -m oracle.haunted.run_haunted
 python3 -m oracle.blindspot.build_matrix
 ```
 
@@ -45,7 +47,7 @@ The 3 FastSpec gadgets are not in either registry. They belong to the ticket "Fa
 | Revizor | 0 | 0 | 0 | 0 | 197 | 28 | 0 | 0 |
 | speculative emulator | 4 | 2 | 0 | 0 | 213 | 0 | 6 | 0 |
 | broken check (Unicorn) | 76 | 0 | 0 | 0 | 109 | 0 | 27 | 13 |
-| Haunted | 0 | 0 | 0 | 0 | 0 | 0 | 225 | 0 |
+| Haunted (2026-12-18) | 5 | 0 | 0 | 2 | 36 | 0 | 181 | 1 |
 
 Per class: `results/summary.json` → `<verifier>.by_class`.
 
@@ -71,7 +73,10 @@ Per class: `results/summary.json` → `<verifier>.by_class`.
   - It has no symbol layout for `victim(x)` samples. Its raw verdicts there are kept in `raw_verdict` but carry no information; predictions on them are "untestable".
   - On Revizor V1 programs it finds 4 of 6 (one original leak, three fenced versions safe).
 - **Broken check:** 76/76 against expected, including BR-1. It is the speculation-off column for every `victim(x)` sample. It cannot express Kocher's non-contract shapes.
-- **Haunted:** not run; see the ticket "Haunted on store-bypass samples".
+- **Haunted** (added 2026-12-18, `oracle/haunted/README.md`): run on 32-bit ports of 8 conformance samples (V4-1, V4-2, V4-3, F-1, F-2, F-4, W-1, BR-1), each with a speculation-off run.
+  - Store bypass: model leak on V4-1 and V4-3 (hits; Combined misses V4-3), unrunnable on V4-2 because the pinned decoder has no `lfence` (`0f ae e8` is "unsupported"). The `mfence` twin of V4-2 is Secure (context cell `haunted_mfence_variant`, not scored).
+  - V1 sanity: F-1 hit, W-1 hit, BR-1 broken (hit), F-2 unrunnable (`lfence`), F-4 Secure (no expected verdict).
+  - Out of model: every Revizor program (64-bit; the decoder reads IA-32 only) and the V2 and return-misprediction samples. Kocher and the other conformance samples are `not_run` (portable to IA-32, not ported).
 
 ### Misses and false alarms, explained
 
@@ -106,7 +111,7 @@ On the 62 V1/benign/broken samples where both decided, the harness and Spectecto
 
 Spectector upstream and Combined share 4 of their errors (F-3, R-3, W-1, BR-1), consistent with counting them as one code base.
 
-No other class has two verifiers that decide on the same non-circular controls. V2, return misprediction, L1TF and MDS controls are Revizor's own programs, and store bypass has the harness and Combined on 3 samples. Error correlation is therefore unmeasured outside V1.
+V2, return misprediction, L1TF and MDS controls are Revizor's own programs, so no two verifiers decide on the same non-circular controls there. Store bypass has the harness and Combined on 3 samples, and since 2026-12-18 the harness and Haunted on 2 (V4-1, V4-3: both leak, both agree, neither errs). With no errors on either side, error correlation is unmeasured outside V1.
 
 ### InvisiSpec lfence control
 
