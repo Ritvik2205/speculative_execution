@@ -133,7 +133,8 @@ class Runner:
             e = ("R", addr, sz)
             # Unicorn emulates a lock-prefixed read-modify-write as a compare-exchange loop and
             # reports the location read twice; keep one read per locked instruction and address
-            if self.cur in self.lock_idx and self.res.accesses and self.res.accesses[-1] == e:
+            acc = self.res.accesses
+            if self.cur in self.lock_idx and len(acc) > self.start and acc[-1] == e:
                 return
             self.res.accesses.append(e)
         else:
@@ -144,6 +145,7 @@ class Runner:
         if k is not None:
             self.res.trace.append(k)
             self.cur = k
+            self.start = len(self.res.accesses)
 
     def run(self, inp: Input, scratch: dict | None = None, max_steps: int = 20000) -> Run:
         mu = self.mu
@@ -161,7 +163,7 @@ class Runner:
         mu.reg_write(GPR["rbp"], STACK + 0x1000)
         mu.reg_write(X.UC_X86_REG_EFLAGS, (inp.flags & STATUS) | 0x2)
         self.res = res = Run()
-        self.cur = None
+        self.cur, self.start = None, 0
         end = CODE + len(self.code)
         try:
             mu.emu_start(CODE, end, count=max_steps)
