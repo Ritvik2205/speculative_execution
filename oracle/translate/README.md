@@ -9,6 +9,8 @@ Gets our samples into a verifier's input format without changing the program, an
 | `spectector_verdict.py` | `judge()`: SAFE only if every path finished clean; otherwise ABSTAIN with reasons |
 | `spectector_run.py` | batch runner: assemble check → rewrite → Spectector in one container → judge |
 | `coverage.py` | how much of each labelled set translates without loss (static pass plus Spectector's own parser) |
+| `rewrite.py` | `hw-rewrites@1`: exact rewrites of instructions upstream Spectector cannot read (PHT round 5) |
+| `flags.py` | `hw-flags@1`, composed with hw-rewrites@1: keeps the x86 flags in r15 and restates every condition Spectector mis-models before its reader (PHT round 6); gate `flags_gate.py`, per-program check `flags_programs.py` |
 
 `oracle/spectector_oracle.run_spec_gadget` and `SpectectorValidator` use the layer. They compile in the container, rewrite on the host, then analyse in the container. The new status is `abstain` (validator verdict `ABSTAIN`).
 
