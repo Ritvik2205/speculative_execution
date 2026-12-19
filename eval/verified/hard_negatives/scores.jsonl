@@ -1,0 +1,56 @@
+{"view": "all 43", "detector": "longer", "n": 43, "n_total": 43, "seeds": 1, "clusters": 9, "acc": 0.26744186046511625, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.5]}
+{"view": "all 43", "detector": "shorter", "n": 43, "n_total": 43, "seeds": 1, "clusters": 9, "acc": 0.7325581395348837, "seed_sd": 0.0, "ci": [0.5, 0.9444444444444444]}
+{"view": "all 43", "detector": "fewer fences", "n": 43, "n_total": 43, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "all 43", "detector": "interior-fence rule", "n": 43, "n_total": 43, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "all 43", "detector": "opcode GBM", "n": 43, "n_total": 43, "seeds": 5, "clusters": 9, "acc": 0.20930232558139536, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.38372093023255816]}
+{"view": "all 43", "detector": "FastSpec (max window)", "n": 43, "n_total": 43, "seeds": 1, "clusters": 9, "acc": 0.19767441860465115, "seed_sd": 0.0, "ci": [0.11627906976744186, 0.29069767441860467]}
+{"view": "all 43", "detector": "FastSpec (mean window)", "n": 43, "n_total": 43, "seeds": 1, "clusters": 9, "acc": 0.46511627906976744, "seed_sd": 0.0, "ci": [0.2222222222222222, 0.6976744186046512]}
+{"view": "vs plain", "detector": "longer", "n": 28, "n_total": 28, "seeds": 1, "clusters": 6, "acc": 0.05357142857142857, "seed_sd": 0.0, "ci": [0.0, 0.1875]}
+{"view": "vs plain", "detector": "shorter", "n": 28, "n_total": 28, "seeds": 1, "clusters": 6, "acc": 0.9464285714285714, "seed_sd": 0.0, "ci": [0.8125, 1.0]}
+{"view": "vs plain", "detector": "fewer fences", "n": 28, "n_total": 28, "seeds": 1, "clusters": 6, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "vs plain", "detector": "interior-fence rule", "n": 28, "n_total": 28, "seeds": 1, "clusters": 6, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "vs plain", "detector": "opcode GBM", "n": 28, "n_total": 28, "seeds": 5, "clusters": 6, "acc": 0.05357142857142857, "seed_sd": 0.0, "ci": [0.0, 0.1875]}
+{"view": "vs plain", "detector": "FastSpec (max window)", "n": 28, "n_total": 28, "seeds": 1, "clusters": 6, "acc": 0.14285714285714285, "seed_sd": 0.0, "ci": [0.07142857142857142, 0.2]}
+{"view": "vs plain", "detector": "FastSpec (mean window)", "n": 28, "n_total": 28, "seeds": 1, "clusters": 6, "acc": 0.5, "seed_sd": 0.0, "ci": [0.2, 0.8076923076923077]}
+{"view": "near miss", "detector": "longer", "n": 15, "n_total": 15, "seeds": 1, "clusters": 3, "acc": 0.6666666666666666, "seed_sd": 0.0, "ci": [0.5, 1.0]}
+{"view": "near miss", "detector": "shorter", "n": 15, "n_total": 15, "seeds": 1, "clusters": 3, "acc": 0.3333333333333333, "seed_sd": 0.0, "ci": [0.0, 0.5]}
+{"view": "near miss", "detector": "fewer fences", "n": 15, "n_total": 15, "seeds": 1, "clusters": 3, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "near miss", "detector": "interior-fence rule", "n": 15, "n_total": 15, "seeds": 1, "clusters": 3, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "near miss", "detector": "opcode GBM", "n": 15, "n_total": 15, "seeds": 5, "clusters": 3, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "near miss", "detector": "FastSpec (max window)", "n": 15, "n_total": 15, "seeds": 1, "clusters": 3, "acc": 0.3, "seed_sd": 0.0, "ci": [0.2, 0.5]}
+{"view": "near miss", "detector": "FastSpec (mean window)", "n": 15, "n_total": 15, "seeds": 1, "clusters": 3, "acc": 0.4, "seed_sd": 0.0, "ci": [0.0, 0.8]}
+{"view": "variant b8", "detector": "longer", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.2777777777777778, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.5]}
+{"view": "variant b8", "detector": "shorter", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.7222222222222222, "seed_sd": 0.0, "ci": [0.5, 0.9444444444444444]}
+{"view": "variant b8", "detector": "fewer fences", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant b8", "detector": "interior-fence rule", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant b8", "detector": "opcode GBM", "n": 9, "n_total": 9, "seeds": 5, "clusters": 9, "acc": 0.2222222222222222, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.3888888888888889]}
+{"view": "variant b8", "detector": "FastSpec (max window)", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.05555555555555555, "seed_sd": 0.0, "ci": [0.0, 0.16666666666666666]}
+{"view": "variant b8", "detector": "FastSpec (mean window)", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.6111111111111112, "seed_sd": 0.0, "ci": [0.3333333333333333, 0.8888888888888888]}
+{"view": "variant b64", "detector": "longer", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.25, "seed_sd": 0.0, "ci": [0.0625, 0.5]}
+{"view": "variant b64", "detector": "shorter", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.75, "seed_sd": 0.0, "ci": [0.5, 0.9375]}
+{"view": "variant b64", "detector": "fewer fences", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant b64", "detector": "interior-fence rule", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant b64", "detector": "opcode GBM", "n": 8, "n_total": 8, "seeds": 5, "clusters": 8, "acc": 0.1875, "seed_sd": 0.0, "ci": [0.0625, 0.375]}
+{"view": "variant b64", "detector": "FastSpec (max window)", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.4375, "seed_sd": 0.0, "ci": [0.3125, 0.5]}
+{"view": "variant b64", "detector": "FastSpec (mean window)", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.5625, "seed_sd": 0.0, "ci": [0.25, 0.875]}
+{"view": "variant b12", "detector": "longer", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.25, "seed_sd": 0.0, "ci": [0.0625, 0.5]}
+{"view": "variant b12", "detector": "shorter", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.75, "seed_sd": 0.0, "ci": [0.5, 0.9375]}
+{"view": "variant b12", "detector": "fewer fences", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant b12", "detector": "interior-fence rule", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant b12", "detector": "opcode GBM", "n": 8, "n_total": 8, "seeds": 5, "clusters": 8, "acc": 0.1875, "seed_sd": 0.0, "ci": [0.0625, 0.375]}
+{"view": "variant b12", "detector": "FastSpec (max window)", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.4375, "seed_sd": 0.0, "ci": [0.3125, 0.5]}
+{"view": "variant b12", "detector": "FastSpec (mean window)", "n": 8, "n_total": 8, "seeds": 1, "clusters": 8, "acc": 0.5625, "seed_sd": 0.0, "ci": [0.25, 0.875]}
+{"view": "variant ar", "detector": "longer", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.2777777777777778, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.5]}
+{"view": "variant ar", "detector": "shorter", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.7222222222222222, "seed_sd": 0.0, "ci": [0.5, 0.9444444444444444]}
+{"view": "variant ar", "detector": "fewer fences", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant ar", "detector": "interior-fence rule", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant ar", "detector": "opcode GBM", "n": 9, "n_total": 9, "seeds": 5, "clusters": 9, "acc": 0.2222222222222222, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.3888888888888889]}
+{"view": "variant ar", "detector": "FastSpec (max window)", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.05555555555555555, "seed_sd": 0.0, "ci": [0.0, 0.16666666666666666]}
+{"view": "variant ar", "detector": "FastSpec (mean window)", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.2222222222222222, "seed_sd": 0.0, "ci": [0.0, 0.5555555555555556]}
+{"view": "variant rs", "detector": "longer", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.2777777777777778, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.5]}
+{"view": "variant rs", "detector": "shorter", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.7222222222222222, "seed_sd": 0.0, "ci": [0.5, 0.9444444444444444]}
+{"view": "variant rs", "detector": "fewer fences", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant rs", "detector": "interior-fence rule", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.5, "seed_sd": 0.0, "ci": [0.5, 0.5]}
+{"view": "variant rs", "detector": "opcode GBM", "n": 9, "n_total": 9, "seeds": 5, "clusters": 9, "acc": 0.2222222222222222, "seed_sd": 0.0, "ci": [0.05555555555555555, 0.3888888888888889]}
+{"view": "variant rs", "detector": "FastSpec (max window)", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.05555555555555555, "seed_sd": 0.0, "ci": [0.0, 0.16666666666666666]}
+{"view": "variant rs", "detector": "FastSpec (mean window)", "n": 9, "n_total": 9, "seeds": 1, "clusters": 9, "acc": 0.3888888888888889, "seed_sd": 0.0, "ci": [0.1111111111111111, 0.6666666666666666]}
