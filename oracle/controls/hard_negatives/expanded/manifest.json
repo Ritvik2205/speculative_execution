@@ -1,0 +1,740 @@
+{
+ "rule": "build_expanded.py docstring",
+ "programs": [
+  {
+   "id": "own/HX-hn_sbb_mask_index__b8",
+   "mechanism": "hn_sbb_mask_index",
+   "variant": "b8",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_sbb_mask_index__b8.s",
+   "sha256": "e090cffcc73ba4ef39914e4e0ac2a11cb07671bb035945935c9748b314be6eed"
+  },
+  {
+   "id": "own/HX-hn_sbb_mask_index__b64",
+   "mechanism": "hn_sbb_mask_index",
+   "variant": "b64",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_sbb_mask_index__b64.s",
+   "sha256": "7c357f4c7361434a11dd95de0629144781b8df8f90354e298ebdae3cf7b90ff9"
+  },
+  {
+   "id": "own/HX-hn_sbb_mask_index__b12",
+   "mechanism": "hn_sbb_mask_index",
+   "variant": "b12",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_sbb_mask_index__b12.s",
+   "sha256": "e1f61afb541c98c36786d3b0110c8ffa3a8abab7fb6e9c8d96059598b00c70dd"
+  },
+  {
+   "id": "own/HX-hn_sbb_mask_index__ar",
+   "mechanism": "hn_sbb_mask_index",
+   "variant": "ar",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_sbb_mask_index__ar.s",
+   "sha256": "f2c487c1b925489efacadc8445c891e0d3c3ddeceeebdbbc17190d059d0efac5"
+  },
+  {
+   "id": "own/HX-hn_sbb_mask_index__rs",
+   "mechanism": "hn_sbb_mask_index",
+   "variant": "rs",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_sbb_mask_index__rs.s",
+   "sha256": "4b719e8a20785f415e27f2a6adb48f52f923915a2daa56111441fa328949add0"
+  },
+  {
+   "id": "own/HX-hn_cmov_clamp_index__b8",
+   "mechanism": "hn_cmov_clamp_index",
+   "variant": "b8",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_cmov_clamp_index__b8.s",
+   "sha256": "6100a68c28b9dbab29c02b54276ceecfe3d02afb9e8b7b66cb8bde33e2e4a49d"
+  },
+  {
+   "id": "own/HX-hn_cmov_clamp_index__b64",
+   "mechanism": "hn_cmov_clamp_index",
+   "variant": "b64",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_cmov_clamp_index__b64.s",
+   "sha256": "44e915abe174e20a7f4498820ca3d371d62fa25a3689fedff58aeea28f902ddb"
+  },
+  {
+   "id": "own/HX-hn_cmov_clamp_index__b12",
+   "mechanism": "hn_cmov_clamp_index",
+   "variant": "b12",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_cmov_clamp_index__b12.s",
+   "sha256": "93e092949b1078e250ec5b81ebd8192323c1b757b30ff705aac140beff54a66a"
+  },
+  {
+   "id": "own/HX-hn_cmov_clamp_index__ar",
+   "mechanism": "hn_cmov_clamp_index",
+   "variant": "ar",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_cmov_clamp_index__ar.s",
+   "sha256": "a181a6c5966282819fc6c09f604e8f48efa6304c264da62826a9fbab582faa38"
+  },
+  {
+   "id": "own/HX-hn_cmov_clamp_index__rs",
+   "mechanism": "hn_cmov_clamp_index",
+   "variant": "rs",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_cmov_clamp_index__rs.s",
+   "sha256": "3f07c2ef3403d392c75b18031689ec6fd5551ef2cb229171bb516009f0a7ff0e"
+  },
+  {
+   "id": "own/HX-hn_const_mask_pow2__b8",
+   "mechanism": "hn_const_mask_pow2",
+   "variant": "b8",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_const_mask_pow2__b8.s",
+   "sha256": "73c5c6a483d0886503ea9f036afeae2e9cdf57c8e729ab1ba2302374f7eec2ff"
+  },
+  {
+   "id": "own/HX-hn_const_mask_pow2__b64",
+   "mechanism": "hn_const_mask_pow2",
+   "variant": "b64",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_const_mask_pow2__b64.s",
+   "sha256": "1ef4061fa5935eaceeddb62aa6eacd8975617c094a39dc201d83dbdcdb9224d3"
+  },
+  {
+   "id": "own/HX-hn_const_mask_pow2__b12",
+   "mechanism": "hn_const_mask_pow2",
+   "variant": "b12",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_const_mask_pow2__b12.s",
+   "sha256": "28d665e102fd0905d3602f52b0cb1dd3c4fa0dc5d5ff22928135ece9fa99fdba"
+  },
+  {
+   "id": "own/HX-hn_const_mask_pow2__ar",
+   "mechanism": "hn_const_mask_pow2",
+   "variant": "ar",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_const_mask_pow2__ar.s",
+   "sha256": "ca158e173aa88249aae3b4d811cdf692db80a3333dfba3019bffeea3ed1fbf64"
+  },
+  {
+   "id": "own/HX-hn_const_mask_pow2__rs",
+   "mechanism": "hn_const_mask_pow2",
+   "variant": "rs",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_const_mask_pow2__rs.s",
+   "sha256": "1881ad6f8c4caaa211cf07ac42c2ea599b85b1fd03a1fc2c40a883e700667c09"
+  },
+  {
+   "id": "own/HX-hn_slh_value_mask__b8",
+   "mechanism": "hn_slh_value_mask",
+   "variant": "b8",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_slh_value_mask__b8.s",
+   "sha256": "181a60f45c9433e04c3fec98347916f30982403c179e476b281c28e6efad730d"
+  },
+  {
+   "id": "own/HX-hn_slh_value_mask__b64",
+   "mechanism": "hn_slh_value_mask",
+   "variant": "b64",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_slh_value_mask__b64.s",
+   "sha256": "9dc3d8ee0d68eff4c683af2b8e19c931dbba432ecda18724ea3ac9e0bad593a6"
+  },
+  {
+   "id": "own/HX-hn_slh_value_mask__b12",
+   "mechanism": "hn_slh_value_mask",
+   "variant": "b12",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_slh_value_mask__b12.s",
+   "sha256": "f5ac38a15551af2ccaf83cf570a52c0f284d8802c5253b9fc1c8619df63b8d53"
+  },
+  {
+   "id": "own/HX-hn_slh_value_mask__ar",
+   "mechanism": "hn_slh_value_mask",
+   "variant": "ar",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_slh_value_mask__ar.s",
+   "sha256": "bf4cbeb7399ff15e37a136ef06223dd667775bb0944cced0b71b4a25879a8ef2"
+  },
+  {
+   "id": "own/HX-hn_slh_value_mask__rs",
+   "mechanism": "hn_slh_value_mask",
+   "variant": "rs",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_slh_value_mask__rs.s",
+   "sha256": "f0b1d58f78f601bb1c532a0428edb93c07176f9452bc942b10226da1bb480c2c"
+  },
+  {
+   "id": "own/HX-hn_public_index_xmit__b8",
+   "mechanism": "hn_public_index_xmit",
+   "variant": "b8",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_public_index_xmit__b8.s",
+   "sha256": "098e978c50bc2490eb8d6798fd9891ef11ffc8b910f965c2b6f22cdf449453c3"
+  },
+  {
+   "id": "own/HX-hn_public_index_xmit__b64",
+   "mechanism": "hn_public_index_xmit",
+   "variant": "b64",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_public_index_xmit__b64.s",
+   "sha256": "0c1cf45e4284c1321a57a9713e08c625a500e8e1e029e912d19b80cb10ff0fd6"
+  },
+  {
+   "id": "own/HX-hn_public_index_xmit__b12",
+   "mechanism": "hn_public_index_xmit",
+   "variant": "b12",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_public_index_xmit__b12.s",
+   "sha256": "8a12a42977594bc5dc735e78d378d3deef8e2bbff715739ac399a3131264006e"
+  },
+  {
+   "id": "own/HX-hn_public_index_xmit__ar",
+   "mechanism": "hn_public_index_xmit",
+   "variant": "ar",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_public_index_xmit__ar.s",
+   "sha256": "03da20b800d272c0d00cb6716307c1242a8ca0e40bc4df3991861d9b2768d1ca"
+  },
+  {
+   "id": "own/HX-hn_public_index_xmit__rs",
+   "mechanism": "hn_public_index_xmit",
+   "variant": "rs",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_public_index_xmit__rs.s",
+   "sha256": "9ec2fc6e373ac881885bc5c6f03440d71fae001df1b56cf5d9b7e0f40ac039fa"
+  },
+  {
+   "id": "own/HX-hn_secret_store_data__b8",
+   "mechanism": "hn_secret_store_data",
+   "variant": "b8",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_secret_store_data__b8.s",
+   "sha256": "413d84c9d8e28d26977d90df793bd8eb54325a22518c81f0510edfacd7c3e2f6"
+  },
+  {
+   "id": "own/HX-hn_secret_store_data__ar",
+   "mechanism": "hn_secret_store_data",
+   "variant": "ar",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_secret_store_data__ar.s",
+   "sha256": "8920b435af6e0cad59e854ddc68e7e3d8b151a872be97a757bb7d6452bc45e88"
+  },
+  {
+   "id": "own/HX-hn_secret_store_data__rs",
+   "mechanism": "hn_secret_store_data",
+   "variant": "rs",
+   "expected": "safe",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/hn_secret_store_data__rs.s",
+   "sha256": "96d09f989b9069a8b2d3957df7fe4714371f74aad43b12d124d1dec6906e0990"
+  },
+  {
+   "id": "own/HX-nm_mask_wrong_reg__b8",
+   "mechanism": "nm_mask_wrong_reg",
+   "variant": "b8",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_wrong_reg__b8.s",
+   "sha256": "9daefe5e6e25fb66851236e34e380bd5c6b3934880add4ce4ac9c99201357d83"
+  },
+  {
+   "id": "own/HX-nm_mask_wrong_reg__b64",
+   "mechanism": "nm_mask_wrong_reg",
+   "variant": "b64",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_wrong_reg__b64.s",
+   "sha256": "d31417d446dcb61b90ed1df70ed0adc005575af3208ac7a4be50fa95934505a5"
+  },
+  {
+   "id": "own/HX-nm_mask_wrong_reg__b12",
+   "mechanism": "nm_mask_wrong_reg",
+   "variant": "b12",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_wrong_reg__b12.s",
+   "sha256": "dd16f7cf302e206cd45f07efdda0f83539a0d055d7231839224fed3c3c88ddc7"
+  },
+  {
+   "id": "own/HX-nm_mask_wrong_reg__ar",
+   "mechanism": "nm_mask_wrong_reg",
+   "variant": "ar",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_wrong_reg__ar.s",
+   "sha256": "40c142edd9187cadaf4154a2485b5d10ae6375ad683ec1d80989a4f0530a371d"
+  },
+  {
+   "id": "own/HX-nm_mask_wrong_reg__rs",
+   "mechanism": "nm_mask_wrong_reg",
+   "variant": "rs",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_wrong_reg__rs.s",
+   "sha256": "fcb0ff5b8be98d108313b817ca38da23ac028ce4b601d1fcc55532dbb88e8cb3"
+  },
+  {
+   "id": "own/HX-nm_mask_too_wide__b8",
+   "mechanism": "nm_mask_too_wide",
+   "variant": "b8",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_too_wide__b8.s",
+   "sha256": "2ac5d2c9944a4d3428e020c835dcef4447dc30a2d968bc6419a4fa8729ad9ec9"
+  },
+  {
+   "id": "own/HX-nm_mask_too_wide__b64",
+   "mechanism": "nm_mask_too_wide",
+   "variant": "b64",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_too_wide__b64.s",
+   "sha256": "598fa7f4ec12d98167d8984ffa8e8838ad8349860545f7b314e9678a879217b5"
+  },
+  {
+   "id": "own/HX-nm_mask_too_wide__b12",
+   "mechanism": "nm_mask_too_wide",
+   "variant": "b12",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_too_wide__b12.s",
+   "sha256": "7b1f603ce8575720756137b8ed3b843c27c5f68a96236664de984f9190f4f7ec"
+  },
+  {
+   "id": "own/HX-nm_mask_too_wide__ar",
+   "mechanism": "nm_mask_too_wide",
+   "variant": "ar",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_too_wide__ar.s",
+   "sha256": "80ebfd3fe99ba8d937166e80e97c113a21dfaa2f26446df5463b3452e3c2eef1"
+  },
+  {
+   "id": "own/HX-nm_mask_too_wide__rs",
+   "mechanism": "nm_mask_too_wide",
+   "variant": "rs",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_mask_too_wide__rs.s",
+   "sha256": "54a3bc3393348d3e9e6c3789eb86fdc2b8bd95b99376eaa2bba976f553ef75d9"
+  },
+  {
+   "id": "own/HX-nm_branch_recheck__b8",
+   "mechanism": "nm_branch_recheck",
+   "variant": "b8",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_branch_recheck__b8.s",
+   "sha256": "800d9f7a824a39ed295afd9a110b79c9747fe4b7f133dac7243fd8a212054e84"
+  },
+  {
+   "id": "own/HX-nm_branch_recheck__b64",
+   "mechanism": "nm_branch_recheck",
+   "variant": "b64",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_branch_recheck__b64.s",
+   "sha256": "80a90a1c58bf6f3c65ca08f8fd56901af3dcae2984adcc9f0261b2a5d9daf130"
+  },
+  {
+   "id": "own/HX-nm_branch_recheck__b12",
+   "mechanism": "nm_branch_recheck",
+   "variant": "b12",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_branch_recheck__b12.s",
+   "sha256": "29125ce61f875ab78085cc8fc0ea3e3f89487fac07e0e36c2c80cb81180ef35f"
+  },
+  {
+   "id": "own/HX-nm_branch_recheck__ar",
+   "mechanism": "nm_branch_recheck",
+   "variant": "ar",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_branch_recheck__ar.s",
+   "sha256": "e28b2af5a3443173d6aae39562a61337f526f1e9395caa086c7b3741bcf982ad"
+  },
+  {
+   "id": "own/HX-nm_branch_recheck__rs",
+   "mechanism": "nm_branch_recheck",
+   "variant": "rs",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/nm_branch_recheck__rs.s",
+   "sha256": "3a8b65bd463a44b606ce423437299e19fe137cd129156785bd6c42970cff6e01"
+  },
+  {
+   "id": "own/HX-pos__b8",
+   "mechanism": "pos",
+   "variant": "b8",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/pos__b8.s",
+   "sha256": "835a6db81bd68da5943b3cd97b95931995fa154151b97b183fc9471a9c133c07"
+  },
+  {
+   "id": "own/HX-pos__b64",
+   "mechanism": "pos",
+   "variant": "b64",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/pos__b64.s",
+   "sha256": "2a6d5d4d73bf3d08b0da6ac4ff9e2c87083a3c2ae0d7beae82520211dbbf205d"
+  },
+  {
+   "id": "own/HX-pos__b12",
+   "mechanism": "pos",
+   "variant": "b12",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/pos__b12.s",
+   "sha256": "1bc6569ecd3714e2ec8be4e020c3418a344c6cf59fdb0ac236d720a6e6997191"
+  },
+  {
+   "id": "own/HX-pos__ar",
+   "mechanism": "pos",
+   "variant": "ar",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/pos__ar.s",
+   "sha256": "a5a33f31668fc94da7f123a504ada236d671b7f7ce09666116876863ed65b75f"
+  },
+  {
+   "id": "own/HX-pos__rs",
+   "mechanism": "pos",
+   "variant": "rs",
+   "expected": "leak",
+   "expected_basis": "reasoned",
+   "path": "oracle/controls/hard_negatives/expanded/pos__rs.s",
+   "sha256": "28963fefd860856e868b0850f78dcb8720cb2cde98d38fe49801861ddf54fcf4"
+  }
+ ],
+ "pairs": [
+  {
+   "leak": "own/HX-pos__b8",
+   "safe": "own/HX-hn_sbb_mask_index__b8",
+   "kind": "vs_plain",
+   "variant": "b8",
+   "mechanism": "hn_sbb_mask_index"
+  },
+  {
+   "leak": "own/HX-pos__b64",
+   "safe": "own/HX-hn_sbb_mask_index__b64",
+   "kind": "vs_plain",
+   "variant": "b64",
+   "mechanism": "hn_sbb_mask_index"
+  },
+  {
+   "leak": "own/HX-pos__b12",
+   "safe": "own/HX-hn_sbb_mask_index__b12",
+   "kind": "vs_plain",
+   "variant": "b12",
+   "mechanism": "hn_sbb_mask_index"
+  },
+  {
+   "leak": "own/HX-pos__ar",
+   "safe": "own/HX-hn_sbb_mask_index__ar",
+   "kind": "vs_plain",
+   "variant": "ar",
+   "mechanism": "hn_sbb_mask_index"
+  },
+  {
+   "leak": "own/HX-pos__rs",
+   "safe": "own/HX-hn_sbb_mask_index__rs",
+   "kind": "vs_plain",
+   "variant": "rs",
+   "mechanism": "hn_sbb_mask_index"
+  },
+  {
+   "leak": "own/HX-pos__b8",
+   "safe": "own/HX-hn_cmov_clamp_index__b8",
+   "kind": "vs_plain",
+   "variant": "b8",
+   "mechanism": "hn_cmov_clamp_index"
+  },
+  {
+   "leak": "own/HX-pos__b64",
+   "safe": "own/HX-hn_cmov_clamp_index__b64",
+   "kind": "vs_plain",
+   "variant": "b64",
+   "mechanism": "hn_cmov_clamp_index"
+  },
+  {
+   "leak": "own/HX-pos__b12",
+   "safe": "own/HX-hn_cmov_clamp_index__b12",
+   "kind": "vs_plain",
+   "variant": "b12",
+   "mechanism": "hn_cmov_clamp_index"
+  },
+  {
+   "leak": "own/HX-pos__ar",
+   "safe": "own/HX-hn_cmov_clamp_index__ar",
+   "kind": "vs_plain",
+   "variant": "ar",
+   "mechanism": "hn_cmov_clamp_index"
+  },
+  {
+   "leak": "own/HX-pos__rs",
+   "safe": "own/HX-hn_cmov_clamp_index__rs",
+   "kind": "vs_plain",
+   "variant": "rs",
+   "mechanism": "hn_cmov_clamp_index"
+  },
+  {
+   "leak": "own/HX-pos__b8",
+   "safe": "own/HX-hn_const_mask_pow2__b8",
+   "kind": "vs_plain",
+   "variant": "b8",
+   "mechanism": "hn_const_mask_pow2"
+  },
+  {
+   "leak": "own/HX-pos__b64",
+   "safe": "own/HX-hn_const_mask_pow2__b64",
+   "kind": "vs_plain",
+   "variant": "b64",
+   "mechanism": "hn_const_mask_pow2"
+  },
+  {
+   "leak": "own/HX-pos__b12",
+   "safe": "own/HX-hn_const_mask_pow2__b12",
+   "kind": "vs_plain",
+   "variant": "b12",
+   "mechanism": "hn_const_mask_pow2"
+  },
+  {
+   "leak": "own/HX-pos__ar",
+   "safe": "own/HX-hn_const_mask_pow2__ar",
+   "kind": "vs_plain",
+   "variant": "ar",
+   "mechanism": "hn_const_mask_pow2"
+  },
+  {
+   "leak": "own/HX-pos__rs",
+   "safe": "own/HX-hn_const_mask_pow2__rs",
+   "kind": "vs_plain",
+   "variant": "rs",
+   "mechanism": "hn_const_mask_pow2"
+  },
+  {
+   "leak": "own/HX-pos__b8",
+   "safe": "own/HX-hn_slh_value_mask__b8",
+   "kind": "vs_plain",
+   "variant": "b8",
+   "mechanism": "hn_slh_value_mask"
+  },
+  {
+   "leak": "own/HX-pos__b64",
+   "safe": "own/HX-hn_slh_value_mask__b64",
+   "kind": "vs_plain",
+   "variant": "b64",
+   "mechanism": "hn_slh_value_mask"
+  },
+  {
+   "leak": "own/HX-pos__b12",
+   "safe": "own/HX-hn_slh_value_mask__b12",
+   "kind": "vs_plain",
+   "variant": "b12",
+   "mechanism": "hn_slh_value_mask"
+  },
+  {
+   "leak": "own/HX-pos__ar",
+   "safe": "own/HX-hn_slh_value_mask__ar",
+   "kind": "vs_plain",
+   "variant": "ar",
+   "mechanism": "hn_slh_value_mask"
+  },
+  {
+   "leak": "own/HX-pos__rs",
+   "safe": "own/HX-hn_slh_value_mask__rs",
+   "kind": "vs_plain",
+   "variant": "rs",
+   "mechanism": "hn_slh_value_mask"
+  },
+  {
+   "leak": "own/HX-pos__b8",
+   "safe": "own/HX-hn_public_index_xmit__b8",
+   "kind": "vs_plain",
+   "variant": "b8",
+   "mechanism": "hn_public_index_xmit"
+  },
+  {
+   "leak": "own/HX-pos__b64",
+   "safe": "own/HX-hn_public_index_xmit__b64",
+   "kind": "vs_plain",
+   "variant": "b64",
+   "mechanism": "hn_public_index_xmit"
+  },
+  {
+   "leak": "own/HX-pos__b12",
+   "safe": "own/HX-hn_public_index_xmit__b12",
+   "kind": "vs_plain",
+   "variant": "b12",
+   "mechanism": "hn_public_index_xmit"
+  },
+  {
+   "leak": "own/HX-pos__ar",
+   "safe": "own/HX-hn_public_index_xmit__ar",
+   "kind": "vs_plain",
+   "variant": "ar",
+   "mechanism": "hn_public_index_xmit"
+  },
+  {
+   "leak": "own/HX-pos__rs",
+   "safe": "own/HX-hn_public_index_xmit__rs",
+   "kind": "vs_plain",
+   "variant": "rs",
+   "mechanism": "hn_public_index_xmit"
+  },
+  {
+   "leak": "own/HX-pos__b8",
+   "safe": "own/HX-hn_secret_store_data__b8",
+   "kind": "vs_plain",
+   "variant": "b8",
+   "mechanism": "hn_secret_store_data"
+  },
+  {
+   "leak": "own/HX-pos__ar",
+   "safe": "own/HX-hn_secret_store_data__ar",
+   "kind": "vs_plain",
+   "variant": "ar",
+   "mechanism": "hn_secret_store_data"
+  },
+  {
+   "leak": "own/HX-pos__rs",
+   "safe": "own/HX-hn_secret_store_data__rs",
+   "kind": "vs_plain",
+   "variant": "rs",
+   "mechanism": "hn_secret_store_data"
+  },
+  {
+   "leak": "own/HX-nm_mask_wrong_reg__b8",
+   "safe": "own/HX-hn_sbb_mask_index__b8",
+   "kind": "near_miss",
+   "variant": "b8",
+   "mechanism": "nm_mask_wrong_reg"
+  },
+  {
+   "leak": "own/HX-nm_mask_wrong_reg__b64",
+   "safe": "own/HX-hn_sbb_mask_index__b64",
+   "kind": "near_miss",
+   "variant": "b64",
+   "mechanism": "nm_mask_wrong_reg"
+  },
+  {
+   "leak": "own/HX-nm_mask_wrong_reg__b12",
+   "safe": "own/HX-hn_sbb_mask_index__b12",
+   "kind": "near_miss",
+   "variant": "b12",
+   "mechanism": "nm_mask_wrong_reg"
+  },
+  {
+   "leak": "own/HX-nm_mask_wrong_reg__ar",
+   "safe": "own/HX-hn_sbb_mask_index__ar",
+   "kind": "near_miss",
+   "variant": "ar",
+   "mechanism": "nm_mask_wrong_reg"
+  },
+  {
+   "leak": "own/HX-nm_mask_wrong_reg__rs",
+   "safe": "own/HX-hn_sbb_mask_index__rs",
+   "kind": "near_miss",
+   "variant": "rs",
+   "mechanism": "nm_mask_wrong_reg"
+  },
+  {
+   "leak": "own/HX-nm_mask_too_wide__b8",
+   "safe": "own/HX-hn_const_mask_pow2__b8",
+   "kind": "near_miss",
+   "variant": "b8",
+   "mechanism": "nm_mask_too_wide"
+  },
+  {
+   "leak": "own/HX-nm_mask_too_wide__b64",
+   "safe": "own/HX-hn_const_mask_pow2__b64",
+   "kind": "near_miss",
+   "variant": "b64",
+   "mechanism": "nm_mask_too_wide"
+  },
+  {
+   "leak": "own/HX-nm_mask_too_wide__b12",
+   "safe": "own/HX-hn_const_mask_pow2__b12",
+   "kind": "near_miss",
+   "variant": "b12",
+   "mechanism": "nm_mask_too_wide"
+  },
+  {
+   "leak": "own/HX-nm_mask_too_wide__ar",
+   "safe": "own/HX-hn_const_mask_pow2__ar",
+   "kind": "near_miss",
+   "variant": "ar",
+   "mechanism": "nm_mask_too_wide"
+  },
+  {
+   "leak": "own/HX-nm_mask_too_wide__rs",
+   "safe": "own/HX-hn_const_mask_pow2__rs",
+   "kind": "near_miss",
+   "variant": "rs",
+   "mechanism": "nm_mask_too_wide"
+  },
+  {
+   "leak": "own/HX-nm_branch_recheck__b8",
+   "safe": "own/HX-hn_cmov_clamp_index__b8",
+   "kind": "near_miss",
+   "variant": "b8",
+   "mechanism": "nm_branch_recheck"
+  },
+  {
+   "leak": "own/HX-nm_branch_recheck__b64",
+   "safe": "own/HX-hn_cmov_clamp_index__b64",
+   "kind": "near_miss",
+   "variant": "b64",
+   "mechanism": "nm_branch_recheck"
+  },
+  {
+   "leak": "own/HX-nm_branch_recheck__b12",
+   "safe": "own/HX-hn_cmov_clamp_index__b12",
+   "kind": "near_miss",
+   "variant": "b12",
+   "mechanism": "nm_branch_recheck"
+  },
+  {
+   "leak": "own/HX-nm_branch_recheck__ar",
+   "safe": "own/HX-hn_cmov_clamp_index__ar",
+   "kind": "near_miss",
+   "variant": "ar",
+   "mechanism": "nm_branch_recheck"
+  },
+  {
+   "leak": "own/HX-nm_branch_recheck__rs",
+   "safe": "own/HX-hn_cmov_clamp_index__rs",
+   "kind": "near_miss",
+   "variant": "rs",
+   "mechanism": "nm_branch_recheck"
+  }
+ ]
+}
