@@ -11,7 +11,8 @@ Only programs the lift calls wrappable are staged. Controls first (gate), then t
 programs if --programs is given.
 
     python3 -m oracle.harness.pointer.stage --lift oracle/harness/pointer/results/controls_lift.jsonl \
-        [--programs oracle/harness/pointer/results/injected_lift.jsonl] --out build/pointer_stage
+        [--programs oracle/harness/pointer/results/injected_lift.jsonl] \
+        [--hard-negatives oracle/controls/hard_negatives/expanded/manifest.json] --out build/pointer_stage
 """
 from __future__ import annotations
 
@@ -70,6 +71,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--lift", required=True, help="lift output for the controls")
     ap.add_argument("--programs", help="lift output for the injected programs")
+    ap.add_argument("--hard-negatives", metavar="MANIFEST",
+                    help="hard-negative probe set (prereg amendment 2026-12-19, second): manifest.json; "
+                         "its lift.jsonl is read from the same directory")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     out = Path(a.out)
@@ -97,10 +101,24 @@ def main(argv=None):
             if r["status"] != "wrappable":
                 continue
             jobs.append(stage_one(out, "injected/" + r["key"], ROOT / r["program"], r, {"role": None}))
+    if a.hard_negatives:
+        import hashlib
+        man = Path(a.hard_negatives)
+        progs = {p["id"].split("HX-", 1)[1]: p for p in json.loads(man.read_text())["programs"]}
+        for r in map(json.loads, open(man.parent / "lift.jsonl")):
+            p = progs[r["key"]]
+            if hashlib.sha256((ROOT / p["path"]).read_bytes()).hexdigest() != p["sha256"]:
+                raise SystemExit(f"{p['id']}: file does not match the frozen manifest hash")
+            if r["status"] != "wrappable":
+                skipped.append({"id": p["id"], "lift": r["status"], "reason": r.get("reason")})
+                continue
+            jobs.append(stage_one(out, p["id"], ROOT / p["path"], r,
+                                  {"role": None, "expected": p["expected"], "mechanism": p["mechanism"],
+                                   "variant": p["variant"]}))
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     (out / "jobs.json").write_text(json.dumps({"staged_from": sha, "jobs": jobs, "not_staged": skipped}, indent=1))
     print(f"staged {len(jobs)} jobs ({sum(j['role'] is not None for j in jobs)} controls); "
-          f"{len(skipped)} controls not wrappable; page 0 needed by {sum(j['needs_page0'] for j in jobs)}")
+          f"{len(skipped)} not wrappable; page 0 needed by {sum(j['needs_page0'] for j in jobs)}")
 
 
 if __name__ == "__main__":
