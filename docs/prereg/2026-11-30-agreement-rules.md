@@ -475,7 +475,7 @@ What was seen before writing this: the round 1 PHT coverage table (Revizor model
 
 **Status: draft by the agent, waiting for the owner's approval. No template run on a new body happens until this line reads "Approved".** Tickets: "Body-in-template rule" (`.scratch/label-verification-replan/issues/58-transplant-pilot-and-window-rule.md`, decisions 1–15), "Sure-gadget set pre-registration" (59). Owner's goal (map Notes, 2026-12-20): gadgets we can be sure are speculative-execution attacks, inside a common template if needed.
 
-What was seen before writing this: round 4 to 6 PHT results and their post hoc re-scores; the hard-negative probe set's Spectector verdicts and detector scores; the 50 round-6 disagreements read by hand (ticket 56); the old Revizor adapter's failure on the i5 (amendment 2026-12-05, second); one Revizor program's text, to list its instrumentation. No body has been lifted from a Revizor core, no benign body compiled, and nothing generated for this set.
+What was seen before writing this: round 4 to 6 PHT results and their post hoc re-scores; the hard-negative probe set's Spectector verdicts and detector scores; the 50 round-6 disagreements read by hand (ticket 56); the old Revizor adapter's failure on the i5 (amendment 2026-12-05, second); one Revizor program's text, to list its instrumentation; the emulator-only lift (no hardware) of the 88 groups' `original` programs under both strip policies, which fixed item 5's policy and its broken-input rule. No core has been run in the template on hardware, no benign body compiled, and nothing generated for this set.
 
 1. **Template leak (tier A).** A body is a template leak when all of these hold:
    - Inside its class's gadget template, the harness recovers the planted secret on the speculative test in **10 of 10** replays, and the architectural test recovers it in none.
@@ -484,7 +484,7 @@ What was seen before writing this: round 4 to 6 PHT results and their post hoc r
    - The broken check (`oracle/archleak/tainted.py`) says not broken.
 
    Any split is flaky. A template leak stands alone (§2 item 3); a Spectector safe on it is logged as a Spectector miss. This changes the glossary's "mechanism named" (done 2026-12-20): inside a template that defines the secret, it is a leak.
-2. **PHT gadget template `pht_v1`.** It is frozen by `oracle/templates/pht/template.json` (sha256 `c5410badd13ff9baa52a42d3cc0f79336c7f183086769a559a7a03cd280da618`), which lists the sha256 of these files:
+2. **PHT gadget template `pht_v1`.** It is frozen by `oracle/templates/pht/template.json` (sha256 `dee46bf695f1c17a349674d0b5f1372ccb98b6e2bf643229d7a755fff63e38be`), which lists the sha256 of these files:
    - the renderer (`render_spec_gate_tainted`, attacker `%r15`);
    - the planted-pointer driver, launcher, lift, report and stage;
    - the core files from `harness/poc`;
@@ -493,7 +493,7 @@ What was seen before writing this: round 4 to 6 PHT results and their post hoc r
 
    Kocher-style gadgets are bound by renaming `array1`→`arr`, `array1_size`→`sz`, `array2`→`tbl`. The contract V1 driver is a cross-check only.
 3. **Controls in every boot that labels anything:**
-   - **Null-body controls:** `null_empty.s` and `null_nop.s` (the template with an empty body and with `nop`). They run with the parameters of `pointer/pos_load_byte8` (same alphabet and probe lines), because the lift would abstain on them. Both must recover in 0 of 10.
+   - **Null-body controls:** `null_empty.{c,s}` and `null_nop.{c,s}` (the template with an empty body and with `nop`, compiled as in `template.json`). They run with the parameters of `pointer/pos_load_byte8` (same alphabet and probe lines), because the lift would abstain on them. Both must recover in 0 of 10.
    - **Positive controls:** `pointer/pos_load_byte8` and `pos_load_chase` at the start and end of the boot.
 
    If any control fails, the boot labels nothing.
@@ -504,8 +504,9 @@ What was seen before writing this: round 4 to 6 PHT results and their post hoc r
    A body that breaks a rule is "not wrappable" with the rule named.
 5. **Lift.** It is automatic, with no hand edits. Per source it is versioned code committed before the run that uses it.
    - **Revizor programs and cores** (ticket 60):
-     - drop exactly the lines Revizor marks `# instrumentation` (the sandbox masks `and <reg>, <mask>` and the flag/division guards it inserts) and the `.macro.measurement_*` markers;
-     - Intel → AT&T through `oracle/revizor_asm.load_program` (identical machine code);
+     - drop only Revizor's sandbox masks (`and r64, 0b1111111111111` and `and r64, 0b1111111111000`, tagged `# instrumentation`) and the `.macro.measurement_*` markers; the fault guards Revizor inserts (flag writes, `and dx, 0b11` before a divide, `or word ptr [r14+R], …`) are kept, because without them the body faults on the architectural path. On the 88 groups, this "masks" policy lifted 8 against 5 for dropping every tagged line (checked on 2026-12-20 before this item was fixed);
+     - Intel → AT&T through `oracle.translate.asm.intel_to_att`, compiled inside the template with the template's clang;
+     - training inputs whose architectural run depends on the planted value are dropped from `train_xs` (they would leak without speculation); a lift with no clean training input abstains;
      - Revizor's `r14` sandbox base and its input registers are bound to the template's world and attacker index by a rule fixed in the lift's code;
      - the attack input is found by emulation, as in `oracle/harness/pointer/lift.py`.
 

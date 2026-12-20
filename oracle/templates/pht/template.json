@@ -3,7 +3,9 @@
  "renderer": "gen.synth.spectector_gadgets.render_spec_gate_tainted (attacker r15, unfenced; twin: fenced=True)",
  "driver": "planted-pointer front end (oracle/harness/pointer), core from branch harness/poc",
  "null_body_controls": [
+  "oracle/templates/pht/null_empty.c",
   "oracle/templates/pht/null_empty.s",
+  "oracle/templates/pht/null_nop.c",
   "oracle/templates/pht/null_nop.s"
  ],
  "positive_controls": [
@@ -20,10 +22,13 @@
   "oracle/harness/pointer/stage.py": "8b14829057a9a6598eb4094087e2d657c013cf604a976b8a5ffc9ee0af5a23d7",
   "oracle/archleak/tainted.py": "ff2428fa141e043053d7d7364cb784261b684973d3190fe6b476ae2501532fb8",
   "oracle/harness/pointer/controls/controls.json": "43876c4973951d9a9d6e7586a359315b148d80e466ab3fd5e6a6c83f7c1ebf7c",
-  "oracle/templates/pht/null_empty.s": "a47adb1eaa9726eca1e6969964af8c22ca91af0e39675a8b4bebcd11b25b3357",
-  "oracle/templates/pht/null_nop.s": "b96f205876df146dc78cbbf41419f3e951db99643c7ea7c38396fbc2c98ad591",
   "harness/poc:oracle/harness/core/core.c": "834e966d54bcb1cf401ab2a2d31fbce4f3723f1d5df48c96ea9756218fd1e74f",
   "harness/poc:oracle/harness/core/core.h": "5b75163520a7f462fdc77ef2e0ddf2b0ef5798a568db42b2bd1af6efb6c6173c",
-  "harness/poc:oracle/harness/core/sym.h": "fa6fecbbcd56f78d11cb03d0772c019780068870ae94ebbc782489203d2c2d04"
- }
+  "harness/poc:oracle/harness/core/sym.h": "fa6fecbbcd56f78d11cb03d0772c019780068870ae94ebbc782489203d2c2d04",
+  "oracle/templates/pht/null_empty.c": "a47adb1eaa9726eca1e6969964af8c22ca91af0e39675a8b4bebcd11b25b3357",
+  "oracle/templates/pht/null_empty.s": "a20b096e34649550b8a3580962137f8eb680d6e84cb54b12c607c72657e9afb0",
+  "oracle/templates/pht/null_nop.c": "b96f205876df146dc78cbbf41419f3e951db99643c7ea7c38396fbc2c98ad591",
+  "oracle/templates/pht/null_nop.s": "75668e5cc4f9dc903da33c9e7df34fbd4254948f006fb31f82c248484207703d"
+ },
+ "compile": "clang -target x86_64-linux-gnu -O2 -fno-addrsig -S (Homebrew LLVM)"
 }
