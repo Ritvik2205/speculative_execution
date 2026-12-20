@@ -443,9 +443,9 @@ What was seen before writing this: the 9 drafted bodies (commit `22eed9edb`) wit
 
 Reason: the frozen PHT set's verified safe programs are all fence twins, so it tests only whether `lfence` works, which a one-line rule solves ("Existing detectors on verified vs assumed labels"). Hard negatives make verified safe depend on a non-fence mechanism and give the first non-fence contrasts the detectors can be scored on.
 
-### 2026-12-20 (DRAFT, not approved): Revizor minimiser turns hardware violations into cores (Path B step 1)
+### 2026-12-20: Revizor minimiser turns hardware violations into cores (Path B step 1)
 
-**Status: draft by the agent, waiting for the owner's approval. Nothing below runs until this line reads "Approved".** Ticket "Minimise the V1 hardware violations into cores" (`.scratch/label-verification-replan/issues/54-minimise-v1-violations-into-cores.md`); plan of record 2026-12-18, Path B step 1.
+**Approved by the owner 2026-12-20** (drafted by the agent the same day). Ticket "Minimise the V1 hardware violations into cores" (`.scratch/label-verification-replan/issues/54-minimise-v1-violations-into-cores.md`); plan of record 2026-12-18, Path B step 1.
 
 What was seen before writing this: the round 1 PHT coverage table (Revizor model leak at 10 replays on 285 of 661 V1 programs), the count of violation groups behind them (88, by the pair `base` field), the earlier stock-minimiser failure (169 of 173 V1 groups stopped at "[PASS 1] Could not reproduce", because `rvzr minimize` regenerates inputs; `oracle/revizor/scripts/rvzr_minimize_recorded.py` docstring), and the 113 symbolic-oracle cores grouped in `docs/ROOT_CAUSE_GROUPING_2026-11-12.md`. No minimiser output on the recorded-input wrapper, and nothing from the class top-up (ticket 13), which is still running.
 
