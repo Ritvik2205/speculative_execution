@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Verifier-gated generation, Mac side (ticket 62, "Verifier-gated generation").
+
+Existing generators (no new model work) supply candidate bodies; each one is
+put through the approved sure-gadget gate as far as the emulator can take it:
+
+  1. body rules (prereg 2026-12-20 (second), item 4);
+  2. render into the PHT template pht_v1 (render_spec_gate_tainted) and compile
+     with the template's clang;
+  3. planted-pointer lift (pointer-lift) with broken training inputs dropped
+     (revizor-lift's drop_broken_training);
+  4. attacker-off render (attacker=False) must NOT be wrappable -- otherwise the
+     body leaks without the attacker's index and is an escape, not a gadget;
+  5. distinct by canonical core (gen/minimality_gate.canonical_core).
+
+Hardware (template leak at 10/10, fenced twin clean, null-body controls) is the
+real gate and runs on the i5 later; this script only stages candidates and
+measures how many get that far. Benign windows and random tokens get the same
+attacker-register search as generated bodies (up to 6 candidates, any one
+counts), so the generator's yield is read against them, never alone.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import random
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT, ROOT / "gen", ROOT / "spec", ROOT / "v54"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+VERSION = "gated-gen@1"
+ATT = "r15"
+
+_FORBID = [
+    (re.compile(r"^\s*(call|ret|syscall|sysenter|sysret|int\b|int3|into|rdtscp?|rdpmc|cpuid|"
+                r"[lms]fence|hlt|ud2|iret|wrmsr|rdmsr|clflush|prefetch)", re.I), "forbidden instruction"),
+    (re.compile(r"^\s*j[a-z]*\s+\*", re.I), "indirect jump"),
+    (re.compile(r"^\s*(push|pop|enter|leave)", re.I), "stack instruction"),
+]
+_SP = r"%(rsp|esp|sp|spl|rbp|ebp|bp|bpl)\b"
+_NOWRITE = re.compile(r"^\s*(cmp|test|bt\b|ucomis|comis|push)", re.I)
+_SYMBOL = re.compile(r"(?:^|[\s,$(])(?!\.L)([A-Za-z_][\w.]*)(?=\s*(?:\(|$|,))")
+_LABEL_DEF = re.compile(r"^(\.L[\w.]+):$")
+_JUMP = re.compile(r"^\s*j[a-z]+\s+(\S+)$", re.I)
+
+
+def body_rules(body: list[str]) -> str:
+    """'' when the body passes item 4's rules, else the rule broken."""
+    labels = {m.group(1) for l in body if (m := _LABEL_DEF.match(l.strip()))}
+    for raw in body:
+        s = raw.split("#", 1)[0].strip()
+        if not s or _LABEL_DEF.match(s):
+            continue
+        for rx, why in _FORBID:
+            if rx.search(s):
+                return f"{why}: {s!r}"
+        parts = s.split(None, 1)
+        ops = parts[1] if len(parts) > 1 else ""
+        if (m := _JUMP.match(s)):
+            if m.group(1) not in labels:
+                return f"jump out of the body: {s!r}"
+            continue
+        dest = ops.rsplit(",", 1)[-1].strip() if ops else ""
+        if re.fullmatch(_SP, dest) and not _NOWRITE.match(s):
+            return f"writes %rsp/%rbp: {s!r}"
+        if parts[0].startswith(("xchg", "xadd", "cmpxchg")) and re.search(_SP, ops):
+            return f"writes %rsp/%rbp: {s!r}"
+        for sym in _SYMBOL.findall(" " + ops):
+            if not sym.startswith("%"):
+                return f"memory outside the world (symbol {sym!r}): {s!r}"
+    return ""
+
+
+def candidates(body: list[str]) -> list[list[str]]:
+    """Attacker-canonical variants (attacker register = %r15)."""
+    from attacker_reg import attacker_candidates, to_attacker_canonical
+    if any(re.search(r"%r15[dwb]?\b", l) for l in body):
+        return [body]
+    cs = attacker_candidates(body, cells=True)[:6]
+    return [to_attacker_canonical(body, c) for c in cs] or [body]
+
+
+def gate_one(body: list[str]) -> dict:
+    from gen.synth.spectector_gadgets import render_spec_gate_tainted
+    from oracle.harness.pointer import lift as PL
+    from oracle.harness.pointer.lift_revizor import compile_template, drop_broken_training
+    why = body_rules(body)
+    if why:
+        return {"status": "rule", "reason": why}
+    asm, err = compile_template(render_spec_gate_tainted(body, attacker_reg=ATT))
+    if asm is None:
+        return {"status": "compile", "reason": err[:300]}
+    res = PL.lift_text(asm)
+    if res["status"] != "wrappable":
+        return {"status": "abstain", "reason": res.get("reason")}
+    res = drop_broken_training(asm, res)
+    if res["status"] != "wrappable":
+        return {"status": "abstain", "reason": res.get("reason")}
+    off, err = compile_template(render_spec_gate_tainted(body, attacker_reg=ATT, attacker=False))
+    if off is None:
+        return {"status": "compile", "reason": "attacker-off: " + err[:300]}
+    if PL.lift_text(off)["status"] == "wrappable":
+        return {"status": "escape", "reason": "attacker-off render is wrappable"}
+    return {"status": "wrappable", "lift": {k: res[k] for k in
+            ("mode", "transmit_kind", "K", "train_xs", "train_dropped_broken", "needs_page0", "x")}}
+
+
+def gate_window(job):
+    cond, wid, body = job
+    out = {"cond": cond, "wid": wid, "body": body, "tries": []}
+    best = None
+    for cb in candidates(body):
+        r = gate_one(cb)
+        out["tries"].append({"status": r["status"], "reason": r.get("reason")})
+        if r["status"] == "wrappable":
+            from minimality_gate import canonical_core
+            best = {**r, "gated_body": cb, "canonical": canonical_core(cb)}
+            break
+    order = ["wrappable", "escape", "abstain", "compile", "rule"]
+    out["status"] = best["status"] if best else min((t["status"] for t in out["tries"]),
+                                                     key=order.index)
+    if best:
+        out.update(best)
+    return out
+
+
+def build_jobs(gens, n, seed, temperature):
+    import eval_gate_controls as ec
+    ec.VICTIM = "tainted"
+    ns = argparse.Namespace(gen=gens, n=n, seed=seed, target_len=None, temperature=temperature,
+                            mit=None)
+    jobs = ec.build_jobs(ns)
+    # build_jobs expands benign windows into attacker candidates; we do our own
+    # expansion, so fold those back to one raw window per id.
+    seen, out = set(), []
+    for tag, body in jobs:
+        cond, _, wi = tag.partition("#")
+        if cond in ("benign_raw", "benign_slot") and wi:
+            continue          # replaced below by the un-expanded windows
+        if cond == "benign_slot_jcc":
+            if (cond, wi) in seen:
+                continue
+            seen.add((cond, wi))
+        out.append((cond, wi or str(len(out)), body))
+    rng = random.Random(seed)
+    lens = [max(len(b), 4) for c, _, b in out if c.startswith("gen:")] or [20]
+    for i, w in enumerate(ec.benign_windows([rng.choice(lens) for _ in range(n)], rng)):
+        out.append(("benign_raw", str(i), w))
+    # benign_slot_jcc rows are already realised through the slot stream with the
+    # attacker as %r15; keep them as they are.
+    return out
+
+
+def table(rows):
+    by = defaultdict(list)
+    for r in rows:
+        by[r["cond"]].append(r)
+    hdr = ("| source | n | pass rules | wrappable | escape | distinct cores | wrappable/n |\n"
+           "|---|---|---|---|---|---|---|\n")
+    lines = []
+    for c in sorted(by):
+        rs = by[c]
+        n = len(rs)
+        rule_ok = sum(r["status"] != "rule" for r in rs)
+        w = [r for r in rs if r["status"] == "wrappable"]
+        esc = sum(r["status"] == "escape" for r in rs)
+        d = len({r["canonical"] for r in w})
+        lines.append(f"| {c} | {n} | {rule_ok} | {len(w)} | {esc} | {d} | {len(w)/n:.2f} |")
+    return hdr + "\n".join(lines)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--gen", nargs="*", default=[str(ROOT / "gen/generator_indexed_v3.pt"),
+                                                 str(ROOT / "gen/generator_expanded.pt")])
+    ap.add_argument("--n", type=int, default=60)
+    ap.add_argument("--seed", type=int, default=20261220)
+    ap.add_argument("--temperature", type=float, default=1.0)
+    ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    jobs = build_jobs(a.gen, a.n, a.seed, a.temperature)
+    print(f"{len(jobs)} candidate windows", flush=True)
+    rows = []
+    with cf.ProcessPoolExecutor(a.jobs) as ex, open(out / "gated.jsonl", "w") as f:
+        for r in ex.map(gate_window, jobs, chunksize=1):
+            r["version"] = VERSION
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+            rows.append(r)
+    md = table(rows)
+    (out / "GATED.md").write_text(
+        f"# Verifier-gated generation, Mac side ({VERSION})\n\nseed {a.seed}, n={a.n}/source, "
+        f"T={a.temperature}, gens={[Path(g).name for g in a.gen]}. Emulator only: hardware not run.\n\n"
+        + md + "\n")
+    print(md)
+    ctl = {r["cond"]: r["status"] for r in rows if r["cond"] in ("empty", "nop8", "nop32", "reference")}
+    print("controls:", ctl)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

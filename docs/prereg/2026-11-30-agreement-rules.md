@@ -471,9 +471,9 @@ What was seen before writing this: the round 1 PHT coverage table (Revizor model
 8. **Not decided here.** Second voters on the cores (Path B step 2) need their own amendment before any verdict (ticket "Second voters on minimised cores"). No core is a label until then; this step only produces candidates with one voter (Revizor), i.e. tier C.
 9. **Order and cost.** After the store-bypass harness (ticket "i5 order after the class top-up"). The cost per minimisation is unmeasured. A 5-group pilot runs first, timed and reported, and the full run waits for the owner after the pilot.
 
-### 2026-12-20 (second, DRAFT, not approved): the sure-gadget set
+### 2026-12-20 (second): the sure-gadget set
 
-**Status: draft by the agent, waiting for the owner's approval. No template run on a new body happens until this line reads "Approved".** Tickets: "Body-in-template rule" (`.scratch/label-verification-replan/issues/58-transplant-pilot-and-window-rule.md`, decisions 1–15), "Sure-gadget set pre-registration" (59). Owner's goal (map Notes, 2026-12-20): gadgets we can be sure are speculative-execution attacks, inside a common template if needed.
+**Status: Approved by the owner, 2026-12-20 (after the emulator-only lift of the 88 groups; item 5 as revised that day).** Tickets: "Body-in-template rule" (`.scratch/label-verification-replan/issues/58-transplant-pilot-and-window-rule.md`, decisions 1–15), "Sure-gadget set pre-registration" (59). Owner's goal (map Notes, 2026-12-20): gadgets we can be sure are speculative-execution attacks, inside a common template if needed.
 
 What was seen before writing this: round 4 to 6 PHT results and their post hoc re-scores; the hard-negative probe set's Spectector verdicts and detector scores; the 50 round-6 disagreements read by hand (ticket 56); the old Revizor adapter's failure on the i5 (amendment 2026-12-05, second); one Revizor program's text, to list its instrumentation; the emulator-only lift (no hardware) of the 88 groups' `original` programs under both strip policies, which fixed item 5's policy and its broken-input rule. No core has been run in the template on hardware, no benign body compiled, and nothing generated for this set.
 

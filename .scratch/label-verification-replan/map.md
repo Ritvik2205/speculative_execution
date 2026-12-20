@@ -79,6 +79,7 @@ A research plan (spec) the supervisor can approve. It states how labels are veri
 - [Detector evaluation protocol](issues/22-evaluation-protocol.md): pair accuracy, cluster bootstrap by root cause, mandatory trivial baselines, strata by provenance/class/safe-side kind, fixed panel, grouped splits with hash checks; "sure" = template leak (tier A) in one frozen gadget template per class; 308 injected sides are template leaks (15 cores).
 - [Hand-read round 6's 50 PHT disagreements](issues/56-hand-read-round6-disagreements.md): post hoc; 37 Spectector over-approximation (all 31 `shifted`: full window after an lfence-guarded jcc), 6 Revizor input misses, 2 contract differences (new: dead-edge speculation), 5 unclear; `shifted` pairs cannot be verified with today's voters, a hardware vote via the lift could.
 - [Body-in-template rule](issues/58-transplant-pilot-and-window-rule.md): one gadget template per class (PHT = planted-pointer world), null-body controls every boot, automatic lift (strips only Revizor instrumentation), body is the training unit, three kinds of safe body, all sources incl. generation once cores work, targets PHT ≥100 distinct leaking bodies/≥30 origins + ≥100 non-fence safe (≥50 benign), store bypass ≥30; tickets 59–63.
+- [Sure-gadget set pre-registration](issues/59-sure-gadget-prereg.md): approved 2026-12-20; template `pht_v1` frozen with null-body controls; lift strips only sandbox masks (fault guards kept) and drops broken training inputs; targets as in the Body-in-template rule.
 
 ## Not yet specified
 
