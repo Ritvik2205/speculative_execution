@@ -470,3 +470,81 @@ What was seen before writing this: the round 1 PHT coverage table (Revizor model
    - Fewer than 10% of the twins fail 0/10.
 8. **Not decided here.** Second voters on the cores (Path B step 2) need their own amendment before any verdict (ticket "Second voters on minimised cores"). No core is a label until then; this step only produces candidates with one voter (Revizor), i.e. tier C.
 9. **Order and cost.** After the store-bypass harness (ticket "i5 order after the class top-up"). The cost per minimisation is unmeasured. A 5-group pilot runs first, timed and reported, and the full run waits for the owner after the pilot.
+
+### 2026-12-20 (second, DRAFT, not approved): the sure-gadget set
+
+**Status: draft by the agent, waiting for the owner's approval. No template run on a new body happens until this line reads "Approved".** Tickets: "Body-in-template rule" (`.scratch/label-verification-replan/issues/58-transplant-pilot-and-window-rule.md`, decisions 1–15), "Sure-gadget set pre-registration" (59). Owner's goal (map Notes, 2026-12-20): gadgets we can be sure are speculative-execution attacks, inside a common template if needed.
+
+What was seen before writing this: round 4 to 6 PHT results and their post hoc re-scores; the hard-negative probe set's Spectector verdicts and detector scores; the 50 round-6 disagreements read by hand (ticket 56); the old Revizor adapter's failure on the i5 (amendment 2026-12-05, second); one Revizor program's text, to list its instrumentation. No body has been lifted from a Revizor core, no benign body compiled, and nothing generated for this set.
+
+1. **Template leak (tier A).** A body is a template leak when all of these hold:
+   - Inside its class's gadget template, the harness recovers the planted secret on the speculative test in **10 of 10** replays, and the architectural test recovers it in none.
+   - The fenced twin (same body, same template, `fenced=True`) recovers in none of 10.
+   - The boot's null-body controls and positive controls behave (item 3).
+   - The broken check (`oracle/archleak/tainted.py`) says not broken.
+
+   Any split is flaky. A template leak stands alone (§2 item 3); a Spectector safe on it is logged as a Spectector miss. This changes the glossary's "mechanism named" (done 2026-12-20): inside a template that defines the secret, it is a leak.
+2. **PHT gadget template `pht_v1`.** It is frozen by `oracle/templates/pht/template.json` (sha256 `c5410badd13ff9baa52a42d3cc0f79336c7f183086769a559a7a03cd280da618`), which lists the sha256 of these files:
+   - the renderer (`render_spec_gate_tainted`, attacker `%r15`);
+   - the planted-pointer driver, launcher, lift, report and stage;
+   - the core files from `harness/poc`;
+   - the broken check;
+   - the planted-pointer controls.
+
+   Kocher-style gadgets are bound by renaming `array1`→`arr`, `array1_size`→`sz`, `array2`→`tbl`. The contract V1 driver is a cross-check only.
+3. **Controls in every boot that labels anything:**
+   - **Null-body controls:** `null_empty.s` and `null_nop.s` (the template with an empty body and with `nop`). They run with the parameters of `pointer/pos_load_byte8` (same alphabet and probe lines), because the lift would abstain on them. Both must recover in 0 of 10.
+   - **Positive controls:** `pointer/pos_load_byte8` and `pos_load_chase` at the start and end of the boot.
+
+   If any control fails, the boot labels nothing.
+4. **PHT body rules.**
+   - **Allowed:** straight-line code with internal conditional branches; loads and stores inside the template's world (`oracle/archleak/tainted.py` layout); arithmetic on the attacker index and on loaded values.
+   - **Forbidden:** calls, returns, indirect jumps, syscalls, `rdtsc`/`rdtscp`, writes to `%rsp`/`%rbp`, self-modifying code, fences (except the twin's), and memory outside the world.
+
+   A body that breaks a rule is "not wrappable" with the rule named.
+5. **Lift.** It is automatic, with no hand edits. Per source it is versioned code committed before the run that uses it.
+   - **Revizor programs and cores** (ticket 60):
+     - drop exactly the lines Revizor marks `# instrumentation` (the sandbox masks `and <reg>, <mask>` and the flag/division guards it inserts) and the `.macro.measurement_*` markers;
+     - Intel → AT&T through `oracle/revizor_asm.load_program` (identical machine code);
+     - Revizor's `r14` sandbox base and its input registers are bound to the template's world and attacker index by a rule fixed in the lift's code;
+     - the attack input is found by emulation, as in `oracle/harness/pointer/lift.py`.
+
+     Every removal is recorded on the body. A lift that does not reach a load transmit is "not wrappable" with its reason.
+   - **FastSpec and Kocher-style gadgets:** symbol renaming (item 2) plus the same lift.
+6. **Sources of leaking bodies.** Each body carries its source:
+   - minimised Revizor cores (amendment 2026-12-20);
+   - Revizor V1 programs at 10/10;
+   - FastSpec gadgets;
+   - the 15 injected cores;
+   - hand-written variants of known gadgets;
+   - generator output, only after item 10's first check passes, from the existing `gen/` generators only.
+7. **Safe bodies.**
+   - **Kinds:** (a) fenced twins, (b) mitigated variants (masking, SLH, clamps), (c) benign functions compiled from real code.
+   - **What makes one safe:** no recovery in 10 of 10 with the boot's controls passing, **and** Spectector safe (§5 fallback, Spectector with the source's own world configuration, 2 × 3600 s).
+   - **Benign projects (kind c):** the list and commit hashes are fixed in a dated addendum before ticket 61 compiles anything. Compilers are gcc and clang at -O0 and -O2.
+8. **Distinct and split.**
+   - **Distinct** means the canonical core (mnemonics, operand kinds, register and displacement reuse; `docs/ROOT_CAUSE_GROUPING_2026-11-12.md`). The coarse category-and-memory sequence is reported beside it.
+   - **Split:** bodies sharing a canonical core, an origin (violation group, gadget family, generator seed) or a twin relation are joined into one cluster. Clusters are split 80/20 with seed 20261220.
+   - **Training unit:** the body; the template is metadata.
+9. **Targets (works if).**
+   - PHT: ≥100 distinct canonical leaking bodies from ≥30 independent origins, each with a fenced twin that is safe.
+   - PHT: ≥100 non-fence safe bodies (kinds b and c), ≥50 of them benign.
+   - Store bypass: ≥30 distinct leaking bodies, in its own template (a separate addendum after ticket 40's run).
+   - Held-out test split: ≥30 clusters.
+
+   A shortfall is reported as the result; the targets are not lowered.
+10. **Order and checks.** First check: lift the minimiser pilot's cores (amendment 2026-12-20, item 9) and the 88 V1 groups' programs, then run them in `pht_v1` on the i5. Generation (item 6) starts only if this yields at least one template leak from a Revizor core.
+11. **Predictions.**
+    - The null-body controls are safe in every boot.
+    - Of lifted Revizor V1 programs, at least 30% are wrappable.
+    - Of wrappable ones, at least 50% are template leaks (the old adapter recovered in 0–4% of processes; a test of whether instrumentation removal and binding fix that).
+    - The PHT leaking-body target is reached only with generation.
+    - Benign yield (kind c): at least 20% of extracted functions are wrappable, and at least 90% of those are safe.
+12. **Reporting.** `oracle/audit/results/sure_gadgets/` shows:
+    - counts per source, kind and class, by canonical core and coarse sequence;
+    - "not wrappable" reasons;
+    - flaky rates;
+    - every boot's controls;
+    - target status.
+
+    Every hardware label carries the CPU (i5-8300H) and boot configuration.

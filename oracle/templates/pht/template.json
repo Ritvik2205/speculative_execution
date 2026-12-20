@@ -1,0 +1,29 @@
+{
+ "template": "pht_v1",
+ "renderer": "gen.synth.spectector_gadgets.render_spec_gate_tainted (attacker r15, unfenced; twin: fenced=True)",
+ "driver": "planted-pointer front end (oracle/harness/pointer), core from branch harness/poc",
+ "null_body_controls": [
+  "oracle/templates/pht/null_empty.s",
+  "oracle/templates/pht/null_nop.s"
+ ],
+ "positive_controls": [
+  "pointer/pos_load_byte8",
+  "pointer/pos_load_chase",
+  "pointer/pos_store_chase"
+ ],
+ "files_sha256": {
+  "gen/synth/spectector_gadgets.py": "6f075d67da9f02967ed31a0e8b9691a22fbc1368a7b1f740701411059ed4d651",
+  "oracle/harness/pointer/pointer.c": "95b7dedc671497b6348ab8a1793a56a6cbeb8c2989591c06a2fbbc6d71863e1e",
+  "oracle/harness/pointer/run_pointer.sh": "b9d64f8748fa66e6ba8b91e980299cc65cdcf11f74887cef6403924b35e7449a",
+  "oracle/harness/pointer/lift.py": "d696c3f86b479973a0336fe7a1c16315acb1a0f71c6732fcecb4ae9bd23dabdf",
+  "oracle/harness/pointer/report.py": "bea342010b6c658ae1718afca2ef1870b429a8db841d3b11f98d517890780353",
+  "oracle/harness/pointer/stage.py": "8b14829057a9a6598eb4094087e2d657c013cf604a976b8a5ffc9ee0af5a23d7",
+  "oracle/archleak/tainted.py": "ff2428fa141e043053d7d7364cb784261b684973d3190fe6b476ae2501532fb8",
+  "oracle/harness/pointer/controls/controls.json": "43876c4973951d9a9d6e7586a359315b148d80e466ab3fd5e6a6c83f7c1ebf7c",
+  "oracle/templates/pht/null_empty.s": "a47adb1eaa9726eca1e6969964af8c22ca91af0e39675a8b4bebcd11b25b3357",
+  "oracle/templates/pht/null_nop.s": "b96f205876df146dc78cbbf41419f3e951db99643c7ea7c38396fbc2c98ad591",
+  "harness/poc:oracle/harness/core/core.c": "834e966d54bcb1cf401ab2a2d31fbce4f3723f1d5df48c96ea9756218fd1e74f",
+  "harness/poc:oracle/harness/core/core.h": "5b75163520a7f462fdc77ef2e0ddf2b0ef5798a568db42b2bd1af6efb6c6173c",
+  "harness/poc:oracle/harness/core/sym.h": "fa6fecbbcd56f78d11cb03d0772c019780068870ae94ebbc782489203d2c2d04"
+ }
+}
