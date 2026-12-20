@@ -442,3 +442,31 @@ What was seen before writing this: the 9 drafted bodies (commit `22eed9edb`) wit
 10. **Reporting.** `oracle/audit/results/hard_negatives/`: verdict matrix, buckets per mechanism and variant, verified pairs, detector table, and the item 7 flags. Reported beside the frozen PHT set (`oracle/audit/frozen/pht_r6/`), never merged into it.
 
 Reason: the frozen PHT set's verified safe programs are all fence twins, so it tests only whether `lfence` works, which a one-line rule solves ("Existing detectors on verified vs assumed labels"). Hard negatives make verified safe depend on a non-fence mechanism and give the first non-fence contrasts the detectors can be scored on.
+
+### 2026-12-20 (DRAFT, not approved): Revizor minimiser turns hardware violations into cores (Path B step 1)
+
+**Status: draft by the agent, waiting for the owner's approval. Nothing below runs until this line reads "Approved".** Ticket "Minimise the V1 hardware violations into cores" (`.scratch/label-verification-replan/issues/54-minimise-v1-violations-into-cores.md`); plan of record 2026-12-18, Path B step 1.
+
+What was seen before writing this: the round 1 PHT coverage table (Revizor model leak at 10 replays on 285 of 661 V1 programs), the count of violation groups behind them (88, by the pair `base` field), the earlier stock-minimiser failure (169 of 173 V1 groups stopped at "[PASS 1] Could not reproduce", because `rvzr minimize` regenerates inputs; `oracle/revizor/scripts/rvzr_minimize_recorded.py` docstring), and the 113 symbolic-oracle cores grouped in `docs/ROOT_CAUSE_GROUPING_2026-11-12.md`. No minimiser output on the recorded-input wrapper, and nothing from the class top-up (ticket 13), which is still running.
+
+1. **Population.**
+   - **V1:** the 88 violation groups that hold at least one program Revizor calls model leak at 10 replays (round 1). One program per group is minimised: the group's original if it is among the 285, otherwise the lowest-numbered leaking variant. The choice is made by script before any run.
+   - **L1TF and stale-data assist forwarding:** the violation groups from the class top-up whose sampled program is model leak at 10 replays (amendment 2026-12-17, third), with the same one-per-group choice. The counts are fixed by the top-up result, which is recorded before this runs.
+2. **Procedure (i5, same image as the top-up).** `rvzr_minimize_recorded.py` with the violation's recorded inputs and the stock instruction pass and fence pass. Nothing else in `rvzr minimize` is changed. Config and executor build as recorded for the violation, boot configuration recorded (amendment 2026-12-08, third, item 2; map Notes).
+3. **Core and twin.**
+   - **Core:** the minimised program, replayed 10 times on its recorded inputs. It is kept only if it is model leak at 10 of 10. Any split is flaky.
+   - **Fenced twin:** the core with `lfence` at every point the fence pass marks as needed. It is kept only if it is safe at 0 of 10.
+   - A group whose minimisation fails to reproduce, whose core is flaky, or whose twin is not clean 0/10 is reported by failure mode and yields no core.
+4. **Distinct cores.** Counted at two levels, both computed automatically: (a) the canonical core (mnemonics, operand kinds, register and displacement reuse pattern; `docs/ROOT_CAUSE_GROUPING_2026-11-12.md`); (b) the category-and-memory sequence (coarse). (a) is the primary count; (b) is reported beside it so that register-renamed copies cannot inflate it.
+5. **Region.** For each core, the region the fence pass localises is recorded as on a conditional branch (named PHT) or elsewhere. Cores in the V1 config whose region is not on a conditional branch are reported under unknown mechanism, not PHT.
+6. **Thresholds (works if; judgement thresholds from the strategy review).**
+   - At least **50** distinct canonical V1 cores with a clean twin.
+   - At least **20** distinct canonical L1TF cores with a clean twin.
+   - Stale-data assist forwarding is reported without a threshold.
+   - Below a threshold, Path B step 2 still runs on what exists, and the shortfall is reported as the result.
+7. **Predictions.**
+   - With recorded inputs, at least 80% of the 88 V1 groups get past pass 1.
+   - At least 70% of the V1 cores put the region on a conditional branch.
+   - Fewer than 10% of the twins fail 0/10.
+8. **Not decided here.** Second voters on the cores (Path B step 2) need their own amendment before any verdict (ticket "Second voters on minimised cores"). No core is a label until then; this step only produces candidates with one voter (Revizor), i.e. tier C.
+9. **Order and cost.** After the store-bypass harness (ticket "i5 order after the class top-up"). The cost per minimisation is unmeasured. A 5-group pilot runs first, timed and reported, and the full run waits for the owner after the pilot.

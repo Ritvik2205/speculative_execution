@@ -1,0 +1,13 @@
+# Minimise the V1 hardware violations into cores
+
+Type: task
+Status: open
+Blocked by: 13, 40
+Label: wayfinder:task
+Map: ../map.md
+
+## Question
+
+How many distinct hardware-confirmed cores do the 285 V1 programs vulnerable at 10/10 (and the L1TF and stale-data assist forwarding violations from the class top-up) reduce to under Revizor's own minimiser (ASPLOS 2022 §5.7; recorded inputs via `oracle/revizor/scripts/rvzr_minimize_recorded.py`; instruction and fence passes), and does each core have a fenced twin that replays clean 10/10? Report distinct essential cores per class and how many put the unfenced region on a conditional branch (PHT named) vs elsewhere. Pre-register thresholds before running (proposal: at least ~50 distinct V1 cores, ~20 L1TF cores). i5 time: after the class top-up (ticket 13) and the V4-4 harness run (ticket 40). Plan of record 2026-12-18, Path B step 1; steps 2–3 (second voters on cores, transplant into real compiled code) stay in fog until this answers.
+
+**2026-12-20 (agent).** Pre-registration drafted: `docs/prereg/2026-11-30-agreement-rules.md`, "2026-12-20 (DRAFT, not approved)". V1 population is 88 violation groups behind the 285 programs at 10/10; one program per group; 5-group timed pilot first. Waiting on owner approval. Runs second in the i5 order (ticket 55).
