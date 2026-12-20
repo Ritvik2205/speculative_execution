@@ -94,3 +94,22 @@ _Avoid_: failed control (ambiguous with an uncovered one)
 
 **Uncovered control**
 A control no pair of verifiers could judge: it ends single-verifier, abstained, unrunnable, flaky or broken. Reported as coverage, never as an error.
+
+**Assumed label**
+A label that no verifier has judged for its own mechanism: it comes from the template, the dataset or the tool that produced the sample. It has no tier, and numbers measured against it are reported as assumed-label results.
+_Avoid_: ground truth, label (unqualified)
+
+**Verifier-made label**
+A label produced by a verifier that also votes on it, such as Spectector labelling generated pairs. Under the sceptical score its maker is left out of the quorum, so it is never a verified label on its own.
+_Avoid_: verified (for these)
+
+**Sceptical score**
+Scoring the agreement rule with each sample's label source left out of the quorum. The verified set quoted as the headline is the one that survives it.
+
+**Probe set**
+A small set built or drawn after the audit to test one question, such as hard negatives or a sample of a released dataset. It is reported beside the verified set and never merged into it or into training.
+_Avoid_: controls (controls are frozen before the audit)
+
+**Fence contrast**
+A pair whose safe side is its leak side with a fence added. It shows whether a detector notices the fence, not whether it recognises a leak.
+_Avoid_: hard negative (that is a non-fence safe side)
