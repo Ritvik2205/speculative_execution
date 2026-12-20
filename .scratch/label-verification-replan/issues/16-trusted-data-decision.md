@@ -61,3 +61,5 @@ Trusted data, decided by the owner 2026-12-20 (two grilling rounds above, items 
 - **Non-PHT classes.** Rows are filled in by these rules when ticket 13 finishes.
 
 read_by: agent (Claude) wrote it; the owner decided every item.
+
+**Revision (owner, 2026-12-20, from "Detector evaluation protocol" round 3).** Item 4 is revised. A template leak (tier A) stands on the harness alone, so who made the label does not matter for the leak side. The **308 injected leak sides** with a planted-pointer harness leak (round 4, 5/5 under that front end's own amendment) are template leaks, i.e. sure gadgets. They come from only **15 injected cores**, a caveat stated on every count. Their safe sides stay tier C (harness safe only; Spectector is out of the quorum as the label source), so the injected pairs stay unverified. Existing harness runs are accepted under their own amendment's replay count; new template runs use 10.

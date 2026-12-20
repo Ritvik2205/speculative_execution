@@ -41,8 +41,15 @@ A sample that leaks even when speculation is not triggered (no mistraining, in-b
 The state of a sample whose evidence comes from a hardware run configured for one class, before anything has shown which mechanism actually leaked.
 
 **Mechanism named**
-The state of a sample whose model leak has been reproduced by a run built for one mechanism, which recovers a secret that we planted, and whose fenced variant does not leak. It is still a model leak, not a leak: nothing defines which secret the program is supposed to expose.
+The state of a sample whose model leak has been reproduced by a run built for one mechanism, which recovers a secret that we planted, and whose fenced variant does not leak. On its own it is still a model leak, because nothing defines which secret the program is supposed to expose. Inside a template that defines the secret, it is a leak (see template leak).
 _Avoid_: confirmed leak
+
+**Gadget template**
+The fixed code around a gadget that a class needs in order to run and be measured: it sets up the secret, the attacker input and the transmit table. There is one per mechanism class, frozen by hash. The gadget is the body; labels apply to body-in-template.
+_Avoid_: harness (the harness is the program that runs it), wrapper
+
+**Template leak**
+The harness recovers the template's planted secret from the body on the speculative test, on every replay, while the architectural test does not, the fenced twin in the same template does not leak, same-boot positive controls pass and the broken check passes. It is a leak (tier A) for body-in-template.
 
 **Flaky verdict**
 A verdict that differs between repeated runs of the same verifier on the same sample.
