@@ -2,7 +2,7 @@
 
 Type: task
 Status: open
-Blocked by: 54
+Blocked by: 54, 60
 Label: wayfinder:task
 Map: ../map.md
 
