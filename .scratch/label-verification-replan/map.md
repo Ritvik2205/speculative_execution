@@ -77,6 +77,7 @@ A research plan (spec) the supervisor can approve. It states how labels are veri
 - [i5 order after the class top-up](issues/55-i5-order-after-class-topup.md): store-bypass harness, then the minimiser, then the hard-negative and FastSpec harness runs; work that adds verified diversity goes first (owner, 2026-12-20, after an independent progress review).
 - [Which labelled data we trust](issues/16-trusted-data-decision.md): §5 fallback scored sceptically; headline = 152 hardware PHT pairs (verified model leak + verified safe); verifier-made pairs, disagreements, flaky, tier C and probe sets kept separate; corpus labels assumed; detection claims only on non-fence pairs; no window labels before the window rule; one-CPU scope.
 - [Detector evaluation protocol](issues/22-evaluation-protocol.md): pair accuracy, cluster bootstrap by root cause, mandatory trivial baselines, strata by provenance/class/safe-side kind, fixed panel, grouped splits with hash checks; "sure" = template leak (tier A) in one frozen gadget template per class; 308 injected sides are template leaks (15 cores).
+- [Hand-read round 6's 50 PHT disagreements](issues/56-hand-read-round6-disagreements.md): post hoc; 37 Spectector over-approximation (all 31 `shifted`: full window after an lfence-guarded jcc), 6 Revizor input misses, 2 contract differences (new: dead-edge speculation), 5 unclear; `shifted` pairs cannot be verified with today's voters, a hardware vote via the lift could.
 
 ## Not yet specified
 
