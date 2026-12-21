@@ -25,7 +25,7 @@ grep -q '^rvzr_executor ' /proc/modules || { echo "ABORT: rvzr_executor not load
 [ "$(cat /sys/devices/system/cpu/smt/control)" = on ] || { echo "ABORT: SMT is not on (the top-up ran SMT on)"; exit 1; }
 echo "executor .ko md5: $(md5sum "$KM/rvzr_executor.ko" | cut -d' ' -f1) (labels used 981bce4b...)"
 PY="$H/sca-fuzzer/venv/bin/python3"
-EXTRA=""; [ "${ALL:-0}" = 1 ] && EXTRA="--all"
+EXTRA=""; [ "${ALL:-0}" = 1 ] && EXTRA="--all"; [ "${REDO_TWINS:-0}" = 1 ] && EXTRA="--redo-twins"
 chown -R "$U": "$ROOT"
 tmux new-session -d -s minimiser \
   "systemd-inhibit --what=sleep:idle:handle-lid-switch --why='Revizor minimiser' \

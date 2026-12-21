@@ -32,6 +32,7 @@ import hw_label_variants as hv  # noqa: E402
 HOME = str(HERE.parent)        # the stage lives in the user's home; sudo/root has a different ~
 REPS = 10
 _INSTR = re.compile(r"^\s*[a-z]")
+_JUMP = re.compile(r"^\s*(j[a-z]*|loop[a-z]*)\s", re.I)   # Revizor's fence pass skips these too
 
 
 def resolve_src(src_dir: str) -> Path | None:
@@ -59,7 +60,7 @@ def make_twin(core: str) -> tuple[str, int]:
                 prev_fence = True
                 out.append(line)
                 continue
-            if not prev_fence:
+            if not prev_fence and not _JUMP.match(s):     # a fence between terminators breaks the BB
                 out.append("lfence")
                 added += 1
             prev_fence = False
@@ -69,10 +70,46 @@ def make_twin(core: str) -> tuple[str, int]:
 
 def replay(a, cfg: Path, asm: Path, inputs: list[str]) -> list[str]:
     res = []
-    for _ in range(REPS):
+    for i in range(REPS):
         rc, log = hv.run_one(a.rvzr, a.spec, cfg, asm, inputs, a.timeout)
-        res.append(hv.classify_run(rc, log))
+        v = hv.classify_run(rc, log)
+        if v == "error":
+            asm.with_suffix(f".replay{i}.log").write_text(log)
+        res.append(v)
     return res
+
+
+def status_of(c_runs, t_runs) -> str:
+    if "error" in c_runs + t_runs:
+        return "replay_error"
+    n_c, n_t = c_runs.count("violation"), t_runs.count("violation")
+    return "core_flaky" if n_c < REPS else "twin_not_clean" if n_t > 0 else "core"
+
+
+def redo_twins(a, root: Path) -> int:
+    """Rebuild the twins of finished rows whose twin replays all errored (twin-builder bug:
+    a fence between a jcc and the following jmp) and replay the twins only; cores are kept."""
+    res_path = root / "results.jsonl"
+    rows = [json.loads(l) for l in open(res_path)]
+    (root / "results_before_twin_fix.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    pop = {r["group"]: r for r in map(json.loads, open(root / "population.jsonl"))}
+    for r in rows:
+        if r.get("twin_runs") and set(r["twin_runs"]) == {"error"}:
+            wd = root / "work" / r["group"]
+            src = resolve_src(pop[r["group"]]["src_dir"])
+            inputs = sorted(glob.glob(str(src / "input_*.bin")))
+            twin_text, added = make_twin((wd / "core.asm").read_text())
+            twin = wd / "twin.asm"
+            twin.write_text(twin_text)
+            t1 = time.time()
+            t_runs = replay(a, wd / "config.yaml", twin, inputs)
+            r.update(twin_runs=t_runs, twin_text=twin_text, twin_fences_added=added,
+                     twin_redo_seconds=round(time.time() - t1, 1), twin_builder="v2",
+                     status=status_of(r["core_runs"], t_runs))
+            print(f"{r['group']}: twin redone -> {r['status']}", flush=True)
+    res_path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    print("=== twin redo finished ===", flush=True)
+    return 0
 
 
 def main(argv=None):
@@ -84,8 +121,11 @@ def main(argv=None):
     ap.add_argument("--spec", default=f"{HOME}/sca-fuzzer/base_x86.json")
     ap.add_argument("--timeout", type=int, default=900, help="per replay, seconds")
     ap.add_argument("--min-timeout", type=int, default=6 * 3600, help="per minimisation, seconds")
+    ap.add_argument("--redo-twins", action="store_true")
     a = ap.parse_args(argv)
     root = Path(a.root)
+    if a.redo_twins:
+        return redo_twins(a, root)
     res_path = root / "results.jsonl"
     done = {json.loads(l)["group"] for l in open(res_path)} if res_path.exists() else set()
     env = {k: hv._read(p) for k, p in (("smt", "/sys/devices/system/cpu/smt/control"),
@@ -136,14 +176,10 @@ def main(argv=None):
                 t1 = time.time()
                 c_runs = replay(a, cfg, core, inputs)
                 t_runs = replay(a, cfg, twin, inputs)
-                n_c, n_t = c_runs.count("violation"), t_runs.count("violation")
-                status = ("core_flaky" if n_c < REPS else
-                          "twin_not_clean" if n_t > 0 else "core")
-                if "error" in c_runs + t_runs:
-                    status = "replay_error"
+                status = status_of(c_runs, t_runs)
                 out.update(status=status, core_runs=c_runs, twin_runs=t_runs, twin_fences_added=added,
                            core_text=core.read_text(), twin_text=twin_text,
-                           replay_seconds=round(time.time() - t1, 1))
+                           replay_seconds=round(time.time() - t1, 1), twin_builder="v2")
         out["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
         with open(res_path, "a") as f:
             f.write(json.dumps(out) + "\n")
