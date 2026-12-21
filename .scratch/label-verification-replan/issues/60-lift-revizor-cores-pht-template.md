@@ -50,3 +50,13 @@ Next steps:
 - re-run the lift on minimised cores once the pilot returns them. Cores should lift better, because the minimiser removes the register setup the binding fails on (a guess, not yet tested).
 
 8/88 is far short of the sure-gadget target (≥100 bodies from ≥30 origins). Revizor lifts alone will not reach it. Generation gated by this verifier (ticket 62) carries the target.
+
+**2026-12-21 (agent): i5 test staged.**
+
+`oracle/harness/pointer/stage_template.py` stages each of the 8 lifted bodies in `pht_v1` as four jobs that share the body's lift parameters:
+- body;
+- fenced twin;
+- frozen `null_empty`;
+- frozen `null_nop`.
+
+The front end's 7 gate controls are also included. Every template file hash is checked against `template.json` before staging. The stage is on the i5 at `~/template_stage`, 39 jobs, run with `SEEDS=10`.

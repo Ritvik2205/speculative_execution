@@ -11,3 +11,14 @@ Map: ../map.md
 How many distinct hardware-confirmed cores do the 285 V1 programs vulnerable at 10/10 (and the L1TF and stale-data assist forwarding violations from the class top-up) reduce to under Revizor's own minimiser (ASPLOS 2022 §5.7; recorded inputs via `oracle/revizor/scripts/rvzr_minimize_recorded.py`; instruction and fence passes), and does each core have a fenced twin that replays clean 10/10? Report distinct essential cores per class and how many put the unfenced region on a conditional branch (PHT named) vs elsewhere. Pre-register thresholds before running (proposal: at least ~50 distinct V1 cores, ~20 L1TF cores). i5 time: after the class top-up (ticket 13) and the V4-4 harness run (ticket 40). Plan of record 2026-12-18, Path B step 1; steps 2–3 (second voters on cores, transplant into real compiled code) stay in fog until this answers.
 
 **2026-12-20 (agent).** Pre-registration drafted: `docs/prereg/2026-11-30-agreement-rules.md`, "2026-12-20 (DRAFT, not approved)". V1 population is 88 violation groups behind the 285 programs at 10/10; one program per group; 5-group timed pilot first. Waiting on owner approval. Runs second in the i5 order (ticket 55).
+
+**2026-12-21 (agent): pilot staged.**
+
+Population: `oracle/revizor/scripts/minimiser_population.py` writes `oracle/revizor/results/minimiser/population.jsonl`, 88 groups. None of the groups' `original` programs is among the 285 leaking programs (the top-up sampled pair sides only), so by the item 1 rule every group uses its first leaking variant in name order. The pilot is a seeded draw (seed 20261221) of 5 groups:
+- 260918-175232 (entry)
+- 260918-175814 (entry)
+- 260918-194540 (tail)
+- 260925-143458 (entry)
+- 260925-143643 (cf_fencepass)
+
+Runner: `oracle/revizor/scripts/minimise_run.py`, launched by `minimise_launch.sh` (tmux, SMT on as in the top-up). It uses the recorded inputs with the instruction pass and fence pass only. The core is replayed 10 times. The twin is the core with `lfence` before every measured instruction the fence pass left unfenced, also replayed 10 times. Each minimisation is timed. The stage is on the i5 at `~/minimiser_stage`.
