@@ -91,6 +91,8 @@ def gate_one(body: list[str]) -> dict:
     from gen.synth.spectector_gadgets import render_spec_gate_tainted
     from oracle.harness.pointer import lift as PL
     from oracle.harness.pointer.lift_revizor import compile_template, drop_broken_training
+    from oracle.harness.pointer import fast_trace
+    fast_trace.install()                     # identical traces, ~5x faster (fast_trace.selftest)
     why = body_rules(body)
     if why:
         return {"status": "rule", "reason": why}
@@ -108,8 +110,7 @@ def gate_one(body: list[str]) -> dict:
         return {"status": "compile", "reason": "attacker-off: " + err[:300]}
     if PL.lift_text(off)["status"] == "wrappable":
         return {"status": "escape", "reason": "attacker-off render is wrappable"}
-    return {"status": "wrappable", "lift": {k: res[k] for k in
-            ("mode", "transmit_kind", "K", "train_xs", "train_dropped_broken", "needs_page0", "x")}}
+    return {"status": "wrappable", "lift": res}    # full record: the template stage needs it
 
 
 def gate_window(job):
@@ -158,6 +159,71 @@ def build_jobs(gens, n, seed, temperature):
     return out
 
 
+_TOK_FORBID = re.compile(r"^(call|ret|syscall|sysenter|sysret|int|int3|into|rdtscp?|rdpmc|cpuid|"
+                         r"[lms]?fence|hlt|ud2|iret|wrmsr|rdmsr|clflush|prefetch|push|pop|enter|leave|"
+                         r"xbegin|xend|xabort|loop|bl|blr|br|b)\w*$", re.I)
+_TOK_JUMP = re.compile(r"^j[a-z]+$", re.I)
+
+
+def body_rule_token_ids(m) -> list[int]:
+    """Vocabulary ids whose realisation always breaks item 4's body rules."""
+    bad = []
+    for i, t in enumerate(m.vocab.itos):
+        if t == "<SSP>":
+            bad.append(i)
+            continue
+        if t.startswith("<") or not t.strip():
+            continue
+        op, *ops = t.split()
+        if _TOK_FORBID.match(op) or "<fn>" in ops:
+            bad.append(i)
+        elif _TOK_JUMP.match(op) and ops and ops[0] != "<sym>":
+            bad.append(i)          # indirect jump
+        elif "<sym>" in ops and not _TOK_JUMP.match(op):
+            bad.append(i)          # symbol memory outside the world
+    return bad
+
+
+def load_constrained(path):
+    """Generator with the body-rule tokens added to its x86 disallow mask
+    (constrained decoding; the weights are untouched)."""
+    import torch
+    import eval_gate_controls as ec
+    m, gd = ec._load_gen(path)
+    extra = body_rule_token_ids(m)
+    cur = set(int(i) for i in m._arch_disallow["x86_64"].tolist())
+    m._arch_disallow["x86_64"] = torch.tensor(sorted(cur | set(extra)), dtype=torch.long)
+    return m, gd, len(extra)
+
+
+def build_jobs_v2(gens, n_gen, n_benign, seed, temperature, realizer_gen):
+    """Constrained samples from each generator, plus benign windows realised
+    through the plain realiser (the pilot's best source), plus null/reference."""
+    import eval_gate_controls as ec
+    from isa_spec import load_engine
+    from asm_tokenizer import AsmTokenizer
+    jobs = [("empty", "0", []), ("nop8", "0", ["nop"] * 8), ("reference", "0", list(ec.REF))]
+    info = {}
+    for ck in gens:
+        m, gd, k = load_constrained(ck)
+        realizer = gd.Realizer(gd.load_spec("x86_64.json"), seed=seed)
+        tag = "gen+mask:" + Path(ck).stem
+        info[tag] = {"masked_tokens": k}
+        kw = {"mit": "leak"} if getattr(m.vocab, "mit_id", None) else {}
+        for i in range(n_gen):
+            toks = m.sample(ec.CLS, "x86_64", temperature=temperature, top_k=20, **kw)
+            jobs.append((tag, str(i), realizer.realize_sequence(toks)))
+    m, gd = ec._load_gen(realizer_gen)
+    realizer = gd.Realizer(gd.load_spec("x86_64.json"), seed=seed + 1)
+    tk = AsmTokenizer(load_engine("x86_64.json"))
+    vocab = set(m.vocab.itos)
+    rng = random.Random(seed)
+    for i, w in enumerate(ec.benign_windows([rng.randint(8, 40) for _ in range(n_benign)], rng)):
+        toks = [t for t in (tk.normalize(x) for x in w) if t and t in vocab]
+        jobs.append(("benign_realized", str(i), realizer.realize_sequence(toks)))
+    return jobs, info
+
+
 def table(rows):
     by = defaultdict(list)
     for r in rows:
@@ -180,7 +246,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--gen", nargs="*", default=[str(ROOT / "gen/generator_indexed_v3.pt"),
                                                  str(ROOT / "gen/generator_expanded.pt")])
-    ap.add_argument("--n", type=int, default=60)
+    ap.add_argument("--n", type=int, default=60, help="samples per generator")
+    ap.add_argument("--n-benign", type=int, default=0,
+                    help=">0: gated-gen@2 run (constrained decoding + realised benign)")
+    ap.add_argument("--realizer-gen", default=str(ROOT / "gen/generator_indexed_v3.pt"))
     ap.add_argument("--seed", type=int, default=20261220)
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--jobs", type=int, default=8)
@@ -188,7 +257,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    jobs = build_jobs(a.gen, a.n, a.seed, a.temperature)
+    global VERSION
+    info = {}
+    if a.n_benign:
+        VERSION = "gated-gen@3"
+        jobs, info = build_jobs_v2(a.gen, a.n, a.n_benign, a.seed, a.temperature, a.realizer_gen)
+    else:
+        jobs = build_jobs(a.gen, a.n, a.seed, a.temperature)
+    print(info, flush=True)
     print(f"{len(jobs)} candidate windows", flush=True)
     rows = []
     with cf.ProcessPoolExecutor(a.jobs) as ex, open(out / "gated.jsonl", "w") as f:
@@ -200,7 +276,8 @@ def main(argv=None):
     md = table(rows)
     (out / "GATED.md").write_text(
         f"# Verifier-gated generation, Mac side ({VERSION})\n\nseed {a.seed}, n={a.n}/source, "
-        f"T={a.temperature}, gens={[Path(g).name for g in a.gen]}. Emulator only: hardware not run.\n\n"
+        f"T={a.temperature}, gens={[Path(g).name for g in a.gen]}, n_benign={a.n_benign}, {info}. "
+        "Emulator only: hardware not run.\n\n"
         + md + "\n")
     print(md)
     ctl = {r["cond"]: r["status"] for r in rows if r["cond"] in ("empty", "nop8", "nop32", "reference")}
