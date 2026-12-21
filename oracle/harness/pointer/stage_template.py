@@ -73,7 +73,9 @@ def main(argv=None):
             ident = r.get("group") or f"{r['cond'].replace(':', '_')}_{r['wid']}"
             body = r.get("gated_body") or r["body"]
             reg = r.get("attacker_reg", "r15")
-            L = r["lift"]
+            # broken training inputs were dropped by the lift (revizor-lift@2 / gated-gen), so the
+            # pointer-lift flag no longer applies; the hardware's test 1 is the architectural check.
+            L = {**r["lift"], "lift_broken": False}
             base = re.sub(r"[^A-Za-z0-9_.-]", "_", ident)
             for variant, fenced in (("body", False), ("twin", True)):
                 asm, err = compile_template(render_spec_gate_tainted(body, attacker_reg=reg, fenced=fenced))

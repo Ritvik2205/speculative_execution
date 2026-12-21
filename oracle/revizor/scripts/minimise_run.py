@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hw_label_variants as hv  # noqa: E402
 
-HOME = os.path.expanduser("~")
+HOME = str(HERE.parent)        # the stage lives in the user's home; sudo/root has a different ~
 REPS = 10
 _INSTR = re.compile(r"^\s*[a-z]")
 
