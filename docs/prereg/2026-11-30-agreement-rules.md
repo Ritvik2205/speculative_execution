@@ -549,3 +549,56 @@ What was seen before writing this: round 4 to 6 PHT results and their post hoc r
     - target status.
 
     Every hardware label carries the CPU (i5-8300H) and boot configuration.
+
+### 2026-12-21: one hardware verification is enough
+
+**Status: owner decision, 2026-12-21** (in conversation: "don't worry about a 2nd verifier. if we verify leaks once that should be enough"). The agent wrote the details below; the owner may still change the "hardware" restriction in item 1.
+
+What was seen before writing this:
+- the `pht_v1` template test of the 8 lifted Revizor bodies (2 template leaks);
+- the minimiser pilot: 3 cores, 10/10 core and 0/10 twin, self-gated, 0/3 lift into `pht_v1`;
+- the gated-generation progress counts.
+
+No label has been assigned under this rule yet.
+
+1. **A verified label needs one hardware verifier.**
+   - A **verified leak** is any one of:
+     - a template leak (item 1 of "the sure-gadget set");
+     - a Revizor model leak at 10/10 replays on the violation's recorded inputs;
+     - a harness leak.
+   - A **verified safe** is a program that is clean at 0/10 on the same verifier and the same boot as a positive control that passed.
+   - Second voters (ticket "Second voters on minimised cores") are no longer needed for a label. Where they exist, they are reported as agreement, not as a gate.
+   - **Symbolic verdicts alone do not count.** A Spectector model leak alone is not a verified label, because of its known over-approximation (ticket 56: 37 of 50 disagreements).
+2. **Each verified label records its own tier**, so later work can restrict to tier A if it needs to:
+   - tier A: template leak or harness leak;
+   - tier H1: one Revizor replay verdict.
+3. **Minimised cores.** A minimiser core counts as a verified leak when the core is model leak at 10/10 and its fenced twin is clean at 0/10 (amendment 2026-12-20, item 3). The twin is the paired verified safe. The `pht_v1` lift is no longer required for cores.
+4. **Existing Revizor replay labels.** These come from the round-1 V1 top-up and the class top-up of 2026-12-20. A program at 10/10 model leak is a verified leak (tier H1). A program at 0/10 is a verified safe only if it is the fenced or mitigated variant of a verified leak in the same violation group, replayed on the same recorded inputs. A plain 0/10 says nothing about inputs Revizor did not try.
+5. **The targets of "the sure-gadget set" (item 9) are unchanged.** Labels at tier H1 count toward them, reported separately from tier A.
+
+### 2026-12-21 (second, DRAFT, not approved): second PHT template `pht_self` for self-gated bodies
+
+**Status: draft by the agent, waiting for the owner's approval. Nothing runs in this template until this line reads "Approved".**
+
+**Why.** The minimiser pilot's 3 cores bring their own misprediction (`neg [m]; jns`, `cmp; jnle`, `btc [m]; jbe`). `pht_v1` mispredicts only its own attacker-index check, so none of them lifts. Under amendment 2026-12-21 these cores are already verified at tier H1. This template would bring them, and generated self-gated bodies, up to tier A in one common template, which is what the owner described on 2026-12-20.
+
+1. **World.** The same planted-pointer world as `pht_v1` (`oracle/archleak/tainted.py` layout; secret page; probe lines; `%r14` = 0). The outer bounds check is removed. The body runs directly after a fixed prologue.
+2. **Inputs.** A template input is a full initial state: the six registers Revizor uses (rax, rbx, rcx, rdx, rsi, rdi) and one 4 KiB data page that the body reads through `[r14 + R]`, which becomes `[R]` after binding. This is Revizor's own input model, so recorded Revizor inputs map onto it directly.
+3. **Lift (`pht_self` lift, automatic, versioned, committed before any run).**
+   - (a) **Branch:** the first conditional branch in the body whose condition, in emulation, depends on the input.
+   - (b) **Speculative side:** emulate the body with that branch forced the other way, as a speculative window of at most 200 instructions. Find a load or store whose address depends on a value the attacker controls, with the planted pointer placed in that register or data cell.
+   - (c) **Training inputs:** inputs whose architectural direction is the side that holds the transmit, with a benign pointer.
+   - (d) **Attack input:** an input whose architectural direction is the other side, with the planted pointer.
+   - (e) **Broken check:** as in `pht_v1`. Any training input whose architectural run depends on the plant is dropped; if none remain, the lift abstains.
+   - (f) If no branch, side or input pair is found, the body is "not wrappable" with the reason.
+4. **Harness.** The planted-pointer front end, unchanged except that it loads the state from (2) and runs train, train, …, attack as `pht_v1` does.
+5. **Twin and controls.**
+   - The **fenced twin** is the body with `lfence` at both targets of the branch from 3(a).
+   - **Null-body controls:** a body made only of the branch from 3(a), with no transmit, and an empty body. Both must stay clean on every boot.
+   - The front end's gate controls run unchanged.
+6. **Template leak.** Same definition as in "the sure-gadget set", item 1, with this template's twin and null bodies.
+7. **Freeze.** Renderer, lift, front-end changes and null bodies are hashed into `oracle/templates/pht_self/template.json` before the first run.
+8. **Predictions.** Of the 3 pilot cores, at least 2 lift, and at least 1 is a template leak. Of the full minimiser's cores, at least 50% lift.
+9. **Not decided here.** Whether `pht_v1` and `pht_self` bodies are pooled as one PHT class for training. The proposal is to pool them and record the template on each label.
+
+Open question for the owner: building 3(b)–(d) is about 1–2 days of Mac work, the emulator search being the largest part. The cores are already tier H1 without it.
