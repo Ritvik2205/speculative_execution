@@ -118,13 +118,16 @@ def gate_window(job):
     out = {"cond": cond, "wid": wid, "body": body, "tries": []}
     best = None
     for cb in candidates(body):
-        r = gate_one(cb)
+        try:
+            r = gate_one(cb)
+        except Exception as e:                # a tool crash (e.g. llvm-objcopy SIGTRAP) costs one try, not the run
+            r = {"status": "tool_error", "reason": f"{type(e).__name__}: {e}"[:300]}
         out["tries"].append({"status": r["status"], "reason": r.get("reason")})
         if r["status"] == "wrappable":
             from minimality_gate import canonical_core
             best = {**r, "gated_body": cb, "canonical": canonical_core(cb)}
             break
-    order = ["wrappable", "escape", "abstain", "compile", "rule"]
+    order = ["wrappable", "escape", "abstain", "compile", "rule", "tool_error"]
     out["status"] = best["status"] if best else min((t["status"] for t in out["tries"]),
                                                      key=order.index)
     if best:
@@ -254,6 +257,7 @@ def main(argv=None):
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--resume", action="store_true")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -267,7 +271,16 @@ def main(argv=None):
     print(info, flush=True)
     print(f"{len(jobs)} candidate windows", flush=True)
     rows = []
-    with cf.ProcessPoolExecutor(a.jobs) as ex, open(out / "gated.jsonl", "w") as f:
+    path = out / "gated.jsonl"
+    if a.resume and path.exists():           # same seed => same job list; skip windows already written
+        rows = [json.loads(l) for l in open(path)]
+        done = {(r["cond"], r["wid"]): r["body"] for r in rows}
+        bad = [j for j in jobs if (j[0], j[1]) in done and done[(j[0], j[1])] != j[2]]
+        if bad:
+            sys.exit(f"resume: {len(bad)} written windows differ from the rebuilt job list (seed/args changed?)")
+        jobs = [j for j in jobs if (j[0], j[1]) not in done]
+        print(f"resume: {len(done)} done, {len(jobs)} left", flush=True)
+    with cf.ProcessPoolExecutor(a.jobs) as ex, open(path, "a" if a.resume else "w") as f:
         for r in ex.map(gate_window, jobs, chunksize=1):
             r["version"] = VERSION
             f.write(json.dumps(r) + "\n")
