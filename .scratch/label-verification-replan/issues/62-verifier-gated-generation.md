@@ -44,3 +44,11 @@ Options, waiting on the owner:
 - (a) constrained decoding: mask tokens that break the rules during sampling. This is not new model work;
 - (b) treat realised benign windows as a source in their own right;
 - (c) mechanical stripping of prologue lines (never fences).
+
+### Hardware batch 1 (i5, 2026-12-21)
+
+105 wrappable bodies from gated-gen@2 (90 realised benign, 15 masked generators) in `pht_v1`, 10 seeds. Results: `oracle/harness/pointer/results/template_gen1_261221/README.md`.
+- **62 template leaks (tier A) out of 66 load-transmit bodies**, all with the full secret recovered in 10/10 seeds, twin and both null bodies clean. 62 leak/safe pairs (twins are verified safes).
+- 37 store-transmit bodies get no verdict: the store positive control fails on this machine.
+- 7 crashes and 2 broken: abstain.
+- Implication: about 94% of wrappable load-transmit bodies are tier-A leaks. The 20,000-window gated-gen@3 run (in progress) should give roughly 1,000+ more.
