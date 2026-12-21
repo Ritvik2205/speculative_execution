@@ -1,0 +1,121 @@
+[
+ {
+  "group": "violation-260918-175232",
+  "region": [
+   "and rdi, 0b1111111111111 # instrumentation",
+   "add dl, 63 #",
+   "and rdx, 0b1111111111111 # instrumentation",
+   "and rax, qword ptr [r14 + rdx]",
+   "and rax, 0b1111111111000 # instrumentation",
+   "lock sub byte ptr [r14 + rax], -4"
+  ],
+  "region_after_jcc": false,
+  "canonical": "addb <imm> <reg> <I_other> <S0> xchgb <reg> <reg> <S0> <S1> andq <imm> <reg> <I:8191> <S2> negq <mem-idx> <S3> <S2> <DZ> jns <sym> jmp <sym> addb <imm> <reg> <I:63> <S1> andq <mem-idx> <reg> <S3> <S1> <DZ> <S4> lock <imm> <mem-idx> <I_other> <S3> <S4> <DZ> andq <imm> <reg> <I:8191> <S5> andq <imm> <reg> <I:8191> <S5> andq <imm> <reg> <I_other> <S5>",
+  "body": [
+   "addb\t$75, %cl",
+   "xchgb\t%cl, %dl",
+   "andq\t$8191, %rdi",
+   "negq\t(%r14,%rdi)",
+   "jns\t.Lbb_0_1",
+   "jmp\t.Lexit_0",
+   ".Lbb_0_1:",
+   "addb\t$63, %dl",
+   "andq\t(%r14,%rdx), %rax",
+   "lock\t\tsubb\t$-4, (%r14,%rax)",
+   "andq\t$8191, %rbx",
+   "andq\t$8191, %rbx",
+   "andq\t$8184, %rbx",
+   ".Lexit_0:",
+   ".Lbody_end:"
+  ],
+  "lift": "not_wrappable",
+  "tries": {
+   "rax": "abstain:no cache transmit",
+   "rbx": "abstain:no cache transmit",
+   "rcx": "abstain:no cache transmit",
+   "rdx": "abstain:no cache transmit",
+   "rsi": "abstain:no cache transmit",
+   "rdi": "abstain:no cache transmit"
+  }
+ },
+ {
+  "group": "violation-260918-194540",
+  "region": [
+   "cmovo rsi, rsi",
+   "cmp rax, rsi",
+   "lea edi, qword ptr [rax]",
+   "and rdi, 0b1111111111000 # instrumentation",
+   "lock add word ptr [r14 + rdi], -115"
+  ],
+  "region_after_jcc": false,
+  "canonical": "addb <imm> <reg> <I:-47> <S0> andq <imm> <reg> <I_other> <S1> imulq <imm> <reg> <reg> <I_other> <S2> <S3> cmovoq <reg> <reg> <S3> <S3> cmpq <reg> <reg> <S3> <S2> jg <sym> jmp <sym> leal <mem> <reg> <S2> <DZ> <S1> lock <imm> <mem-idx> <I_other> <S4> <S1> <DZ> andq <imm> <reg> <I_other> <S2> andq <imm> <reg> <I:8191> <S1> andq <imm> <reg> <I_other> <S1> andq <imm> <reg> <I:8191> <S1> andq <imm> <reg> <I:8191> <S3>",
+  "body": [
+   "addb\t$-47, %dl",
+   "andq\t$8184, %rdi",
+   "imulq\t$76, %rax, %rsi",
+   "cmovoq\t%rsi, %rsi",
+   "cmpq\t%rsi, %rax",
+   "jg\t.Lbb_0_1",
+   "jmp\t.Lexit_0",
+   ".Lbb_0_1:",
+   "leal\t(%rax), %edi",
+   "lock\t\taddw\t$-115, (%r14,%rdi)",
+   "andq\t$8184, %rax",
+   "andq\t$8191, %rdi",
+   "andq\t$8184, %rdi",
+   "andq\t$8191, %rdi",
+   "andq\t$8191, %rsi",
+   ".Lexit_0:",
+   ".Lbody_end:"
+  ],
+  "lift": "not_wrappable",
+  "tries": {
+   "rax": "abstain:no cache transmit",
+   "rbx": "abstain:no cache transmit",
+   "rcx": "abstain:no cache transmit",
+   "rdx": "abstain:no cache transmit",
+   "rsi": "abstain:no cache transmit",
+   "rdi": "abstain:no cache transmit"
+  }
+ },
+ {
+  "group": "violation-260925-143458",
+  "region": [
+   "and rdi, 0b1111111111111 # instrumentation",
+   "and rdx, 0b111 # instrumentation",
+   "and rsi, 0b1111111111111 #",
+   "and rax, 0b1111111111000 #",
+   "and rbx, 0b1111111111111 # instrumentation",
+   "dec byte ptr [r14 + rbx]"
+  ],
+  "region_after_jcc": false,
+  "canonical": "addb <imm> <reg> <I:40> <S0> leaw <mem-idx> <reg> <S1> <S1> <DZ> <S0> andq <imm> <reg> <I:8191> <S2> andq <imm> <reg> <I:7> <S0> btcq <reg> <mem-idx> <S0> <S3> <S4> <DZ> jbe <sym> jmp <sym> andq <imm> <reg> <I:8191> <S1> andq <imm> <reg> <I_other> <S5> decb <mem-idx> <S3> <S6> <DZ> andq <imm> <reg> <I:8191> <S2> andq <imm> <reg> <I:8191> <S4> andq <imm> <reg> <I:8191> <S4>",
+  "body": [
+   "addb\t$40, %dl",
+   "leaw\t(%rsi,%rsi), %dx",
+   "andq\t$8191, %rcx",
+   "andq\t$7, %rdx",
+   "btcq\t%rdx, (%r14,%rdi)",
+   "jbe\t.Lbb_0_1",
+   "jmp\t.Lexit_0",
+   ".Lbb_0_1:",
+   "andq\t$8191, %rsi",
+   "andq\t$8184, %rax",
+   "decb\t(%r14,%rbx)",
+   "andq\t$8191, %rcx",
+   "andq\t$8191, %rdi",
+   "andq\t$8191, %rdi",
+   ".Lexit_0:",
+   ".Lbody_end:"
+  ],
+  "lift": "not_wrappable",
+  "tries": {
+   "rax": "abstain:no cache transmit",
+   "rbx": "abstain:no cache transmit",
+   "rcx": "abstain:no cache transmit",
+   "rdx": "abstain:no cache transmit",
+   "rsi": "abstain:no cache transmit",
+   "rdi": "abstain:no cache transmit"
+  }
+ }
+]
