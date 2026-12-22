@@ -52,3 +52,7 @@ Options, waiting on the owner:
 - 37 store-transmit bodies get no verdict: the store positive control fails on this machine.
 - 7 crashes and 2 broken: abstain.
 - Implication: about 94% of wrappable load-transmit bodies are tier-A leaks. The 20,000-window gated-gen@3 run (in progress) should give roughly 1,000+ more.
+
+### Hardware batch 2 (i5, 2026-12-21/22)
+
+673 distinct load-transmit bodies from gated-gen@3. **611 template leaks** (91%), 16 body safe, 45 crash, 1 broken. Results: `oracle/harness/pointer/results/template_gen2_261221/README.md`. Running total of tier-A leaks from generation: 673 (62 + 611), each with a verified-safe fenced twin. The crash rate (~7%) is now worth investigating: body and twin crash together, so it is the build of that body, not the leak.
