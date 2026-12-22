@@ -56,3 +56,11 @@ Options, waiting on the owner:
 ### Hardware batch 2 (i5, 2026-12-21/22)
 
 673 distinct load-transmit bodies from gated-gen@3. **611 template leaks** (91%), 16 body safe, 45 crash, 1 broken. Results: `oracle/harness/pointer/results/template_gen2_261221/README.md`. Running total of tier-A leaks from generation: 673 (62 + 611), each with a verified-safe fenced twin. The crash rate (~7%) is now worth investigating: body and twin crash together, so it is the build of that body, not the leak.
+
+### Test-2 crashes explained (2026-12-22)
+
+Body and twin crash on every seed, nulls never, so the crash is architectural. `oracle/harness/pointer/replay_rounds.py` emulates pointer.c's real call sequence (per round only set_world is rewritten; 30 calls with training inputs and memory carried between calls). It reproduces 48 of 49 load-transmit crash bodies (batches 1+2) and flags none of the 692 bodies that ran cleanly (673 leaks, 17 safe, 2 broken).
+- 19 crash on a training input whose architectural run faults even from clean memory: the lift drops plant-dependent training inputs but not faulting ones.
+- 29 crash only with carried state: an earlier call's store through a read pointer changes what a later call loads. The lift traces each input from a clean image, so it cannot see this.
+
+Fix for batch 3 onward: `replay_rounds --screen` before staging (body and twin, test 2 and test 1). On batch 2's rows it drops 44, all of them actual hardware crashes, and keeps all 611 leaks. The one unreproduced crash (g3_benign_realized_563) stays unexplained. The frozen lift is untouched.
