@@ -90,3 +90,27 @@ Results: `oracle/harness/func/results/func_edits_v1/` (`edits.json`). 275 jobs, 
 - `Configlist_closure/fence_else`, flaky: recovered 32 of 32 in every seed with mistraining, but one of ten seeds without mistraining also recovered 12. Cause not known.
 - `lzma_mf_hc4_skip/fence_else` and `mask_reg`, flaky: the recovery rate varies between seeds, as it does for the parent, which has a shared line.
 
+
+### 2026-12-23 (agent): detectors and baselines on the verified contrasts
+
+read_by: agent (Claude); not reviewed by a person.
+
+`eval/verified/real_functions.py`, table `eval/verified/real_functions/REAL_FUNCTIONS.md`. Scoring only. 15 functions, 7 packages. All 121 program texts assemble to the machine code that ran. Pair accuracy, ties 1/2, 95% cluster bootstrap by function.
+
+| detector | fence (76 pairs) | mask (24 pairs) |
+|---|---|---|
+| longer, shorter, fewer fences, interior-fence rule | 0.500, all ties | 0.500, all ties |
+| taint rule | 0.500, all ties | 0.500, all ties |
+| opcode GBM, 5 seeds | 0.500, all ties | 0.500, all ties |
+| FastSpec, max window | 0.572 [0.459–0.689] | 0.521 [0.500–0.565] |
+| FastSpec, mean window | 0.697 [0.583–0.809] | 0.458 [0.275–0.640] |
+| prediction column | 1.000 by construction | 1.000 by construction |
+| check on the set: "the later fence leaks" | **0.921** [0.821–1.000] | – |
+| check on the set: "the larger mask constant leaks" | – | 0.771 [0.750–0.810] |
+
+- **The fence contrasts have a position shortcut.** In 70 of 76 pairs the leak side's fence is later in the text. FastSpec's 0.697 is below that rule, so it is not evidence that FastSpec reads the speculation window. To fix the set, it needs leak sides whose fence is early, for example before the bound is loaded. That needs an amendment and an i5 run.
+- **The mask contrasts have a weaker one:** the constant decides all `mask_wide` pairs and none of the `mask_reg` pairs.
+- **On the unedited function against its safe variants (56 pairs),** the opcode GBM is wrong on every pair (0.000), and FastSpec's mean window prefers the fenced side in 40 of 43 fence pairs. Length and fence count decide this view, so it is for reference only.
+- **Overlap:** no function's text or opcode sequence is in the v57 training or test files. But 734 v57 training rows name one of these packages and all are labelled SAFE, which could push v57-trained models towards "safe" here.
+- **Not scored: GINE** (v57_plain, v57_cfg, v2_labels, v2_pairwise; 10 seeds each). The checkpoints are only on the cluster, which did not answer (SSH banner timeout). `eval/verified/real_functions/submit_gine.sh` submits the 40 jobs.
+- The two checks on the set were chosen after the run and are not panel detectors.
