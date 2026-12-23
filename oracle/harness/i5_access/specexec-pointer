@@ -1,0 +1,35 @@
+#!/bin/bash
+# Root entry point for planted-pointer runs on the i5. Installed root-owned by install.sh and the
+# only command the sudoers rule allows without a password.
+#
+#   sudo -n /usr/local/sbin/specexec-pointer <stage dir> [seeds] [all|controls] [only-regex]
+#
+# It never runs the stage's own copy of the launcher (the user can edit that): it runs the installed
+# one and refuses a stage whose copy differs. The launcher needs root for two settings (SMT off,
+# mmap_min_addr 0) and restores both on exit; every program is built and run as the calling user.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin PYTHONSAFEPATH=1 PYTHONNOUSERSITE=1
+unset PYTHONPATH PYTHONHOME PYTHONSTARTUP BASH_ENV ENV || true
+LAUNCHER=/usr/local/lib/specexec/run_pointer.sh
+die() { echo "specexec-pointer: $*" >&2; exit 2; }
+
+[ "$(id -u)" = 0 ] || die "run through sudo"
+U=${SUDO_USER:-}
+[ -n "$U" ] && [ "$U" != root ] || die "run through sudo as a normal user"
+[ $# -ge 1 ] && [ $# -le 4 ] || die "usage: specexec-pointer <stage dir> [seeds] [all|controls] [only-regex]"
+HOME_U=$(getent passwd "$U" | cut -d: -f6)
+STAGE=$(realpath -e -- "$1") || die "no such stage: $1"
+SEEDS=${2:-10} PHASES=${3:-all} ONLY=${4:-.}
+[[ "$STAGE" == "$HOME_U"/* ]] || die "stage must be under $HOME_U"
+[ "$(stat -c %U "$STAGE")" = "$U" ] || die "stage is not owned by $U"
+[ -f "$STAGE/jobs.json" ] || die "no jobs.json in $STAGE"
+[[ "$SEEDS" =~ ^[1-9][0-9]?$ ]] || die "seeds must be 1-99"
+[[ "$PHASES" =~ ^(all|controls)$ ]] || die "phases must be all or controls"
+[[ "$ONLY" =~ ^[][A-Za-z0-9_.*+/|^\$()-]{1,200}$ ]] || die "unsupported characters in the filter"
+cmp -s "$STAGE/run_pointer.sh" "$LAUNCHER" || die "the stage's run_pointer.sh is not the installed launcher"
+
+exec 9>/run/lock/specexec-pointer.lock
+flock -n 9 || die "another run holds the machine (runs share one core's cache timing)"
+export SEEDS PHASES ONLY SUDO_USER="$U"
+cd "$STAGE"
+bash -c "$(cat "$LAUNCHER")" "$STAGE/run_pointer.sh"      # $0 = the stage path: the launcher works in dirname $0
