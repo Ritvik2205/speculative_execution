@@ -1,7 +1,7 @@
 # One-edit counterfactuals of template leaks
 
 Type: task
-Status: claimed (built and staged on the Mac; amendment approved 2026-12-23; hardware run pending)
+Status: claimed (built and staged on the Mac; amendment approved 2026-12-23; pilot run 2026-12-23 passed its criterion)
 Blocked by: none
 Label: wayfinder:task
 Map: ../map.md
@@ -28,3 +28,16 @@ Steps:
 1. `rsync -a oracle/build/counterfactual_v1/stage/ i5:~/cf_stage/`
 2. `ssh -t i5 'sudo SEEDS=10 bash ~/cf_stage/run_pointer.sh'`
 3. Copy `out/<run>/` and the stage's `jobs.json` into `oracle/harness/pointer/results/counterfactual_pilot/`, then `python3 -m oracle.harness.pointer.score_counterfactual oracle/harness/pointer/results/counterfactual_pilot`.
+
+### 2026-12-23 (agent): pilot result, "works if" met
+
+read_by: agent (Claude); not reviewed by a person.
+
+Run `default_261223_071246` (i5, SMT off, 10 seeds), results in `oracle/harness/pointer/results/counterfactual_pilot/`. Load gate passed.
+
+- 30 of 30 families count (criterion 25), and all 30 have a verified contrast in each of the three groups (criterion 25).
+- 269 of 270 variants have the predicted verdict: `cut_transmit`, `cut_access`, `fence_pre`, `fence_mid` and `mask_ok` 30/30 safe; `fence_post`, `mask_wide` and `mask_reg` 30/30 leak; `rewire_off` 29/30 leak.
+- The exception, `g3_benign_realized_5522/rewire_off`, crashed in all 20 processes and has no label. The emulator check did not predict the crash; the cause is not known.
+- Not shown: the prediction rule is right on every variant that ran, so this set tests whether a detector reads data flow and position. It cannot show that a learned detector beats that rule (amendment item 10).
+
+Next, by amendment item 8: the same procedure on every chain. First find the crash.
