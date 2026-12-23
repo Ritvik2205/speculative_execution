@@ -762,6 +762,8 @@ No program at another offset and no edited function has run on hardware. The gen
 **Both parts.**
 
 12. **One run.** One stage and one boot: about 276 jobs (part A 132, part B about 135, controls 9), 20 processes each, about 17 minutes on the i5 at the first run's rate. The final counts and the stage's sha256 are added here after the generator is written and before the run.
+    - **Added before the run (`oracle/harness/func/stage_edits.py`, `func-edits@1`):** 275 jobs: part A 132, part B 134, controls 9. `jobs.json` sha256 `0b69c2969b6df31893d22e0eb9fbb1271efa08bdb9b8de65847ed92c68554eda`. The 16 parents, their twins and the driver are byte-identical to the first run's.
+    - One change from the table in item 6: `fence_else` is staged for 15 functions, not 16. In `fts5ApiPhraseSize` it is the same program as `fence_post`.
 13. **Use.** This set is for testing detectors. It is too small to train on: 16 functions, 7 of them from sqlite3. All variants of one function are one cluster, and the package is the origin. The baselines of the first amendment of this date, item 10, apply. The prediction column is expected to be close to perfect here by construction, so this set cannot show that a learned detector beats program analysis.
 14. **Limits stated with every result.** Those of the second amendment, item 11. In addition:
     - The functions were chosen because they leaked, so no leak rate for real code follows from this.
