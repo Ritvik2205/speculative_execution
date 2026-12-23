@@ -816,5 +816,5 @@ No program with an early fence has run on hardware.
      So none of them wins both views. A rule built for this set by combining them could. The set removes the one-sided position shortcut, not every shortcut.
    - The third amendment's scores stay as reported. The two runs are not pooled.
    - Prediction: no detector of the panel meets the condition.
-10. **One run.** 133 jobs: 124 programs and 9 controls, 10 seeds, about 17 minutes. The stage's sha256 is added here before the run.
+10. **One run.** 133 jobs: 124 programs and 9 controls, 10 seeds, about 17 minutes. `jobs.json` sha256, added before the run: `03c1a5b7579127563a10899226c3268fe4d48eddced156df7cbfb7a968a38336`.
 11. **Use and limits.** Those of the third amendment, items 13 and 14: a test set, not for training, and no leak rate follows from it.
