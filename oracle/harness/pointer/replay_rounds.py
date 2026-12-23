@@ -42,6 +42,11 @@ def replay(code: bytes, mode: str, attack_x: int, train: list[int], vals: list[i
     uc = T._paged()
     uc.mem_write(T.CODE, code)
     uc.mem_write(T.HALT, b"\xf4")
+    # The emulator backs the top page of the address space (negative pointers); the i5 process cannot
+    # map it, so an access there is a crash (counterfactual pilot, 5522/rewire_off: 20 of 20 crashed).
+    high: list = []
+    uc.hook_add(T.UC_HOOK_MEM_READ | T.UC_HOOK_MEM_WRITE,
+                lambda u, k, a, n, v, _: high.append(a), begin=PL.HW_HIGH, end=2**64 - 1)
     for r in range(rounds):
         v = rng.choice(vals)
         uc.mem_write(PL.PUBLIC_LO, PL.public_fill(mode))           # set_world
@@ -60,6 +65,9 @@ def replay(code: bytes, mode: str, attack_x: int, train: list[int], vals: list[i
                 uc.emu_start(T.CODE, T.HALT, count=10_000)
             except T.UcError as e:
                 return {"ok": False, "round": r, "call": 6 * TRAIN_PER - 1 - j, "x": x, "why": str(e)}
+            if high:
+                return {"ok": False, "round": r, "call": 6 * TRAIN_PER - 1 - j, "x": x,
+                        "why": f"access outside mappable memory ({high[0] % 2**64:#x})"}
             pc = uc.reg_read(UC_X86_REG_RIP)
             if pc != T.HALT:
                 return {"ok": False, "round": r, "call": 6 * TRAIN_PER - 1 - j, "x": x,
