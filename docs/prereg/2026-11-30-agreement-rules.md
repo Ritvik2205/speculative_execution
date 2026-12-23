@@ -663,15 +663,15 @@ No counterfactual variant has run on hardware.
     The second is close to perfect on this set by construction. So this set can show that a detector *reads* data flow and position. It cannot show that a learned detector beats program analysis. That claim needs data whose outcome analysis does not already decide, such as real compiled functions or cases near the end of the speculation window.
 11. **Limits stated with every result.** One CPU, one template, one mechanism class (PHT), realised bodies from one origin, attacker register known. The mask constants are tied to the template's address of `arr`.
 
-### 2026-12-23 (second, DRAFT, not approved): whole compiled functions, front end `func_v1`
+### 2026-12-23 (second): whole compiled functions, front end `func_v1`
 
-**Status: DRAFT by the agent. Nothing below may run on hardware until the owner approves it.** Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
+**Status: Approved by the owner, 2026-12-23, items 1 to 11 as drafted.** Item 12 was added by the agent after the approval, while writing the driver and before any run. Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
 
 What was seen before writing this:
 - the emulator-only census and lift of item 2, including the names of the functions that lift;
 - the source assembly was compiled in November 2026 for the benign pool, **before** this list was fixed. So the project list was not chosen blind. It is every package with x86-64 assembly in that build tree, with none removed.
 
-No whole function has run on hardware, and the driver of item 4 is not written.
+When this was approved, no whole function had run on hardware and the driver of item 4 was not written.
 
 1. **Why a new front end.** `pht_v1` supplies its own bounds check. A real function brings its own, so it must run whole.
 2. **Population.** Debian trixie source packages, gcc 14.2.0, at these versions: bash 5.2.37-2, bzip2 1.0.8-6, cjson 1.7.18-3.1+deb13u1, dash 0.5.12-12, diffutils 1:3.10-4, expat 2.8.3-1~deb13u1, gawk 1:5.2.1-2, gzip 1.13-1+deb13u1, json-c 0.18+ds-1, less 668-1, libpng1.6 1.6.48-1+deb13u5, libsodium 1.0.18-1+deb13u1, libuv1 1.50.0-2, libyaml 0.2.5-2, lua5.4 5.4.7-1, lz4 1.10.0-4, make-dfsg 4.4.1-2, nano 8.4-1+deb13u1, pcre2 10.46-1~deb13u2, procps 2:4.0.4-9, sqlite3 3.46.1-7+deb13u2, tinyxml2 11.0.0+dfsg-1, xz-utils 5.8.1-1+deb13u1, zlib 1:1.3.dfsg+really1.3.1-1. The optimisation level is read from the compiler's own record in each file.
@@ -692,3 +692,10 @@ No whole function has run on hardware, and the driver of item 4 is not written.
 9. **Predictions.** At least 60% of memory-bound functions leak. At most 20% of constant-bound functions whose X is a register argument leak, because their bound resolves without waiting for memory.
 10. **Distinct and split.** Count by package and function name. Builds of one function are one cluster, and the package is the origin for the split.
 11. **Limits stated with every result.** The world is synthetic: a leak shows that the compiled code can leak when X is attacker-controlled and the bound is slow. It does not show a vulnerability in the package. Callers, real argument ranges and the stubbed calls are not modelled. A transmit whose byte-sized secret spans fewer than 4 probe lines cannot be measured and abstains.
+12. **Driver details, fixed before any run** (`oracle/harness/func/func.c`, `stage_func.py`, `func-stage@1`). Items 1 to 11 did not settle these points:
+    - **Rewriting:** the world is rewritten before every *call*, not only before every round, because many of these functions store to memory. The emulator repeats the call sequence with earlier writes left in place, and a function whose trace changes is rejected.
+    - **Flushing:** of the cells the bound's compare reads, X's own cell is **not** flushed. Flushing it would delay the access as much as the bound. A constant bound therefore flushes nothing but the alphabet lines.
+    - **Shared lines:** a flush evicts a whole cache line. If another cell the trained path needs is in the bound's line, the object holding the bound is moved by 8 to 56 bytes, so that the two fall in different lines, and every check is run again. This favours leaking: it picks an alignment at which the bound is slow and the pointers are fast. `moved` and `shared_line` are recorded and reported per function.
+    - **Bytes:** the driver embeds the exact machine code the emulator checked.
+    - **Same program:** builds with the same bytes and the same world run once and are listed as aliases.
+    - **Stage:** 179 jobs: 85 programs and their twins, 46 distinct functions, 9 packages, 9 controls. Bounds: memory 37 programs, constant 47, register 1. None of the 144 lifted functions was rejected; 59 are aliases.

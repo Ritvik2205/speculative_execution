@@ -29,7 +29,7 @@ from capstone import x86_const as X
 
 from oracle.harness.func import corpus as C
 
-VERSION = "func-census@1"
+VERSION = "func-census@2"           # @2 only adds bound_sites; same functions, same chains
 MAX_PATHS, MAX_STEPS, MAX_VISITS = 256, 400, 2
 ARGS = ("rdi", "rsi", "rdx", "rcx", "r8", "r9")
 RELATIONAL = {"ja", "jae", "jb", "jbe", "jg", "jge", "jl", "jle", "js", "jns"}
@@ -292,6 +292,8 @@ def _collect(p, found):
                     "x": sorted({("load", p.site[s]) if s in p.site else ("arg", s) for s in xs}, key=str),
                     "bound_from": "memory" if any(p.kind[s] == "load" for s in other) else
                                   "register" if any(p.kind[s] == "arg" for s in other) else "constant",
+                    # load sites the compare's other side was computed from: what the driver flushes
+                    "bound_sites": sorted({p.site[s] for s in other if s in p.site}),
                     "direct": v in t[5], "steps": t[1] - bn,
                     "branches_between": sum(bn < b[0] < t[1] for b in p.bounds)}
 

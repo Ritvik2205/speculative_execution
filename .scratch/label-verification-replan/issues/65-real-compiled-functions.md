@@ -1,8 +1,8 @@
 # Real compiled functions
 
 Type: task
-Status: open (corpus, census and lift done on the Mac; prereg draft 2026-12-23 (second) waits for the owner; driver not written)
-Blocked by: owner approval
+Status: claimed (amendment approved 2026-12-23; driver written, stage on the i5; hardware run pending)
+Blocked by: none
 Label: wayfinder:task
 Map: ../map.md
 
@@ -22,4 +22,15 @@ read_by: agent (Claude); not reviewed by a person.
 - Folders named `-O0-hoff` are not all -O0, by the last `-O` flag each file records: sqlite3 is -O2 in 218 of 218 files, lz4 in 15 of 16, and lua5.4 is -Os in 12 of 136. Older records that took the level from the folder name are wrong for those files.
 - 190 kernel patch pairs in `eval/pairs/data/pairs_linux.jsonl` (105 x86-64) lost their labels and cannot be assembled. `realworld/rebuild_linux_asm.py` builds the x86-64 ones again and keeps a side only if its instructions equal the stored record.
 
-Next: owner decision on the draft; driver and controls; kernel addendum.
+### 2026-12-23 (agent): driver, stage and scorer; no hardware run
+
+read_by: agent (Claude); not reviewed by a person.
+
+- `func.c` (front end), `stage_func.py`, `score_func.py`, `smoke.sh`. The stage reuses the installed launcher unchanged: its `pointer/pointer.c` is the pht_v1 driver plus `func.c`, so the pht_v1 gate controls and the functions run on one boot.
+- Checks: all 179 programs build and run a few calls in an x86-64 container without a crash (no timing, so no verdict); a parameter file read back gives a world that passes the full check.
+
+Steps:
+1. `ssh i5 'sudo -n /usr/local/sbin/specexec-pointer ~/func_stage 10'`
+2. Copy `out/<run>/` and `jobs.json` into `oracle/harness/func/results/func_v1/`, then `python3 -m oracle.harness.func.score_func oracle/harness/func/results/func_v1`.
+
+Next: the run; kernel addendum.
