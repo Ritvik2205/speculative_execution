@@ -768,3 +768,53 @@ No program at another offset and no edited function has run on hardware. The gen
 14. **Limits stated with every result.** Those of the second amendment, item 11. In addition:
     - The functions were chosen because they leaked, so no leak rate for real code follows from this.
     - `mask_ok` is correct for the bound and the X values of this world. It is not a general fix for the function.
+
+### 2026-12-23 (fourth): leak sides with an early fence on real functions
+
+**Status: drafted by the agent and run on the owner's instruction of 2026-12-23 ("draft the amendment for early-fence variants and then run it as well"). The owner had not read this text before the run.** Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
+
+What was seen before writing this:
+- the full result of the third amendment's run (`default_261223_173217`) and the panel's scores on it, without GINE;
+- an emulator-only check of where an early fence can go, and the scores that length, fence, position, taint and opcode GBM rules would get if every prediction below held.
+
+No program with an early fence has run on hardware.
+
+1. **Why.** In the third amendment's fence contrasts, "the later fence leaks" is right on 92% of 76 pairs. A detector could score well there without reading the speculation window. This adds leak sides whose fence is early.
+2. **New variants, one `lfence` each.**
+
+   | variant | edit | predicted | functions |
+   |---|---|---|---|
+   | `fence_load` | just before the instruction that first reads a flushed cache line, which is the bound's | leak | 16 of 16 |
+   | `fence_entry` | at the function's first instruction, after `endbr64` if there is one | leak | 15 of 16 (in `pqdownheap` it is `fence_load`) |
+
+   Why they should leak: the fence has finished before the bound is loaded. The bound still misses the cache, so the branch still waits for it and the wrong path still runs.
+3. **Emulator checks.** Those of the third amendment, item 8. In addition, on the forced path an early fence must run, and up to the transmit it must run only before the first read of any flushed line. A fence after such a read would wait for the line, and the bound would then be cached.
+4. **Programs.** The 16 parents of the third amendment, in the same worlds, with their twins, `fence_pre`, `fence_mid`, `fence_post`, `fence_else` and the two new variants. All run again, because a contrast needs both sides on one boot. No masks and no layout sweep. Generator `func-edits@3`, `--early`.
+   - One difference from the third amendment's programs, from the window fix of `func-edits@2`: `sqlite3BitvecTestNotNull` gains `fence_pre` and loses `fence_post`. All other repeated programs, the controls and the driver are byte-identical.
+5. **Labels.** Third amendment, item 9, unchanged. `fence_load` and `fence_entry` that are not recovered are "no leak seen", not safe.
+6. **Contrasts.** Each against `fence_pre`, `fence_mid` and the twin (safe):
+   - **late view:** `fence_post`, `fence_else`;
+   - **early view:** `fence_load`, `fence_entry`.
+7. **Works if** at least 12 of 16 families, from at least 4 packages, count and have both a late and an early contrast verified on both sides.
+8. **Predictions, in families that count.**
+   - At least 14 of 16 families count.
+   - `fence_load` and `fence_entry`: at least 90% leak each.
+   - `fence_pre` and `fence_mid`: at least 95% safe. `fence_post`: at least 85% leak. `fence_else`: at least 80% leak (it was 86%).
+   - At least 95% of the repeated programs get the verdict they got in the third amendment's run.
+9. **Scoring detectors.** Same panel, baselines, metric and intervals as the third amendment, item 13, on this run's labels only. The two views are reported separately, with their mean ("balanced", functions resampled together). Five position rules are fixed here (`RULES` in `eval/verified/real_functions.py`): the fence is later, earlier, farther from the middle of the text, above every conditional jump, or farther from a conditional jump.
+   - A detector counts as showing that it reads the speculation window only if the lower end of its 95% interval is above 0.5 in **both** views, and its balanced accuracy is above that of the best of the five rules.
+   - If all predictions hold, the rules get:
+
+     | rule | late | early | balanced |
+     |---|---|---|---|
+     | fence is later | 0.843 | 0.022 | 0.432 |
+     | fence is earlier | 0.157 | 0.978 | 0.568 |
+     | fence is farther from the middle | 0.500 | 0.951 | 0.725 |
+     | no conditional jump above the fence | 0.534 | 0.786 | 0.660 |
+     | fence is farther from a conditional jump | 0.500 | 0.538 | 0.519 |
+
+     So none of them wins both views. A rule built for this set by combining them could. The set removes the one-sided position shortcut, not every shortcut.
+   - The third amendment's scores stay as reported. The two runs are not pooled.
+   - Prediction: no detector of the panel meets the condition.
+10. **One run.** 133 jobs: 124 programs and 9 controls, 10 seeds, about 17 minutes. The stage's sha256 is added here before the run.
+11. **Use and limits.** Those of the third amendment, items 13 and 14: a test set, not for training, and no leak rate follows from it.

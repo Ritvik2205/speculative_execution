@@ -5,8 +5,10 @@ amendment 2026-12-23, third).
 Part A: programs that ran with a moved object, now with it at other offsets in its cache line.
 Part B: one program per distinct leaking function, its fenced twin, and variants that differ from it by
 one inserted instruction. Predictions are recorded, never used as labels.
+Part C (amendment 2026-12-23, fourth), with --early and alone: the parents, their twins and every fence
+variant, with two more leak sides whose fence comes before the bound is first read.
 
-    python3 -m oracle.harness.func.stage_edits --functions F --lift L --result functions.json --out <stage>
+    python3 -m oracle.harness.func.stage_edits --functions F --lift L --result functions.json --out <stage> [--early]
 """
 from __future__ import annotations
 
@@ -26,11 +28,12 @@ from oracle.harness.func import lift as L
 from oracle.harness.func import stage_func as F
 from oracle.harness.pointer.stage_template import HERE as PDIR
 
-VERSION = "func-edits@2"             # @1 (run 261223_173217) ended the window at the transmit pc's first run
+VERSION = "func-edits@3"             # @1 (run 261223_173217) ended the window at the transmit pc's first run; @3 adds EARLY
 SEED = 20261223
 OFFSETS = range(0, 64, 8)
 SAFE = ("fence_pre", "fence_mid", "mask_ok")
 LEAK = ("fence_post", "fence_else", "mask_wide", "mask_reg")
+EARLY = ("fence_load", "fence_entry")   # leak
 FENCE = "\tlfence"
 GPR = {r: r for r in "rax rbx rcx rdx rsi rdi rbp r8 r9 r10 r11 r12 r13 r14 r15".split()}
 GPR.update({"e" + r[1:]: r for r in list(GPR) if not r[1].isdigit()})
@@ -108,6 +111,21 @@ def fence_in_window(tr, w, flush, pc) -> bool:
     return ("pc", pc) in tr[i0:it]
 
 
+def first_read(tr, w, flush) -> int:
+    """Index in the trace of the first read of a flushed line."""
+    fl = {a // 64 for a, _ in flush}
+    return next(i for i, e in enumerate(tr) if e[0] == "r" and e[1] // 64 in fl)
+
+
+def fence_before_bound(tr, w, flush, pc) -> bool:
+    """The instruction at pc runs, and up to the transmit only before any flushed line is read. A fence after
+    such a read would wait for the line, and the bound would then be cached when it is loaded."""
+    ia = next(i for i, e in enumerate(tr) if e == ("pc", w["access_pc"]) and i > first_read(tr, w, flush))
+    it = next(i for i in range(ia, len(tr)) if tr[i] == ("pc", w["transmit_pc"]))
+    at = [i for i in range(it) if tr[i] == ("pc", pc)]
+    return bool(at) and at[-1] < first_read(tr, w, flush)
+
+
 def fences(text, code, w, flush, twin) -> tuple[dict, dict]:
     ins = list(S.MD.disasm(code, 0))
     pcs = [i.address for i in ins]
@@ -117,6 +135,9 @@ def fences(text, code, w, flush, twin) -> tuple[dict, dict]:
     at = {"fence_pre": pcs.index(w["access_pc"]), "fence_mid": pcs.index(w["transmit_pc"]),
           "fence_post": pcs.index(w["transmit_pc"]) + 1, "fence_else": pcs.index(other)}
     good, out, v0 = {}, {}, w["alphabet"][0]["value"]
+    tr = forced(L.World(code), w, v0)
+    at["fence_load"] = pcs.index(next(e[1] for e in tr[first_read(tr, w, flush)::-1] if e[0] == "pc"))
+    at["fence_entry"] = int(ins[0].mnemonic == "endbr64")
     for (kind, k), c in zip(at.items(), C.assemble([insert(text, k, FENCE) for k in at.values()])):
         c = c[0]
         q = pcs_of(c)
@@ -128,6 +149,8 @@ def fences(text, code, w, flush, twin) -> tuple[dict, dict]:
             out[kind] = "same program as another variant"
         elif fence_in_window(forced(m, w2, v0), w2, flush, q[k]) != (kind in SAFE):
             out[kind] = "fence is on the wrong side of the window"
+        elif kind in EARLY and not fence_before_bound(forced(m, w2, v0), w2, flush, q[k]):
+            out[kind] = "fence does not run before the bound is first read"
         elif (e := CW.check(c, w2)) != "ok" or (e := F.replay(m, w2)):
             out[kind] = e
         else:
@@ -208,7 +231,7 @@ def masks(i, text, code, w) -> tuple[dict, dict]:
 
 def prepare(args) -> dict:
     """Everything one function contributes; offsets is empty, or the list to stage."""
-    r, text, offsets, parent = args
+    r, text, offsets, parent, *early = args
     code = C.assemble([text])[0][0]
     _, p = F.prepare((r, text, code))
     w = p["world"]
@@ -233,7 +256,7 @@ def prepare(args) -> dict:
                 out["left_out"][f"offset {d}"] = str(e)
     if parent:
         out["parent"] = pair(w, p["flush"], p["shared_line"])
-        for good, bad in (fences(text, code, w, p["flush"], twin), masks(r["id"], text, code, w)):
+        for good, bad in (fences(text, code, w, p["flush"], twin), ({}, {}) if early else masks(r["id"], text, code, w)):
             out["variants"].update(good)
             out["left_out"].update(bad)
     return out
@@ -252,6 +275,7 @@ def main(argv=None):
     for k in ("--functions", "--lift", "--result", "--out"):
         ap.add_argument(k, required=True)
     ap.add_argument("--controls", default=str(PDIR / "results/controls_lift.jsonl"))
+    ap.add_argument("--early", action="store_true", help="part C only")
     ap.add_argument("--workers", type=int, default=5)
     a = ap.parse_args(argv)
     rows = {f["function"]: f for f in json.loads(Path(a.result).read_text())["functions"]}
@@ -260,14 +284,16 @@ def main(argv=None):
     for i in par:
         if rows[i]["moved"]:
             todo[i] = [d for d in OFFSETS if d != rows[i]["moved"]]
+    if a.early:
+        todo = {i: [] for i in par}
     R = {r["id"]: r for r in map(json.loads, open(a.lift)) if r["id"] in todo}
     T_ = {r["id"]: r["text"] for r in map(json.loads, open(a.functions)) if r["id"] in todo}
     out = Path(a.out)
     meta = F.begin(out, a.controls)
     with cf.ProcessPoolExecutor(a.workers) as ex:              # parents first: they take longest
         order = sorted(todo, key=lambda i: (i not in par, i))
-        done = list(ex.map(prepare, [(R[i], T_[i], todo[i], i in par) for i in order]))
-    st, left = collections.Counter(), {}
+        done = list(ex.map(prepare, [(R[i], T_[i], todo[i], i in par, *([True] if a.early else [])) for i in order]))
+    st, left, part = collections.Counter(), {}, "C" if a.early else "B"
     for p in done:
         i, f = p["id"], rows[p["id"]]
         left.update({f"{i} {k}": v for k, v in p["left_out"].items()})
@@ -275,10 +301,10 @@ def main(argv=None):
         def put(part, variant, x, q, moved):
             meta["jobs"].append(F.write(out, f"func_v1/{i}/{variant}", x["code"], x["world"], q["flush"], {
                 "role": None, "part": part, "function_id": i, "variant": variant, "offset": moved,
-                "predicted": "safe" if variant.endswith("twin") or variant in SAFE else "leak" if part == "B" else None,
+                "predicted": "safe" if variant.endswith("twin") or variant in SAFE else "leak" if part != "A" else None,
                 "edit": x.get("edit"), "shared_line": q["shared_line"],
                 **{k: f[k] for k in ("distinct", "package", "opt", "bound_from", "x_in", "use", "window_insns", "calls")}}))
-            st[part, variant if part == "B" else f"offset {moved} {variant.split('_')[1]}"] += 1
+            st[part, variant if part != "A" else f"offset {moved} {variant.split('_')[1]}"] += 1
         for d, q in p["offsets"].items():
             for side in ("body", "twin"):
                 put("A", f"off{d}_{side}", q[side], q, d)
@@ -287,10 +313,10 @@ def main(argv=None):
             if (q["body"]["world"].get("moved", 0), q["shared_line"]) != (f["moved"], f["shared_line"]):
                 raise SystemExit(f"{i}: the parent's world is not the first run's")
             for side in ("body", "twin"):
-                put("B", side, q[side], q, f["moved"])
-            for kind in (*SAFE, *LEAK):
+                put(part, side, q[side], q, f["moved"])
+            for kind in (*SAFE, *LEAK, *(EARLY if a.early else ())):
                 if kind in p["variants"]:
-                    put("B", kind, p["variants"][kind], q, f["moved"])
+                    put(part, kind, p["variants"][kind], q, f["moved"])
     sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
     meta.update(front_end="func_v1", stage_version=VERSION, left_out=left,
                 inputs={"functions": sha(a.functions), "lift": sha(a.lift), "result": sha(a.result),

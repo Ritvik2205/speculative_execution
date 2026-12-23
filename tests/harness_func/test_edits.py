@@ -88,3 +88,40 @@ def test_window_reaches_the_transmit_after_the_access():
     tr = [("pc", 0), ("r", 64, 4), ("pc", 1), ("pc", 3), ("pc", 4), ("pc", 5), ("pc", 3), ("pc", 4)]
     assert E.fence_in_window(tr, w, [(64, 4)], 4)
     assert not E.fence_in_window(tr[:5] + [("pc", 5), ("pc", 3), ("pc", 9)], w, [(64, 4)], 9)
+
+
+def test_early_fences_come_before_the_bound_is_read(fam):
+    code, p = fam
+    v, w = p["variants"], p["parent"]["body"]["world"]
+    early = [k for k in E.EARLY if k in v]
+    assert early
+    pcs, flush = E.pcs_of(code), p["parent"]["flush"]
+    for k in early:
+        e = v[k]
+        q = E.pcs_of(e["code"])
+        assert e["edit"]["before_insn"] < pcs.index(w["bound_pc"]) and CW.check(e["code"], e["world"]) == "ok"
+        tr = E.forced(L.World(e["code"]), e["world"], w["alphabet"][0]["value"])
+        assert E.fence_before_bound(tr, e["world"], flush, q[e["edit"]["before_insn"]])
+
+
+def test_a_fence_after_a_read_of_the_flushed_line_is_not_early():
+    w = {"bound_pc": 3, "bound_occurrence": 1, "access_pc": 4, "transmit_pc": 5}
+    tr = [("pc", 0), ("pc", 1), ("r", 72, 4), ("pc", 2), ("r", 64, 4), ("pc", 3), ("pc", 4), ("pc", 5), ("pc", 0)]
+    assert E.fence_before_bound(tr, w, [(64, 4)], 0)             # its run after the transmit does not matter
+    assert not E.fence_before_bound(tr, w, [(64, 4)], 2)         # address 72 is in the flushed line
+    assert not E.fence_before_bound(tr, w, [(64, 4)], 9)         # never runs
+
+
+def test_early_scorer():
+    ctl = {"role": "positive", "expected": "leak", "control_kind": "load", "transmit_kind": "load"}
+    vs = ["body", "twin", "fence_pre", "fence_post", "fence_load", "fence_entry"]
+    jobs = [{"id": R.POSCTL["load"], **ctl}] + [{"id": v, "variant": v, "role": None, "function_id": "f", "part": "C",
+            "transmit_kind": "load", "distinct": "p:f", "package": "p", "opt": "-O2", "calls": 0} for v in vs]
+    runs = []
+    for rep in range(10):
+        for t in (2, 1):
+            runs += [_run(R.POSCTL["load"], ph, t, t == 2, rep) for ph in ("posctl_start", "controls", "posctl_end")]
+            runs += [_run(v, "programs", t, v in ("body", "fence_post", "fence_load") and t == 2, rep) for v in vs]
+    f, = SE.score(jobs, runs, R.harness_verdicts())["families"]
+    assert f["labels"]["fence_load"] == "leak" and f["labels"]["fence_entry"] == "no_leak_seen"
+    assert ["fence_load", "twin"] in f["contrasts"] and f["against_prediction"] == ["fence_entry"]
