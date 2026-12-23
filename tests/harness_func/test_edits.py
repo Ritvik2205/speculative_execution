@@ -80,3 +80,11 @@ def test_scorer(parent, hits, label, contrasts):
     assert f["labels"] == label and len(f["contrasts"]) == contrasts and f["counts"] == bool(parent)
     assert res["offsets"][0]["result"] == "leak" and res["offsets"][0]["moved_version_leaked"] == bool(parent)
     assert f"Part A: {parent} of 1" in SE.table(res)
+
+
+def test_window_reaches_the_transmit_after_the_access():
+    """In a loop the transmit's instruction also runs before the access; a fence there is inside the window."""
+    w = {"bound_pc": 1, "bound_occurrence": 1, "access_pc": 5, "transmit_pc": 3}
+    tr = [("pc", 0), ("r", 64, 4), ("pc", 1), ("pc", 3), ("pc", 4), ("pc", 5), ("pc", 3), ("pc", 4)]
+    assert E.fence_in_window(tr, w, [(64, 4)], 4)
+    assert not E.fence_in_window(tr[:5] + [("pc", 5), ("pc", 3), ("pc", 9)], w, [(64, 4)], 9)

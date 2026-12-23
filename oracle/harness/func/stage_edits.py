@@ -26,7 +26,7 @@ from oracle.harness.func import lift as L
 from oracle.harness.func import stage_func as F
 from oracle.harness.pointer.stage_template import HERE as PDIR
 
-VERSION = "func-edits@1"
+VERSION = "func-edits@2"             # @1 (run 261223_173217) ended the window at the transmit pc's first run
 SEED = 20261223
 OFFSETS = range(0, 64, 8)
 SAFE = ("fence_pre", "fence_mid", "mask_ok")
@@ -101,7 +101,8 @@ def at_offset(m: L.World, code: bytes, w0: dict, sites, consts, d: int) -> tuple
 def fence_in_window(tr, w, flush, pc) -> bool:
     """The instruction at pc runs after the flushed bound is loaded and before the transmit."""
     ib = [i for i, e in enumerate(tr) if e == ("pc", w["bound_pc"])][w["bound_occurrence"] - 1]
-    it = next(i for i in range(ib, len(tr)) if tr[i] == ("pc", w["transmit_pc"]))
+    ia = next(i for i in range(ib, len(tr)) if tr[i] == ("pc", w["access_pc"]))    # in a loop the transmit's
+    it = next(i for i in range(ia, len(tr)) if tr[i] == ("pc", w["transmit_pc"]))   # pc can also run before the access
     fl = {a for a, _ in flush}
     i0 = max((i for i in range(ib) if tr[i][0] == "r" and tr[i][1] in fl), default=ib)
     return ("pc", pc) in tr[i0:it]

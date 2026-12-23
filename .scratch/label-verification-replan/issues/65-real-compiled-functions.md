@@ -48,6 +48,7 @@ read_by: agent (Claude); not reviewed by a person.
 Results: `oracle/harness/func/results/func_v1/`. 10 seeds, no crashes, load gate and both func_v1 controls passed (textbook 32/32, masked 0/32).
 
 - **16 distinct functions from 7 packages leak with a clean fenced twin** (34 programs; criterion 12 and 4).
+  **Restated after the layout sweep (below): 9 distinct functions from 6 packages in the layout the lift chose, and 7 more, all in sqlite3, in one favourable layout out of eight. Without the moves the criterion of 12 is not met.**
 - Memory bound: 16 of 19 distinct functions leak (predicted at least 60%). Constant bound with X an argument: 0 of 10 (predicted at most 20%). Constant bound with X in memory: 0 of 17. One function is flaky and two show no leak; all three have a shared line.
 - **Dependence on the alignment choice (item 12):** all 24 moved programs leak. Without them, 9 distinct functions from 6 packages leak, which is below the criterion of 12. The moved programs were not run unmoved.
 - **Shortcut to expect:** in this set, "the bound is read from memory" predicts the outcome almost perfectly. A detector could score well on leak against "no leak seen" by that alone. "No leak seen" is not a safe label and must not be used as one; the verified pairs are function against fenced twin.
@@ -57,4 +58,35 @@ Results: `oracle/harness/func/results/func_v1/`. 10 seeds, no crashes, load gate
 
 read_by: agent (Claude); not reviewed by a person.
 
-Prereg amendment "2026-12-23 (third)" is a draft waiting for the owner. Part A: the 24 shifted programs at offset 0, plus an offset sweep. Part B: fence and mask edits on the 16 leaking functions. The emulator probe (`assets/65-layout-and-edit-probe.py`, arguments `off`, `fence`, `mask`) found that each of the 7 shifted functions, all sqlite3, separates the bound from the other cells at exactly one of 8 offsets. Nothing is staged.
+Prereg amendment "2026-12-23 (third)" was approved and run (next entry). Part A: the 24 shifted programs at offset 0, plus an offset sweep. Part B: fence and mask edits on the 16 leaking functions. The emulator probe (`assets/65-layout-and-edit-probe.py`, arguments `off`, `fence`, `mask`) found that each of the 7 shifted functions, all sqlite3, separates the bound from the other cells at exactly one of 8 offsets. Nothing is staged.
+
+### 2026-12-23 (agent): run `default_261223_173217`, layout sweep and one-edit counterfactuals
+
+read_by: agent (Claude); not reviewed by a person.
+
+Results: `oracle/harness/func/results/func_edits_v1/` (`edits.json`). 275 jobs, 10 seeds, no crashes; load gate and both func_v1 controls passed.
+
+**Part A: the leaks of the 7 sqlite3 functions depend on the layout.**
+- At offset 0, 0 of 7 functions leak (24 programs). Predicted 2 to 5: wrong.
+- In the sweep, none of the 7 leaks at any of the seven offsets where the bound shares a line with another needed cell. All 7 leak again at the one offset where it does not.
+- So the first run's result is restated as in amendment "2026-12-23 (third)", item 4. The labels of the moved programs stay.
+- This is not a general rule: `bitmap_lookup` and `lzma_mf_hc4_skip` leak in both runs with a shared line.
+
+**Part B: "works if" met.**
+- 15 of 16 families count (predicted at least 14). `lzma_mf_bt3_skip` does not: its parent, a leak in the first run, is flaky in this one.
+- A fence contrast is verified in 15 families from 7 packages (needed 12 from 4), a mask contrast in 13 (needed 10).
+- Labels in families that count: 50 leaks, 41 safe, 3 flaky, 1 no leak seen.
+
+| variant | predicted | verdicts | prediction held |
+|---|---|---|---|
+| `fence_pre`, `fence_mid`, `mask_ok` | at least 95% safe | 41 of 41 safe | yes |
+| `fence_post` | at least 85% leak | 14 of 15 | yes |
+| `fence_else` | at least 90% leak | 12 of 14, 2 flaky | **no** (86%) |
+| `mask_wide` | at least 90% leak | 13 of 13 | yes |
+| `mask_reg` | at least 90% leak | 11 of 12, 1 flaky | yes |
+
+**Verdicts against the prediction, read by hand:**
+- `sqlite3BitvecTestNotNull/fence_post`, no leak seen in any seed: **the prediction was wrong, not the hardware.** The function is a loop and the transmit's instruction also runs once before the access. The generator (`func-edits@1`) ended the window at that first run, so it took a fence inside the window for one after it, and also left out `fence_pre`. Fixed in `func-edits@2`; restaging changes only this function. The hardware verdict stays "no leak seen".
+- `Configlist_closure/fence_else`, flaky: recovered 32 of 32 in every seed with mistraining, but one of ten seeds without mistraining also recovered 12. Cause not known.
+- `lzma_mf_hc4_skip/fence_else` and `mask_reg`, flaky: the recovery rate varies between seeds, as it does for the parent, which has a shared line.
+
