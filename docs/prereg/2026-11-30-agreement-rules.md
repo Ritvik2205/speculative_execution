@@ -662,3 +662,33 @@ No counterfactual variant has run on hardware.
 
     The second is close to perfect on this set by construction. So this set can show that a detector *reads* data flow and position. It cannot show that a learned detector beats program analysis. That claim needs data whose outcome analysis does not already decide, such as real compiled functions or cases near the end of the speculation window.
 11. **Limits stated with every result.** One CPU, one template, one mechanism class (PHT), realised bodies from one origin, attacker register known. The mask constants are tied to the template's address of `arr`.
+
+### 2026-12-23 (second, DRAFT, not approved): whole compiled functions, front end `func_v1`
+
+**Status: DRAFT by the agent. Nothing below may run on hardware until the owner approves it.** Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
+
+What was seen before writing this:
+- the emulator-only census and lift of item 2, including the names of the functions that lift;
+- the source assembly was compiled in November 2026 for the benign pool, **before** this list was fixed. So the project list was not chosen blind. It is every package with x86-64 assembly in that build tree, with none removed.
+
+No whole function has run on hardware, and the driver of item 4 is not written.
+
+1. **Why a new front end.** `pht_v1` supplies its own bounds check. A real function brings its own, so it must run whole.
+2. **Population.** Debian trixie source packages, gcc 14.2.0, at these versions: bash 5.2.37-2, bzip2 1.0.8-6, cjson 1.7.18-3.1+deb13u1, dash 0.5.12-12, diffutils 1:3.10-4, expat 2.8.3-1~deb13u1, gawk 1:5.2.1-2, gzip 1.13-1+deb13u1, json-c 0.18+ds-1, less 668-1, libpng1.6 1.6.48-1+deb13u5, libsodium 1.0.18-1+deb13u1, libuv1 1.50.0-2, libyaml 0.2.5-2, lua5.4 5.4.7-1, lz4 1.10.0-4, make-dfsg 4.4.1-2, nano 8.4-1+deb13u1, pcre2 10.46-1~deb13u2, procps 2:4.0.4-9, sqlite3 3.46.1-7+deb13u2, tinyxml2 11.0.0+dfsg-1, xz-utils 5.8.1-1+deb13u1, zlib 1:1.3.dfsg+really1.3.1-1. The optimisation level is read from the compiler's own record in each file.
+   - `func-corpus@1`: 24,834 functions with distinct text. Edits: jumps out of the function go to a `ret`, calls go to a stub returning 0. Both are recorded.
+   - `func-census@1`: 417 functions with a bound, access and load transmit of their own.
+   - `func-lift@2` (seed 20261223): **144 functions wrappable, 49 distinct** by package and name, from 9 packages. All 208 worlds pass a separate re-check (`check_worlds.py`). `lift.jsonl` sha256 `e990d7f65e306f38d3a6bcec09838e2718c1d8a064dfa6de787bb9ce47a6e372`.
+   - An abstaining function gets no label.
+   - Kernel functions before and after an `array_index_nospec` patch, and clang builds with and without speculative load hardening, need a dated addendum with their own counts before they run.
+3. **The secret** is the cell the access reads for the attack X. No X in the lift's sweep (0 to 255 and the constants in the code) reads it without speculation.
+4. **Driver.** The world is the lift's register and memory list, rewritten before every round. Training calls use the lift's training X, attack calls the attack X, and only X differs. Flushed before each call: the memory cells the bound's compare reads, and the alphabet lines. Timing, seeds, trials, thresholds and the no-mistraining test are those of the `pht_v1` driver.
+5. **One world per function:** a memory bound before a constant one, then the fewest instructions between bound and transmit.
+6. **Labels.**
+   - **Leak:** the planted value is recovered under the `pht_v1` decision rule and is not recovered without mistraining. Recorded as tier A, front end `func_v1`.
+   - **Safe:** only the fenced twin (one `lfence` at the start of the bound's trained side) of a function that leaked on the same boot, when the twin is not recovered.
+   - **No recovery on the unfenced function is not a safe label.** It is reported as "no leak seen".
+7. **Controls:** the `pht_v1` load gate, plus two hand-written functions through this front end: a textbook memory-bound function that must leak, and the same function with a correct index mask that must not.
+8. **Works if** at least 12 distinct functions from at least 4 packages leak and have a clean twin.
+9. **Predictions.** At least 60% of memory-bound functions leak. At most 20% of constant-bound functions whose X is a register argument leak, because their bound resolves without waiting for memory.
+10. **Distinct and split.** Count by package and function name. Builds of one function are one cluster, and the package is the origin for the split.
+11. **Limits stated with every result.** The world is synthetic: a leak shows that the compiled code can leak when X is attacker-controlled and the bound is slow. It does not show a vulnerability in the package. Callers, real argument ranges and the stubbed calls are not modelled. A transmit whose byte-sized secret spans fewer than 4 probe lines cannot be measured and abstains.
