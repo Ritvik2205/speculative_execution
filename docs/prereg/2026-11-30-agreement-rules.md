@@ -702,7 +702,7 @@ When this was approved, no whole function had run on hardware and the driver of 
 
 ### 2026-12-23 (third): memory layout of the shifted functions, and one-edit counterfactuals on real functions
 
-**Status: draft by the agent, waiting for the owner's approval. Nothing here runs until this line reads "Approved".** Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
+**Status: Approved by the owner, 2026-12-23, as drafted (including item 9, which widens the safe label to early fences and the correct mask).** Drafted by the agent. Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
 
 What was seen before writing this:
 - the full result of the first `func_v1` run (`default_261223_075148`): 16 distinct functions from 7 packages leak with a clean twin;
