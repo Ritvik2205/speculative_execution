@@ -602,3 +602,63 @@ No label has been assigned under this rule yet.
 9. **Not decided here.** Whether `pht_v1` and `pht_self` bodies are pooled as one PHT class for training. The proposal is to pool them and record the template on each label.
 
 Open question for the owner: building 3(b)–(d) is about 1–2 days of Mac work, the emulator search being the largest part. The cores are already tier H1 without it.
+
+### 2026-12-23: victim-code scope, leak chains, and one-edit counterfactuals
+
+**Status: Approved by the owner, 2026-12-23, as drafted (including item 4, batch 3, and item 1's exclusion of the tier-H1 L1TF and stale-data labels from training).** Drafted by the agent. Ticket: "One-edit counterfactuals of template leaks" (`.scratch/label-verification-replan/issues/64-one-edit-counterfactuals.md`).
+
+What was seen before writing this:
+- the results of template batches 1 and 2 (673 template leaks), and the staged, not yet run, batch 3;
+- in all 673 batch 2 programs, leak and fenced twin differ by one `lfence` in the template's gate, so the two bodies are the same text;
+- the leak chains of those bodies (item 3), and the emulator-only output of the counterfactual generator (item 5), including which edits it left out;
+- the detector scores on the frozen PHT set and on the hard-negative probe set (tickets 52, 53).
+
+No counterfactual variant has run on hardware.
+
+1. **Scope: victim code.** The detector finds code that leaks under speculation, not programs that carry out an attack. Proposed consequences:
+   - v54/v55 rows that come from proof-of-concept attack programs are not training or test data for it. Timer or flush instructions appear in 197 of 197 L1TF rows, 179 of 206 MDS, 245 of 327 V4, 7 of 595 V1 and 0 of 3,851 benign rows (train and test together), so those classes can be told apart by their measurement code.
+   - Tier-H1 L1TF and stale-data labels keep their tier and stay on record. They do not enter detector training without a further amendment.
+   - Detector claims are limited to PHT until another class has verified victim-code data.
+2. **Training unit (replaces "Training unit: the body" in "the sure-gadget set", item 8, and in ticket 58, items 5 and (d)).** The unit is the **gadget function as run**: the template's gate and the body together. The body alone does not determine the label. A gate-fenced twin may be used only in this form. It is reported as its own kind and never as the only safe kind.
+3. **Distinct (replaces the canonical core as the primary count in item 8 of "the sure-gadget set").** Distinct means the **leak chain** (`gen/chain.py`, `leak-chain@1`): the instructions that are derived from the attacker register and needed by the transmit's address, with registers renamed, operand-size suffixes dropped, and the transmit reduced to its address. Def-use edges cover registers, flags and memory, on the emulated mispredicted path.
+   - Restated counts: batches 1 and 2 hold 673 template leaks with **85 distinct chains** (1 body has no chain this module can state).
+   - The commonest chain, `mov (A) ; T (n0)`, covers 431 of the 673 bodies staged in batch 2.
+   - The target of ≥100 distinct leaking bodies is now counted in chains, so it is **not met**. Canonical-core counts are still reported beside it.
+   - Split clusters: bodies that share a chain are joined, in addition to the existing joins.
+   - **Origins:** all bodies of one realiser over one corpus are one origin. The realiser assigns registers at random and its input windows have their branches removed, so the source package is not an origin.
+4. **Batch 3 is replaced.** The staged 876 bodies do not run. In their place run the 65 bodies that each bring a chain not in batches 1 or 2 (`gen/select_batch.py --by-chain`, output `oracle/build/gated_gen_v3/batch3_newchain.jsonl`).
+5. **Counterfactual variants (`gen/counterfactual.py`, `counterfactual@1`, seed 20261223).** The parent is a template leak. Each variant changes one operand or inserts one instruction in the body:
+
+   | variant | edit | predicted |
+   |---|---|---|
+   | `cut_transmit` | the transmit's address register is replaced by another register of the body | safe |
+   | `cut_access` | the access's address register is replaced the same way | safe |
+   | `rewire_off` | a register off the leak chain is replaced the same way | leak |
+   | `fence_pre` | `lfence` just before the access | safe |
+   | `fence_mid` | `lfence` just before the transmit | safe |
+   | `fence_post` | `lfence` just after the transmit | leak |
+   | `mask_ok` | `andq $0x30004f` on the attacker pointer, first line of the body | safe |
+   | `mask_wide` | the same instruction with `$0x3fffff` | leak |
+   | `mask_reg` | the same instruction and constant on another register | leak |
+
+   Contrasts (leak / safe): parent and `rewire_off` against each `cut_*`; `fence_post` against `fence_pre` and `fence_mid`; `mask_wide` and `mask_reg` against `mask_ok`. Both sides of every contrast have the same opcodes and the same length.
+
+   This allows `lfence` inside a body for these three variants only (an exception to body rule 4 of "the sure-gadget set").
+6. **Emulator checks before staging.** All variants keep the parent's attack input, training inputs and planted values. A leak side must send every planted value to its own probe line and to no other. A safe side must run identically for every planted value and touch no probe line. On both, no input may depend on the plant, fault or leave mapped memory without speculation, and the harness call sequence must replay. An edit that fails is dropped and the next candidate is tried in seeded order. There are no hand edits. The emulator does not model `lfence`, so the fence predictions rest on position alone.
+7. **Labels.** One hardware verdict per variant (amendment 2026-12-21), 10 seeds. **The prediction is never the label.** A family counts only if, on the same boot, the load gate passed, the parent leaked again, and the gate-fenced twin and both null bodies are safe. A variant whose verdict contradicts its prediction keeps the hardware label and is listed for reading by hand.
+   - Scorer: `oracle/harness/pointer/score_counterfactual.py`.
+   - This uses hardware alone for safe labels, as amendment 2026-12-21 does. The Spectector condition in item 7 of "the sure-gadget set" is not applied.
+8. **Pilot.** 30 families, one parent per chain, taken in seeded order from the chains for which all nine variants pass item 6 (76 of 85). This selection is a stated limit: chains with an incomplete family are left out of the pilot. Stage: 397 jobs including 7 gate controls, families file sha256 `59534953f160130e81f8799b5017b17db2609237fee1f8e700c751c2a84912cd`.
+   - **Works if** at least 25 of 30 families count, and in at least 25 families at least one contrast of each of the three groups (rewire, fence position, mask) is verified on both sides.
+   - If it works, the same procedure runs on every chain. If not, the disagreements are read before anything else is generated.
+9. **Predictions.**
+   - At least 28 of 30 parents leak again.
+   - `cut_transmit`, `cut_access` and `mask_ok`: at least 95% safe among families that count.
+   - `rewire_off`, `mask_wide` and `mask_reg`: at least 90% leak.
+   - `fence_pre` and `fence_mid`: at least 95% safe. `fence_post`: at least 85% leak (the least certain, because the fence also changes the timing of the training calls).
+10. **Mandatory baselines, added to ticket 22's list.**
+    - **Taint rule:** a chain from an attacker-controlled load to an address, with fences and masks ignored.
+    - **Prediction column:** the emulator check plus the fence-position rule of item 5.
+
+    The second is close to perfect on this set by construction. So this set can show that a detector *reads* data flow and position. It cannot show that a learned detector beats program analysis. That claim needs data whose outcome analysis does not already decide, such as real compiled functions or cases near the end of the speculation window.
+11. **Limits stated with every result.** One CPU, one template, one mechanism class (PHT), realised bodies from one origin, attacker register known. The mask constants are tied to the template's address of `arr`.
