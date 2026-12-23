@@ -37,7 +37,14 @@ Run `default_261223_071246` (i5, SMT off, 10 seeds), results in `oracle/harness/
 
 - 30 of 30 families count (criterion 25), and all 30 have a verified contrast in each of the three groups (criterion 25).
 - 269 of 270 variants have the predicted verdict: `cut_transmit`, `cut_access`, `fence_pre`, `fence_mid` and `mask_ok` 30/30 safe; `fence_post`, `mask_wide` and `mask_reg` 30/30 leak; `rewire_off` 29/30 leak.
-- The exception, `g3_benign_realized_5522/rewire_off`, crashed in all 20 processes and has no label. The emulator check did not predict the crash; the cause is not known.
+- The exception, `g3_benign_realized_5522/rewire_off`, crashed in all 20 processes and has no label. Cause: the edited store goes through a negative pointer, to the top page, which the emulator backs and the i5 process cannot map. `replay_rounds` now rejects such addresses.
 - Not shown: the prediction rule is right on every variant that ran, so this set tests whether a detector reads data flow and position. It cannot show that a learned detector beats that rule (amendment item 10).
 
-Next, by amendment item 8: the same procedure on every chain. First find the crash.
+Next, by amendment item 8: the same procedure on every chain. 
+
+### 2026-12-23 (agent): new-chain batch (65 bodies)
+
+read_by: agent (Claude); not reviewed by a person.
+
+`oracle/harness/pointer/results/template_batch3_newchain/`: 59 of 65 are template leaks, 4 show no leak, 1 flaky, 1 broken. Each brings a chain not in batches 1 and 2, so there are now 85 + 59 = 144 distinct leak chains. This passes the 100-chain count of "the sure-gadget set". The same target also asks for 30 independent origins, and by amendment 2026-12-23, item 3, realised bodies are one origin, so that part is not met.
+

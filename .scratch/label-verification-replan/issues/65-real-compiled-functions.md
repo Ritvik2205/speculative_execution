@@ -1,7 +1,7 @@
 # Real compiled functions
 
 Type: task
-Status: claimed (amendment approved 2026-12-23; driver written, stage on the i5; hardware run pending)
+Status: claimed (amendment approved 2026-12-23; driver written, stage on the i5; run 2026-12-23 met its criterion)
 Blocked by: none
 Label: wayfinder:task
 Map: ../map.md
@@ -34,3 +34,22 @@ Steps:
 2. Copy `out/<run>/` and `jobs.json` into `oracle/harness/func/results/func_v1/`, then `python3 -m oracle.harness.func.score_func oracle/harness/func/results/func_v1`.
 
 Next: the run; kernel addendum.
+
+### 2026-12-23 (agent): kernel patch pairs give no usable function
+
+read_by: agent (Claude); not reviewed by a person.
+
+175 of 210 function sides were rebuilt with exactly the stored instructions; 35 no longer build. Of the 175, 50 pass the corpus rules (20 before, 30 after the patch). 102 are excluded as segment-relative (`%gs` per-CPU data). 2 have an indexed load chain, 4 have any load chain, and **none is wrappable**. So `func_v1` has no kernel addendum for now. Modelling `%gs` as a fixed world address would bring back most of the excluded ones, as a third recorded edit; that needs an amendment.
+
+### 2026-12-23 (agent): run `default_261223_075148`, "works if" met
+
+read_by: agent (Claude); not reviewed by a person.
+
+Results: `oracle/harness/func/results/func_v1/`. 10 seeds, no crashes, load gate and both func_v1 controls passed (textbook 32/32, masked 0/32).
+
+- **16 distinct functions from 7 packages leak with a clean fenced twin** (34 programs; criterion 12 and 4).
+- Memory bound: 16 of 19 distinct functions leak (predicted at least 60%). Constant bound with X an argument: 0 of 10 (predicted at most 20%). Constant bound with X in memory: 0 of 17. One function is flaky and two show no leak; all three have a shared line.
+- **Dependence on the alignment choice (item 12):** all 24 moved programs leak. Without them, 9 distinct functions from 6 packages leak, which is below the criterion of 12. The moved programs were not run unmoved.
+- **Shortcut to expect:** in this set, "the bound is read from memory" predicts the outcome almost perfectly. A detector could score well on leak against "no leak seen" by that alone. "No leak seen" is not a safe label and must not be used as one; the verified pairs are function against fenced twin.
+- 8 of the 16 contain a stubbed call.
+

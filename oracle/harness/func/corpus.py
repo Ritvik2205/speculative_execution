@@ -181,10 +181,25 @@ def _file(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--debian", type=Path, required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--debian", type=Path)
+    g.add_argument("--linux", type=Path, help="realworld.rebuild_linux_asm output (before/after patch functions)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=5)
     a = ap.parse_args(argv)
+    if a.linux:
+        why = collections.Counter()
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        with open(a.out, "w") as f:
+            for r in map(json.loads, open(a.linux)):
+                v, info = victim(r["text"], r["function"])
+                why[r["side"], "kept" if v else info] += 1
+                if v:
+                    f.write(json.dumps({**r, "text": v, "edits": info,
+                                        "calls": sum(".Lout_call" in l and ":" not in l for l in v),
+                                        "text_sha1": hashlib.sha1("\n".join(v).encode()).hexdigest()}) + "\n")
+        print(*(f"{v:5d}  {k}" for k, v in sorted(why.items())), sep="\n")
+        return
     jobs = []
     for d in sorted(a.debian.expanduser().iterdir()):
         m = re.match(r"(.+)-amd64-gcc(-O0-hoff)?$", d.name)
