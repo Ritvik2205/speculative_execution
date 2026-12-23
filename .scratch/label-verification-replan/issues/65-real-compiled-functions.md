@@ -53,3 +53,8 @@ Results: `oracle/harness/func/results/func_v1/`. 10 seeds, no crashes, load gate
 - **Shortcut to expect:** in this set, "the bound is read from memory" predicts the outcome almost perfectly. A detector could score well on leak against "no leak seen" by that alone. "No leak seen" is not a safe label and must not be used as one; the verified pairs are function against fenced twin.
 - 8 of the 16 contain a stubbed call.
 
+### 2026-12-23 (agent): draft amendment for the next run
+
+read_by: agent (Claude); not reviewed by a person.
+
+Prereg amendment "2026-12-23 (third)" is a draft waiting for the owner. Part A: the 24 shifted programs at offset 0, plus an offset sweep. Part B: fence and mask edits on the 16 leaking functions. The emulator probe (`assets/65-layout-and-edit-probe.py`, arguments `off`, `fence`, `mask`) found that each of the 7 shifted functions, all sqlite3, separates the bound from the other cells at exactly one of 8 offsets. Nothing is staged.

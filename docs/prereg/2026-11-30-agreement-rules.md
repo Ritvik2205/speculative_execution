@@ -699,3 +699,70 @@ When this was approved, no whole function had run on hardware and the driver of 
     - **Bytes:** the driver embeds the exact machine code the emulator checked.
     - **Same program:** builds with the same bytes and the same world run once and are listed as aliases.
     - **Stage:** 179 jobs: 85 programs and their twins, 46 distinct functions, 9 packages, 9 controls. Bounds: memory 37 programs, constant 47, register 1. None of the 144 lifted functions was rejected; 59 are aliases.
+
+### 2026-12-23 (third): memory layout of the shifted functions, and one-edit counterfactuals on real functions
+
+**Status: draft by the agent, waiting for the owner's approval. Nothing here runs until this line reads "Approved".** Ticket: "Real compiled functions" (`.scratch/label-verification-replan/issues/65-real-compiled-functions.md`).
+
+What was seen before writing this:
+- the full result of the first `func_v1` run (`default_261223_075148`): 16 distinct functions from 7 packages leak with a clean twin;
+- an emulator-only probe of both parts below (`assets/65-layout-and-edit-probe.py` of the ticket's folder), whose counts are quoted in items 2 and 6.
+
+No program at another offset and no edited function has run on hardware. The generator and stager for this amendment are not written.
+
+**Part A: how much of the result depends on memory layout?**
+
+1. **Why.** 24 programs (7 distinct functions, all from sqlite3) ran with one object moved by 32 or 56 bytes (second amendment, item 12). All 24 leaked. The other 9 leaking functions, from 6 packages, were not moved. On their own they miss the criterion of 12.
+2. **What the probe shows.** An object can start at 8 offsets within a cache line, in steps of 8 bytes. For each of the 7 functions, exactly one offset puts the bound and the other cells the trained path needs in different lines: 32 for four functions, 56 for three. At the other seven offsets they share a line, so flushing the bound also flushes a pointer that the access needs. All 8 offsets pass every emulator check.
+3. **Programs.**
+   - Primary: all 24 programs and their twins at offset 0, the offset the lift chose.
+   - Sweep: one program per distinct function (item 7) and its twin, at the six remaining offsets.
+   - The moved version runs again on the same boot, as a parent of part B.
+4. **Reading the result.** A function leaks at an offset under the rules of the second amendment, item 6. At offset 0 it counts if at least one of its programs leaks with a clean twin.
+   - **At least 3 of 7 leak at offset 0:** the criterion of 12 functions from 4 packages is also met without moving anything (9 + 3).
+   - **Fewer than 3:** the first run's result is restated everywhere as "9 distinct functions from 6 packages in the layout the lift chose, and 7 more, all in sqlite3, in one favourable layout out of eight".
+   - In both cases the number of leaking offsets out of 8 is reported per function. The first run's labels stay, because each of those programs did leak as run.
+   - If a function's moved version does not leak again on this boot, its offsets are reported but not counted.
+5. **Prediction.** 2 to 5 of the 7 leak at offset 0. This is uncertain: of the 6 shared-line programs in the first run, 3 leaked, 1 was flaky and 2 showed no leak.
+
+**Part B: one-edit counterfactuals on the functions that leaked.**
+
+6. **Why, and which edits.** In the first run, "the bound is read from memory" almost decides the outcome, so a detector could score well by that alone. Here both sides of every contrast are the same function with the same bound, the same opcodes and the same length.
+
+   | variant | edit | predicted | functions where the probe found it |
+   |---|---|---|---|
+   | `fence_pre` | `lfence` just before the access | safe | 15 of 16 |
+   | `fence_mid` | `lfence` just before the transmit | safe | 15 of 16 (in the other it is the twin) |
+   | `fence_post` | `lfence` just after the transmit | leak | 16 of 16 |
+   | `fence_else` | `lfence` at the start of the bound's other side | leak | 16 of 16 |
+   | `mask_ok` | `andq $2^k-1` on one register, on the trained side, up to the access | safe | 14 of 16 |
+   | `mask_wide` | same place and register, larger k | leak | 14 of 16 |
+   | `mask_reg` | same place and constant, another register | leak | 13 of 16 |
+
+   Contrasts (leak / safe): `fence_post` and `fence_else` against `fence_pre`, `fence_mid` and the twin; `mask_wide` and `mask_reg` against `mask_ok`. The two functions with no mask found are `sqlite3_vtab_collation` and `sqlite3_vtab_rhs_value`; the search on the second was cut off by a time limit.
+7. **Parents.** One program per distinct leaking function: an `-O2` build before `-O0`, then the first id in sorted order. The world is the one of the first run, including the move. So 7 of the 16 parents are in the favourable layout of part A.
+8. **Emulator checks before staging.**
+   - Leak side: the world re-check (`check_worlds`) passes, so each planted value reaches its own probe line alone.
+   - `mask_ok`: the forced run is the same for every planted value and touches no probe line.
+   - Every mask: for every X from 0 to 255 and the training X, the run without speculation has the same path and the same memory accesses as the parent's.
+   - Fences: the emulator does not model `lfence`. The prediction rests on position alone: safe if the fence runs between the load of the flushed bound and the transmit on the forced path, leak if it does not.
+   - All: the driver's call sequence replays.
+   - Mask places, registers and constants are tried in seeded order (20261223), taking a place where all three mask variants exist before one where only `mask_ok` and `mask_wide` do. There are no hand edits. An edit that fails is left out with its reason.
+9. **Labels.** Hardware only, 10 seeds, decision rule unchanged. The prediction is never the label.
+   - A family counts only if, on this boot, the load gate and both `func_v1` controls pass, the parent leaks again and the twin is not recovered.
+   - In a family that counts, a variant that is recovered with mistraining and not without is a leak.
+   - `fence_pre`, `fence_mid` and `mask_ok` that are not recovered are **safe**. This extends the second amendment, item 6, which allowed only the twin.
+   - `fence_post`, `fence_else`, `mask_wide` and `mask_reg` that are not recovered are "no leak seen", which is not a safe label.
+   - A verdict that contradicts its prediction is listed for reading by hand.
+10. **Works if** at least 12 of 16 families, from at least 4 packages, count and have a fence contrast verified on both sides, and at least 10 have a mask contrast verified on both sides.
+11. **Predictions.**
+    - At least 14 of 16 parents leak again. The least certain are the three with a shared line: `bitmap_lookup`, `lzma_mf_bt3_skip` and `lzma_mf_hc4_skip`.
+    - In families that count: `fence_pre`, `fence_mid` and `mask_ok` at least 95% safe; `fence_else`, `mask_wide` and `mask_reg` at least 90% leak; `fence_post` at least 85% leak.
+
+**Both parts.**
+
+12. **One run.** One stage and one boot: about 276 jobs (part A 132, part B about 135, controls 9), 20 processes each, about 17 minutes on the i5 at the first run's rate. The final counts and the stage's sha256 are added here after the generator is written and before the run.
+13. **Use.** This set is for testing detectors. It is too small to train on: 16 functions, 7 of them from sqlite3. All variants of one function are one cluster, and the package is the origin. The baselines of the first amendment of this date, item 10, apply. The prediction column is expected to be close to perfect here by construction, so this set cannot show that a learned detector beats program analysis.
+14. **Limits stated with every result.** Those of the second amendment, item 11. In addition:
+    - The functions were chosen because they leaked, so no leak rate for real code follows from this.
+    - `mask_ok` is correct for the bound and the X values of this world. It is not a general fix for the function.
