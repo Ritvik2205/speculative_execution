@@ -114,3 +114,37 @@ read_by: agent (Claude); not reviewed by a person.
 - **Overlap:** no function's text or opcode sequence is in the v57 training or test files. But 734 v57 training rows name one of these packages and all are labelled SAFE, which could push v57-trained models towards "safe" here.
 - **Not scored: GINE** (v57_plain, v57_cfg, v2_labels, v2_pairwise; 10 seeds each). The checkpoints are only on the cluster, which did not answer (SSH banner timeout). `eval/verified/real_functions/submit_gine.sh` submits the 40 jobs.
 - The two checks on the set were chosen after the run and are not panel detectors.
+
+### 2026-12-23 (agent): early-fence run `default_261223_225247`, "works if" met, every prediction held
+
+read_by: agent (Claude); not reviewed by a person. Amendment "2026-12-23 (fourth)", run on the owner's instruction before the owner had read its text.
+
+133 jobs, 2,740 measurements, exit 0, no crashes; load gate and both `func_v1` controls pass. Results: `oracle/harness/func/results/func_early_v1/`.
+
+| variant | predicted | verdicts |
+|---|---|---|
+| `fence_load` | at least 90% leak | 16 of 16 |
+| `fence_entry` | at least 90% leak | 14 of 15, 1 flaky |
+| `fence_pre`, `fence_mid` | at least 95% safe | 31 of 31 |
+| `fence_post` | at least 85% leak | 14 of 15, 1 flaky |
+| `fence_else` | at least 80% leak | 14 of 15, 1 flaky |
+
+- All 16 families from 7 packages count and have both a late and an early contrast (needed 12 from 4). `lzma_mf_bt3_skip`, flaky as a parent last time, leaks now.
+- Repeatability: 89 of 92 repeated programs give the verdict of the third amendment's run (97%, predicted at least 95%). All three changes are between leak and flaky, none between leak and safe.
+- Flaky: `Configlist_closure/fence_post`; `lzma_mf_hc4_skip/fence_else` and `fence_entry` (shared line).
+
+**Detectors** (`eval/verified/real_functions_early/REAL_FUNCTIONS.md`), pair accuracy, 95% cluster bootstrap by function:
+
+| detector | late (83 pairs) | early (88 pairs) | balanced |
+|---|---|---|---|
+| longer, shorter, fewer fences, taint rule, opcode GBM | 0.500 | 0.500 | 0.500 |
+| interior-fence rule | 0.500 | 0.631 [0.565–0.699] | 0.565 |
+| FastSpec, max window | 0.578 [0.487–0.675] | 0.443 [0.378–0.500] | 0.511 |
+| FastSpec, mean window | 0.651 [0.519–0.776] | 0.170 [0.035–0.326] | 0.411 [0.317–0.495] |
+| rule: fence is later | 0.867 | 0.023 | 0.445 |
+| rule: fence is farther from the middle (best rule) | 0.500 | 0.949 | 0.724 |
+
+- **No scored detector meets the condition of item 9** (above 0.5 in both views and above the best position rule).
+- **FastSpec's mean window behaves like the rule "the later fence leaks":** right on most late pairs, wrong on most early ones. Its 0.697 in the third amendment's set was position, not the speculation window.
+- Limits: the early view alone is nearly solved by "the earlier fence leaks" (0.977), so neither view may be quoted without the other. The variants were chosen knowing FastSpec's earlier score.
+- GINE is still not scored: the cluster does not answer. `submit_gine.sh` now covers both sets.
