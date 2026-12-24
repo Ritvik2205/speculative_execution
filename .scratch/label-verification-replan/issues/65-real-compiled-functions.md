@@ -148,3 +148,23 @@ read_by: agent (Claude); not reviewed by a person. Amendment "2026-12-23 (fourth
 - **FastSpec's mean window behaves like the rule "the later fence leaks":** right on most late pairs, wrong on most early ones. Its 0.697 in the third amendment's set was position, not the speculation window.
 - Limits: the early view alone is nearly solved by "the earlier fence leaks" (0.977), so neither view may be quoted without the other. The variants were chosen knowing FastSpec's earlier score.
 - GINE is still not scored: the cluster does not answer. `submit_gine.sh` now covers both sets.
+
+### 2026-12-24 (agent): GINE scored on both sets; pair training taught fence position
+
+read_by: agent (Claude); not reviewed by a person.
+
+40 checkpoints (4 arms, 10 seeds), jobs `3808571`–`3808610`, all completed. Every checkpoint reproduces its recorded test accuracy exactly. A first submission (`3808459`–`3808498`) left out `PYTHONHASHSEED=0` and the 0.005 tolerance these checkpoints were always scored with; 3 of 40 failed the check. All 40 were scored again with both settings, before any score was looked at. Pair scores of the two submissions differ by at most 1e-6.
+
+| arm | first set, fence (76) | mask (24) | late (83) | early (88) | balanced | agrees with "later fence leaks" |
+|---|---|---|---|---|---|---|
+| v57_plain | 0.466 | 0.460 | 0.452 | 0.653 [0.582–0.722] | 0.553 [0.483–0.621] | 40% |
+| v57_cfg | 0.318 | 0.498 | 0.320 | 0.603 [0.527–0.676] | 0.462 [0.419–0.510] | 36% |
+| v2_labels | 0.625 | 0.571 | 0.604 [0.514–0.694] | 0.272 [0.195–0.349] | 0.438 [0.385–0.491] | 69% |
+| v2_pairwise | 0.837 [0.721–0.930] | 0.583 [0.500–0.662] | 0.812 [0.692–0.913] | 0.114 [0.068–0.165] | 0.463 [0.410–0.510] | 90% |
+
+- **No detector of the panel meets the condition of the fourth amendment, item 9.** The panel is complete and the prediction held.
+- **`v2_pairwise` behaves like the rule "the later fence leaks".** Without the early-fence run its 0.837 would have read as transfer from generated pairs to real functions. The likely reason is that its training pairs have the same one-sided fence position; that has not been checked in the training data.
+- **`v57_plain` and `v57_cfg` lean the other way** (early above 0.5, late below), and vary much between seeds (SD 0.08 to 0.14).
+- **Masks:** no arm's interval is above 0.5. In 54 to 62% of these comparisons the two scores differ by less than 1e-5. Counting those as ties moves no mask accuracy by more than 0.021.
+- **Parent view:** all arms score the unedited leaking function below its fenced version almost always (0.000 to 0.189): adding a fence raises the leak score.
+- The last column, the tie check and the comparison of the submissions were chosen after seeing the scores.

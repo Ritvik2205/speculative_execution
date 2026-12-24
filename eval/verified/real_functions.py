@@ -193,7 +193,7 @@ def score():
     det["opcode GBM"] = gbm
     for g in GINE:
         rows = []
-        for f in sorted(glob.glob(str(ROOT / f"eval/cluster_out/{TAG}_{g}_s[0-9]/pair_scores.jsonl"))):
+        for f in sorted(glob.glob(str(ROOT / f"eval/cluster_out/rf_{g}_s[0-9]/pair_scores.jsonl"))):
             m = SC.file_scorer(f)
             rows.append([(m[p["pair_id"], "leak"], m[p["pair_id"], "safe"]) for p in pairs])
         if rows:
