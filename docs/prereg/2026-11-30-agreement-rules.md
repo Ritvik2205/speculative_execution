@@ -841,3 +841,20 @@ What was seen before writing this: the pilot's result, the early-fence run on re
 6. **Predictions.** Among families that count: `cut_*`, `mask_ok`, `fence_pre`, `fence_mid` at least 95% safe; `rewire_off`, `mask_wide`, `mask_reg` at least 90% leak; `fence_post` at least 90% leak; `fence_load`, `fence_entry` and `fence_else` at least 90% leak each.
 7. **Not independent data.** All bodies come from one realiser and one template: one origin, 144 chains.
 8. **Stage as prepared (2026-12-24, before the run):** 144 families, 2,290 jobs with controls; `jobs.json` sha256 `ab7f45a3c9930776a224966186010aded0047a466574976e991ec502a0c1b235`, families file `d3963601dc7c905039ddf5736b57d2736eeca845d412c310d6ef691770ad9512`. All 432 gate-fenced programs pass the emulator checks of item 3.
+
+### 2026-12-24 (second): hand-written victims in compiled code, front end `func_v1`
+
+**Status: DRAFT, staged, NOT RUN.** Ticket: 67.
+
+What was seen before writing this: all earlier `func_v1` results (16 of 46 real functions leaked), the v58 gate (pooled set fails at 0.906 because no training leak is compiled code), and the emulator output for these victims. No victim has run on hardware.
+
+1. **Why.** The 16 real leaking functions are the test set. Training needs leaks that look like compiler output, from other code.
+2. **Population.** `v58/victims/victims.c` (sha256 `569bc367…`): 46 C functions written by the agent for this purpose, none copied from published gadget collections. gcc 14.2.0 and clang 19.1.7 at -O0, -O1, -O2, -O3, -Os, and gcc -O2 with Debian's hardening. 322 distinct builds, 308 with a census chain, 270 with a world in the emulator, 249 programs staged from **40 functions**. Six functions give no program (two transmit through a store, four have no suitable world).
+3. **They are leaky by design.** They show what a leak looks like in compiled code. They say nothing about how often real code leaks, and no rate from this run is quoted as such.
+4. **Procedure, labels and controls:** `func_v1`, amendment 2026-12-23 (second), items 3 to 7 and 12, unchanged. A leak needs a clean fenced twin on the same boot. "No leak seen" is not a safe label.
+5. **Step B, on the same approval.** Fences and masks on the leaking programs with `func-edits@3`, late and early parts, rules unchanged. At most three builds per function, both compilers where both leak, taken by seed 20261224. Without this a fence would always mean SAFE in this group.
+6. **Use.** A leaking program, its twin and its verified edits enter v58 as stratum `authored`. All builds and edits of one C function are one cluster. One fifth of the functions is held out. The real-function test sets do not change and none of their packages enters training.
+7. **Works if** at least 25 of the 40 functions leak with a clean twin in at least one build, and at least 15 of them leak under both compilers.
+8. **Predictions.** Memory-bound programs without a shared line: at least 70% leak. With a shared line: fewer. In step B: fences in the window, at least 95% safe; early fences and the fence after the transmit, at least 85% leak.
+9. **Limit.** One author wrote all 40. For counting origins they are one origin.
+10. **Stage:** 507 jobs with controls, `jobs.json` sha256 `5f354abd69e75e6830c42606647ff1ddedf46924eef656759d901853e8766452`; functions `188f6732…`, lift `6f94a8cd…`.
