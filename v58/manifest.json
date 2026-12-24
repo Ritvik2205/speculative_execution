@@ -1,0 +1,91 @@
+{
+ "seed": 20261224,
+ "dropped": {
+  "compiled / duplicate text": 1413,
+  "compiled / near-duplicate of a test row": 231,
+  "template / near-duplicate of a test row": 6
+ },
+ "files": {
+  "train": {
+   "rows": 3726,
+   "sha256": "08332adecf76b084faa657be3babce892de182a073bf2cde1a5df1e7f2e91a61"
+  },
+  "test": {
+   "rows": 1172,
+   "sha256": "bbdfb35db7d8aee0a4c8a4cc29b0b242b762e6487a1a1a20ca08495f0f1cc0dc"
+  },
+  "test_mix": {
+   "rows": 5958,
+   "sha256": "238319a6d8d6a6f7379ae3408f6c1ab7bba327b89b1b00b413c0fadebe388d66"
+  }
+ },
+ "counts": {
+  "train": {
+   "compiled SAFE lookalike clang": 120,
+   "compiled SAFE lookalike gcc": 130,
+   "compiled SAFE ordinary clang": 1187,
+   "compiled SAFE ordinary gcc": 1373,
+   "revizor LEAK cf_fencepass ": 13,
+   "revizor LEAK cf_nofence_non ": 33,
+   "revizor LEAK cf_wrong_path ": 14,
+   "revizor LEAK entry ": 39,
+   "revizor LEAK original ": 2,
+   "revizor LEAK tail ": 46,
+   "revizor LEAK v1_fallthrough ": 42,
+   "revizor SAFE cf_fencepass ": 1,
+   "revizor SAFE cf_nofence_ess ": 35,
+   "revizor SAFE cf_nonleak ": 16,
+   "revizor SAFE entry ": 4,
+   "revizor SAFE fence_all ": 54,
+   "revizor SAFE shifted ": 54,
+   "revizor SAFE twin ": 54,
+   "template LEAK body ": 147,
+   "template LEAK fence_post ": 24,
+   "template LEAK mask_reg ": 24,
+   "template LEAK mask_wide ": 24,
+   "template LEAK rewire_off ": 23,
+   "template SAFE cut_access ": 24,
+   "template SAFE cut_transmit ": 24,
+   "template SAFE fence_mid ": 24,
+   "template SAFE fence_pre ": 24,
+   "template SAFE mask_ok ": 24,
+   "template SAFE twin ": 147
+  },
+  "test": {
+   "compiled SAFE lookalike clang": 16,
+   "compiled SAFE lookalike gcc": 32,
+   "compiled SAFE ordinary clang": 253,
+   "compiled SAFE ordinary gcc": 520,
+   "revizor LEAK cf_fencepass ": 4,
+   "revizor LEAK cf_nofence_non ": 11,
+   "revizor LEAK cf_wrong_path ": 7,
+   "revizor LEAK entry ": 25,
+   "revizor LEAK original ": 1,
+   "revizor LEAK tail ": 25,
+   "revizor LEAK v1_fallthrough ": 26,
+   "revizor SAFE cf_nofence_ess ": 16,
+   "revizor SAFE cf_nonleak ": 7,
+   "revizor SAFE entry ": 3,
+   "revizor SAFE fence_all ": 32,
+   "revizor SAFE shifted ": 32,
+   "revizor SAFE twin ": 32,
+   "template LEAK body ": 38,
+   "template LEAK fence_post ": 6,
+   "template LEAK mask_reg ": 6,
+   "template LEAK mask_wide ": 6,
+   "template LEAK rewire_off ": 6,
+   "template SAFE cut_access ": 6,
+   "template SAFE cut_transmit ": 6,
+   "template SAFE fence_mid ": 6,
+   "template SAFE fence_pre ": 6,
+   "template SAFE mask_ok ": 6,
+   "template SAFE twin ": 38
+  },
+  "test_mix": {
+   "compiled LEAK real_leak gcc": 16,
+   "compiled SAFE gated_calls gcc": 1621,
+   "compiled SAFE lookalike gcc": 356,
+   "compiled SAFE ordinary gcc": 3965
+  }
+ }
+}

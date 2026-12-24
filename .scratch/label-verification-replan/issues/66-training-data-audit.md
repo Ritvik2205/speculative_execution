@@ -1,7 +1,7 @@
 # Training-data audit
 
 Type: task
-Status: resolved (audit); the rebuild it recommends is not started
+Status: resolved (audit); the rebuild is ticket 67
 Label: wayfinder:task
 Map: ../map.md
 

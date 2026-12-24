@@ -840,3 +840,4 @@ What was seen before writing this: the pilot's result, the early-fence run on re
 5. **Works if** at least 115 of 144 families count (80%), and in at least 100 of them a gate fence leaks while `fence_pre` or `fence_mid` is safe.
 6. **Predictions.** Among families that count: `cut_*`, `mask_ok`, `fence_pre`, `fence_mid` at least 95% safe; `rewire_off`, `mask_wide`, `mask_reg` at least 90% leak; `fence_post` at least 90% leak; `fence_load`, `fence_entry` and `fence_else` at least 90% leak each.
 7. **Not independent data.** All bodies come from one realiser and one template: one origin, 144 chains.
+8. **Stage as prepared (2026-12-24, not run):** 144 families, 2,290 jobs with controls; `jobs.json` sha256 `ab7f45a3c9930776a224966186010aded0047a466574976e991ec502a0c1b235`, families file `d3963601dc7c905039ddf5736b57d2736eeca845d412c310d6ef691770ad9512`. All 432 gate-fenced programs pass the emulator checks of item 3.
