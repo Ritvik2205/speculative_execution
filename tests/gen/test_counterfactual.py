@@ -150,3 +150,13 @@ def test_pilot_file_contrasts_are_opcode_equal():
         body = {"parent": f["parent"], **{k: v["body"] for k, v in f["variants"].items()}}
         for a, b in f["contrasts"]:
             assert CF.opcodes(body[a]) == CF.opcodes(body[b])
+
+
+def test_gate_fences_stay_outside_the_window():
+    from gen.counterfactual import GATE_FENCES, gate_fence
+    asm = "gadget:\n\tmovq\t%rsp, %r14\n\tcmpq\tsz(%rip), %rdi\n\tjae\t.Lgate_arch\n\tnop\n.Lgate_arch:\n\tcmpq\tsz(%rip), %rdi\n"
+    for k in GATE_FENCES:
+        ls = [l.strip() for l in gate_fence(asm, k).splitlines()]
+        assert ls.count("lfence") == 1
+        i, bound = ls.index("lfence"), ls.index("cmpq\tsz(%rip), %rdi")
+        assert {"fence_entry": i == 1, "fence_load": i + 1 == bound, "fence_else": ls[i - 1] == ".Lgate_arch:"}[k]

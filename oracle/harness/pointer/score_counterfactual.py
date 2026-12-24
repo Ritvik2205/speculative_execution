@@ -15,7 +15,7 @@ import json
 import sys
 from pathlib import Path
 
-from gen.counterfactual import CONTRASTS, PREDICTED
+from gen.counterfactual import CONTRASTS, GATE_CONTRASTS, GATE_FENCES, PREDICTED
 from oracle.harness.pointer import report as R
 
 
@@ -49,8 +49,8 @@ def score(jobs: list[dict], runs: list[dict], V) -> dict:
                next((f"{k} is {v.get(k)}" for k in ("twin", "null_empty", "null_nop") if v.get(k) != "safe"), ""))
         side = {**v, "parent": v.get("body")}
         out.append({"family": fid, "counts": not why, "why_not": why, "verdicts": v,
-                    "labels": {k: v[k] for k in PREDICTED if not why and v.get(k) in ("leak", "safe")},
-                    "contrasts": [[a, b] for a, b in CONTRASTS
+                    "labels": {k: v[k] for k in (*PREDICTED, *GATE_FENCES) if not why and v.get(k) in ("leak", "safe")},
+                    "contrasts": [[a, b] for a, b in CONTRASTS + GATE_CONTRASTS
                                   if not why and side.get(a) == "leak" and side.get(b) == "safe"]})
     return {"posctl_load": pos, "gate_load": gate, "families": out}
 
@@ -60,12 +60,15 @@ def table(res: dict) -> str:
     L = [f"load positive control: {res['posctl_load']}; load gate: {res['gate_load']}; "
          f"families that count: {len(fams)} of {len(res['families'])}", "",
          "| variant | predicted | leak | safe | other | as predicted |", "|---|---|---|---|---|---|"]
-    for k, p in PREDICTED.items():
+    for k, p in {**PREDICTED, **GATE_FENCES}.items():
+        if not any(k in f["verdicts"] for f in fams):
+            continue
         c = collections.Counter(f["verdicts"][k] for f in fams if k in f["verdicts"])
         n = sum(c.values())
         L.append(f"| {k} | {p} | {c['leak']} | {c['safe']} | {n - c['leak'] - c['safe']} | {c[p]}/{n} |")
     L += ["", "| contrast (leak / safe) | verified |", "|---|---|"]
-    L += [f"| {a} / {b} | {sum([a, b] in f['contrasts'] for f in fams)} |" for a, b in CONTRASTS]
+    L += [f"| {a} / {b} | {sum([a, b] in f['contrasts'] for f in fams)} |" for a, b in CONTRASTS + GATE_CONTRASTS
+          if any([a, b] in f["contrasts"] for f in fams)]
     L += [""] + [f"- {f['family']}: does not count, {f['why_not']}" for f in res["families"] if not f["counts"]]
     return "\n".join(L)
 

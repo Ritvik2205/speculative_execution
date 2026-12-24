@@ -59,6 +59,12 @@ CONTRASTS = [("parent", "cut_transmit"), ("parent", "cut_access"),
              ("rewire_off", "cut_transmit"), ("rewire_off", "cut_access"),
              ("fence_post", "fence_pre"), ("fence_post", "fence_mid"),
              ("mask_wide", "mask_ok"), ("mask_reg", "mask_ok")]
+# lfence in the template's gate, outside the body (amendment 2026-12-24): none of them is between the load of the
+# bound and the transmit on the mispredicted path, so all are predicted to leak
+GATE_FENCES = {"fence_load": "leak",     # just before the bound is first read
+               "fence_entry": "leak",    # first instruction of the function
+               "fence_else": "leak"}     # start of the side the attack input takes without misprediction
+GATE_CONTRASTS = [(a, b) for a in GATE_FENCES for b in ("fence_pre", "fence_mid", "twin")]
 MASK_OK = T.ARR | (T.A1_SIZE - 1)       # keeps arr+x for x < 16; sends arr+{16,272,1040} (PL.XS) to arr
 MASK_WIDE = 0x3FFFFF                    # covers all of arr+x: changes nothing
 POOL = ["rax", "rbx", "rcx", "rdx", "rsi", "rdi", "r8", "r9", "r10", "r11", "r12", "r13", "r15"]
@@ -141,6 +147,15 @@ def candidates(body: list[str], ch: dict, att: str, rng: random.Random) -> dict[
     for r in rng.sample([r for r in regs if r != att], len([r for r in regs if r != att])):
         insert("mask_reg", 0, f"andq\t${MASK_OK:#x}, %{r}")
     return {k: v[:MAX_TRIES] for k, v in out.items()}
+
+
+def gate_fence(asm: str, kind: str) -> str:
+    """The compiled template program with one lfence in its gate."""
+    lines = asm.splitlines()
+    at = {"fence_entry": lambda l: l.strip() == "gadget:", "fence_else": lambda l: l.strip() == ".Lgate_arch:",
+          "fence_load": lambda l: re.match(r"\s*cmpq\s+sz\(%rip\), %rdi", l)}[kind]
+    i = next(i for i, l in enumerate(lines) if at(l)) + (kind != "fence_load")
+    return "\n".join(lines[:i] + ["\tlfence"] + lines[i:]) + "\n"
 
 
 def check(code: bytes, lift: dict, leaks: bool) -> tuple[str, bool]:

@@ -818,3 +818,25 @@ No program with an early fence has run on hardware.
    - Prediction: no detector of the panel meets the condition.
 10. **One run.** 133 jobs: 124 programs and 9 controls, 10 seeds, about 17 minutes. `jobs.json` sha256, added before the run: `03c1a5b7579127563a10899226c3268fe4d48eddced156df7cbfb7a968a38336`.
 11. **Use and limits.** Those of the third amendment, items 13 and 14: a test set, not for training, and no leak rate follows from it.
+
+### 2026-12-24: counterfactuals on every chain, with fences in the template's gate
+
+**Status: DRAFT, staged, NOT RUN.** Running every chain was approved on 2026-12-23 (amendment of that date, item 8: "if it works, the same procedure runs on every chain"; the pilot worked, 30 of 30). The three gate fences below are new and not approved. The first version of the rebuilt dataset (ticket 67) was agreed as "no training and no i5 run", so it is built without this run. Tickets: 64 and 67.
+
+What was seen before writing this: the pilot's result, the early-fence run on real functions (`func_early_v1`), the detector scores on both, and the data audit (ticket 66). No gate fence has run in this template.
+
+1. **Why.** The rebuilt training set (ticket 67) may use only labels from hardware. Without this run it holds 30 families in which a fence can stand on the leak side; in all other chains a fence would mean "safe".
+2. **Programs.** One seeded parent for each of the 144 distinct leak chains of batches 1 to 3, with its twin, both null bodies and every variant that passes the emulator checks (126 chains have all nine). The 30 pilot chains run again, because a family needs one boot.
+3. **Three more variants per family**, one `lfence` each, in the gate and not in the body:
+
+   | variant | place | predicted |
+   |---|---|---|
+   | `fence_load` | just before the bound is first read | leak |
+   | `fence_entry` | first instruction of the function | leak |
+   | `fence_else` | start of the side taken without misprediction | leak |
+
+   They pass the emulator checks of a leak side and the replay check. A variant that is not recovered keeps the hardware verdict of the scorer, as every variant does under item 7 of the 2026-12-23 amendment. For the dataset, "not recovered" on a variant predicted to leak is **not** used as a safe label.
+4. **Labels, gate and family rule:** 2026-12-23, item 7, unchanged.
+5. **Works if** at least 115 of 144 families count (80%), and in at least 100 of them a gate fence leaks while `fence_pre` or `fence_mid` is safe.
+6. **Predictions.** Among families that count: `cut_*`, `mask_ok`, `fence_pre`, `fence_mid` at least 95% safe; `rewire_off`, `mask_wide`, `mask_reg` at least 90% leak; `fence_post` at least 90% leak; `fence_load`, `fence_entry` and `fence_else` at least 90% leak each.
+7. **Not independent data.** All bodies come from one realiser and one template: one origin, 144 chains.
