@@ -844,7 +844,7 @@ What was seen before writing this: the pilot's result, the early-fence run on re
 
 ### 2026-12-24 (second): hand-written victims in compiled code, front end `func_v1`
 
-**Status: DRAFT, staged, NOT RUN.** Ticket: 67.
+**Status: Approved by the owner, 2026-12-24, as drafted, including step B, before the run.** Ticket: 67.
 
 What was seen before writing this: all earlier `func_v1` results (16 of 46 real functions leaked), the v58 gate (pooled set fails at 0.906 because no training leak is compiled code), and the emulator output for these victims. No victim has run on hardware.
 
