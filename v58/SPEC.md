@@ -16,6 +16,7 @@ Every row has a `stratum`, a `tier` and a `cluster`.
 |---|---|---|---|
 | `template` | pht_v1 programs whose verdict is leak: parents of the 144 distinct chains, and verified variants | their fenced twins, and verified safe variants | `hardware` |
 | `revizor` | V1 programs with 10 of 10 violations | the same programs' variants with 0 of 10 | `hardware` |
+| `authored` | hand-written C victims (`v58/victims`), gcc and clang, that leaked with a clean twin; their edits verified as leak | their fenced twins, and edits verified as safe | `hardware` |
 | `compiled` | none | Debian functions, gcc and clang, in which the census finds no chain | `assumed` |
 
 - **A prediction is never a label.** Counterfactual variants enter only with a verdict from the run of 2026-12-27, which covers all 144 chains on one boot. The earlier 30-family pilot is no longer read.
@@ -45,7 +46,8 @@ Whole clusters only. Template: rows that share a leak chain. Revizor: rows of on
 - Inside `template` and `revizor` LEAK and SAFE stay within 40:60 of each other. If a source is more uneven, rows are dropped by seed from the larger side, whole kinds first.
 - **Template core.** The parent, the gate-fenced twin and the verified variants of each of the 144 counterfactual families are marked `core`. The twin is in since the second build (2026-12-27), because the families now also have fences in the gate that leak; this was decided before that build's gate was run. Other parents and twins of the same chains are not core. (First build: only the 30 pilot families, without the twin.) The gate is scored on the core and on all template rows. Only a part that passes may be trained on.
 - **Revizor core** (added after the first gate run, which failed on fence position at 0.867: fences at the start or end always leak, fences in the middle never do). `core` holds the variants without fences, the fence variants made as counterexamples (`cf_*`), and the middle-fence twin of programs that also have a leaking wrong-path fence. So one program has the same number of fences on both sides.
-- Item 6 of the gate pools the two cores and `compiled`, the rows that may be trained on.
+- **Authored** (written 2026-12-27, before any result of the victims was scored). Cluster: one C function, all builds and edits. `core`: the programs that also have a step B family that counts, so a fence stands on both sides; the others have only a body and a twin. Items 4, 5 and 7 of the gate apply to it with the same limits, and its core joins item 6. Training rows near a held-out function or a real-function test row are dropped. If two runs disagree on a program, it has no label.
+- Item 6 of the gate pools the cores and `compiled`, the rows that may be trained on.
 - Strata are never pooled into one accuracy.
 
 ## Gate (must pass before any training)

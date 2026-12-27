@@ -43,6 +43,9 @@ ARCHIVE = Path.home() / "specexec-archive/i5"
 FROZEN = ROOT / "oracle/audit/frozen/pht_r6/verified_set.jsonl"
 FROZEN_PAIRS = [ROOT / "eval/pairs/data/pairs_hw.jsonl", ROOT / "eval/pairs/data/pool2/pairs_hw_pool2.jsonl"]
 FUNCS = GATED / "func_v1"
+VICTIMS = GATED / "v58_victims"                       # hand-written victims, their stage and step B's two stages
+VICTIM_RUNS = [(ROOT / "oracle/harness/func/results" / d, f) for d, f in
+               (("victims_v1", "functions.json"), ("victims_edits_v1", "edits.json"), ("victims_early_v1", "edits.json"))]
 CACHE = Path.home() / "specexec_realworld/debian_asm"
 VIOLATION = re.compile(r"violation-\d+-\d+")
 load = lambda p: [json.loads(l) for l in open(p) if l.strip()]
@@ -128,6 +131,61 @@ def revizor_rows() -> list[dict]:
     for r in rows:                      # same program, same number of fences on both sides (SPEC, "Sampling")
         r["core"] = r["kind"].startswith("cf_") or r["kind"] == "original" or r["kind"] == "twin" and r["cluster"] in wrong
     return rows
+
+
+# ------------------------------------------------------------------ authored
+def with_line(text_: list[str], k: int, line: str) -> list[str]:
+    """`line` directly before instruction k, after any label on it."""
+    at = [i for i, l in enumerate(text_) if not l.endswith(":")]
+    j = at[k] if k < len(at) else len(text_)
+    return text_[:j] + ["\t" + line] + text_[j:]
+
+
+def authored_labels(result: dict) -> dict[tuple[str, str], str]:
+    """{(program, variant): LEAK or SAFE} of a scored run. "No leak seen" gives no label."""
+    out = {}
+    for f in result.get("functions", ()):
+        if f["result"] == "leak":
+            out |= {(f["function"], "body"): "LEAK", (f["function"], "twin"): "SAFE"}
+    for f in result.get("families", ()):
+        if f["counts"]:
+            out |= {(f["function"], "body"): "LEAK", (f["function"], "twin"): "SAFE"}
+            out |= {(f["function"], k): v.upper() for k, v in f["labels"].items() if v in ("leak", "safe")}
+    return out
+
+
+def authored_rows() -> list[dict]:
+    texts = {r["id"]: r for r in load(VICTIMS / "functions.jsonl")}
+    label, job, source = {}, {}, {}
+    core = set()                                      # programs with step B edits: fences on both sides
+    for d, f in VICTIM_RUNS:
+        if not (d / f).exists():
+            continue
+        jobs = {(j["function_id"], j["variant"]): j for j in json.loads((d / "jobs.json").read_text())["jobs"] if j["role"] is None}
+        for k, v in authored_labels(json.loads((d / f).read_text())).items():
+            if label.setdefault(k, v) != v:
+                v = label[k] = "CONFLICT"             # two runs disagree: no label
+            job[k], source[k] = jobs[k], d.name
+            if f == "edits.json":
+                core.add(k[0])
+    keys = [k for k in sorted(label) if label[k] != "CONFLICT"]
+    raw = {}
+    for i, v in keys:
+        t, e = texts[i]["text"], job[i, v].get("edit")
+        n = sum(not l.endswith(":") for l in t)
+        raw[i, v] = [t] if v == "body" else [with_line(t, e["before_insn"], e["new"])] if e else \
+            [with_line(t, k, "lfence") for k in range(n)]            # the twin's place is found by its bytes
+    flat = [(k, t) for k in keys for t in raw[k]]
+    found = {}
+    for (k, t), c in zip(flat, corpus.assemble([t for _, t in flat])):
+        if c and hashlib.sha256(c[0]).hexdigest() == job[k]["code_sha256"]:
+            found.setdefault(k, t)
+    if miss := [k for k in keys if k not in found]:
+        raise SystemExit(f"authored rows whose text does not give the bytes that ran: {miss[:5]}")
+    return [{"id": f"authored/{i}/{v}", "stratum": "authored", "kind": v, "label": label[i, v], "tier": "hardware",
+             "cluster": "fn:" + texts[i]["function"], "core": i in core, "source": source[i, v],
+             "compiler": texts[i]["compiler"], "opt": texts[i]["opt"], "function": texts[i]["function"],
+             "raw": found[i, v]} for i, v in keys]
 
 
 # ------------------------------------------------------------------ compiled
@@ -220,7 +278,7 @@ def leaking_functions() -> list[dict]:
 # ------------------------------------------------------------------ split
 def split(rows: list[dict]) -> None:
     """row["split"] from whole clusters, about TEST_SHARE of the clusters of each stratum."""
-    for st in ("template", "revizor", "compiled"):
+    for st in ("template", "revizor", "authored", "compiled"):
         rs = [r for r in rows if r["stratum"] == st]
         parent = {r["cluster"]: r["cluster"] for r in rs}
 
@@ -254,7 +312,7 @@ def main():
         a, b, c = ex.submit(template_rows), ex.submit(revizor_rows), None
         c, mix = compiled_rows(ex)
         mix += leaking_functions()
-        rows = a.result() + b.result() + c
+        rows = a.result() + b.result() + authored_rows() + c
     for part, intel in (([r for r in rows + mix if r["stratum"] != "revizor"], False),
                         ([r for r in rows if r["stratum"] == "revizor"], True)):
         for r, t in zip(part, text.normalise([r["raw"] for r in part], intel)):
@@ -279,9 +337,9 @@ def main():
             ok.append(r)
     split(ok)
     # training rows whose opcode bag has a twin in test leave, with every other row of the same parent
-    for st in ("compiled", "template"):
+    for st in ("compiled", "template", "authored"):
         tr, te = ([r for r in ok if r["stratum"] == st and r["split"] == s] for s in ("train", "test"))
-        gone = {r["id"].rsplit("/", 1)[0] for r in twins_of(tr, te)}
+        gone = {r["id"].rsplit("/", 1)[0] for r in twins_of(tr, te + (real_tests() if st == "authored" else []))}
         out = {id(r) for r in tr if r["id"].rsplit("/", 1)[0] in gone}
         drop[st, "near-duplicate of a test row"] += len(out)
         ok = [r for r in ok if id(r) not in out]
@@ -297,6 +355,12 @@ def main():
             (r["stratum"], r["label"], r["kind"], r.get("compiler", "")) for r in rs).items())}
     (ROOT / "v58/manifest.json").write_text(json.dumps(man, indent=1) + "\n")
     print(json.dumps(man, indent=1))
+
+
+def real_tests() -> list[dict]:
+    """Both sides of the real-function pairs."""
+    return [{"text": t} for p in ("real_function_pairs.jsonl", "real_function_pairs_early.jsonl")
+            for r in load(FUNCS / p) for t in (r["leak"], r["safe"])]
 
 
 def twins_of(a: list[dict], b: list[dict], t: float = 0.8) -> list[dict]:

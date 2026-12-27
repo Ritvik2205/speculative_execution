@@ -15,7 +15,7 @@ from sklearn.tree import DecisionTreeClassifier
 
 from v57 import neardup
 from v58 import text
-from v58.build import HELD_PACKAGES, OUT, ROOT, load, twins_of
+from v58.build import HELD_PACKAGES, OUT, ROOT, load, real_tests, twins_of
 
 MAX_STRATUM, MAX_POOLED, MIN_FENCE_RATIO, MAX_TWINS = 0.65, 0.75, 0.5, 0.01
 
@@ -74,11 +74,10 @@ def check(train, test, mix) -> tuple[list[tuple[str, bool, str]], dict]:
     shared = {r["cluster"] for r in train} & {r["cluster"] for r in test}
     held = sum(r.get("package") in HELD_PACKAGES for r in train + test)
     rate = {}
-    for st in ("template", "revizor", "compiled"):
+    for st in ("template", "revizor", "authored", "compiled"):
         te = [r for r in test if r["stratum"] == st]
         rate[st] = len(twins_of(te, [r for r in train if r["stratum"] == st])) / max(1, len(te))
-    real = [{"text": t} for p in ("real_function_pairs.jsonl", "real_function_pairs_early.jsonl")
-            for r in load(ROOT / "oracle/build/func_v1" / p) for t in (r["leak"], r["safe"])]
+    real = real_tests()
     near_real = len(twins_of(train, real))
     locked = {tuple(neardup_ops(r["sequence"])) for r in load(ROOT / "v54/data/v54_test.jsonl")}
     in_locked = sum(tuple(neardup_ops(r["text"])) in locked for r in train)
@@ -96,11 +95,17 @@ def check(train, test, mix) -> tuple[list[tuple[str, bool, str]], dict]:
 
     parts = {"template core": lambda r: r["stratum"] == "template" and r.get("core"),
              "revizor core": lambda r: r["stratum"] == "revizor" and r.get("core"),
+             "authored core": lambda r: r["stratum"] == "authored" and r.get("core"),
              "template all": lambda r: r["stratum"] == "template", "revizor all": lambda r: r["stratum"] == "revizor",
+             "authored all": lambda r: r["stratum"] == "authored",
              "pooled": lambda r: r["stratum"] == "compiled" or r.get("core")}
     for name, f in parts.items():
         tr, te = [r for r in train if f(r)], [r for r in test if f(r)]
         t = tables[name] = rules(tr, te)
+        if not t:                                       # no rows of one label on one side
+            del tables[name]
+            items.append((f"4 single features, {name}", False, f"cannot be scored: {len(tr)} train, {len(te)} test rows"))
+            continue
         lim = MAX_POOLED if name == "pooled" else MAX_STRATUM
         pos = {k: v for k, v in t.items() if "position" in k}
         oth = {k: v for k, v in t.items() if "position" not in k}
