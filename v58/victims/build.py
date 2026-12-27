@@ -2,6 +2,7 @@
 """Compile victims.c with gcc and clang at five levels and write the functions as func_v1 candidates.
 
     python3 -m v58.victims.build          # oracle/build/v58_victims/functions.jsonl
+    python3 -m v58.victims.build victims2 # the second set, oracle/build/v58_victims2/functions.jsonl
     python3 -m oracle.harness.func.census <functions> --out <census>
     python3 -m oracle.harness.func.lift --functions <functions> --census <census> --out <lift>
     python3 -m oracle.harness.func.stage_func --functions <functions> --lift <lift> --out <stage>
@@ -15,14 +16,14 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 from oracle.harness.func import corpus
 from realworld.asm import extract_named_functions
 from realworld.toolchain import IMAGE
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE.parents[1] / "oracle/build/v58_victims"
+V58 = Path(__file__).resolve().parents[1]
 LEVELS = ("O0", "O1", "O2", "O3", "Os")
 DEBIAN = "-g -fstack-protector-strong -fstack-clash-protection -fcf-protection"     # dpkg's hardening, at -O2
 SCRIPT = r"""
@@ -36,7 +37,8 @@ x86_64-linux-gnu-gcc -O2 $DEBIAN -fno-builtin -S /src/victims.c -o gcc-O2deb.s
 """
 
 
-def main():
+def main(which="victims"):
+    HERE, OUT = V58 / which, V58.parent / f"oracle/build/v58_{which}"
     OUT.mkdir(parents=True, exist_ok=True)
     subprocess.run(["docker", "run", "--rm", "-e", f"DEBIAN={DEBIAN}", "-v", f"{HERE}:/src:ro", "-v", f"{OUT}:/out",
                     IMAGE, "bash", "-ec", SCRIPT], check=True)
@@ -57,7 +59,7 @@ def main():
                 why["same text as another build"] += 1
                 continue
             seen.add((name, h))
-            rows.append({"id": f"victims:{name}:{cc}-{opt}:{h[:8]}", "package": "v58victims", "file": p.name, "function": name,
+            rows.append({"id": f"{which}:{name}:{cc}-{opt}:{h[:8]}", "package": f"v58{which}", "file": p.name, "function": name,
                          "compiler": cc, "opt": f"{cc}-{opt}", "flags": DEBIAN if opt == "O2deb" else "", "text": v,
                          "edits": info, "calls": sum(".Lout_call" in l and ":" not in l for l in v), "text_sha1": h})
     (OUT / "functions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -66,4 +68,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:2])

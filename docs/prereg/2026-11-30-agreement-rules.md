@@ -873,3 +873,24 @@ What was seen before writing this: all earlier `func_v1` results (16 of 46 real 
     - Masks that do not confine the index: `mask_wide` 54 of 54 and `mask_reg` 42 of 42 leak. No prediction had been written for masks in this section.
     - The scorer's printed "works if 12 from 4 packages: NOT met" is the rule of the real-function amendments and does not apply: all victims are one origin (item 9).
 14. **Effect on v58:** the victims enter as stratum `authored`. The v58 gate still fails, on fence position inside `authored` (0.798, limit 0.65) and on the pooled set (0.805, limit 0.75). See ticket 67. No limit was moved.
+
+### 2026-12-27: hand-written victims of ordinary size (second set), front end `func_v1`
+
+**Status: approved by the owner on 2026-12-27, on condition that the check on predicted labels (item 4) passes. Written before any program of this set ran on hardware.** Ticket: 67.
+
+What was seen before writing this: everything above, and the third v58 build, which fails on fence position in the first set (0.798) and on the pooled set (0.805).
+
+1. **Why.** The first victims were too small: median 15 instructions and no calls, against 45 and 74% for compiled SAFE rows.
+2. **Population.** `v58/victims2/victims.c` (sha256 `ae00cc0c...`): 43 C functions written by the agent, none copied. Same compilers and flags as the first set: 410 distinct builds, all with a census chain, 294 with a world in the emulator, 271 programs staged from **35 functions**. Eight functions give no program. All bounds come from memory and none shares a cache line with data the leak needs, by design.
+3. **Calls** stand on side branches, on error paths or after the use, never between the entry and the use on the leaking path, because the census ends a path at a call. The 16 real leaks were found by the same census and have the same limit.
+4. **Check before the run, on predicted labels** (`.scratch/label-verification-replan/assets/67-predicted-label-check.py`). The gate's one-feature rules were scored as if every program and edit behaved as predicted. The set was changed twice on the strength of this check, and only on it:
+    - many checks were rewritten from `i >= n` to `i > last` or to signed indices, because 80% of the rows had a `jae` against 12% of compiled SAFE rows;
+    - two edits were added to the early part (`func-edits@4`): `fence_entry_mid` (fences at the entry and in the window, predicted safe) and `fence_entry_post` (at the entry and after the transmit, predicted leak), and the lone `fence_entry` was taken out of the core.
+    - Final figures: authored core, worst 0.639 (last fence position; mean over 15 splits of the functions 0.622; limit 0.65); pooled, worst 0.702 (length; limit 0.75). The check passes, with little room on fence position.
+    - These are not results. The gate on hardware labels decides, with the limits unchanged.
+5. **Procedure, labels and controls:** as in the first set (2026-12-24, second, items 4 and 5). A leak needs a clean fenced twin on the same boot. "No leak seen" is not a safe label. Edits: at most three leaking builds per function, compilers in turn, seed 20261224.
+6. **Works if** at least 25 of the 35 functions leak with a clean twin in at least one build, and at least 20 of them under both compilers.
+7. **Predictions.** At least 85% of the programs leak. Fences in the window, alone or with an entry fence, and `mask_ok`: at least 95% safe. Early fences, fences after the transmit, `fence_entry_post`, `mask_wide` and `mask_reg`: at least 85% leak.
+8. **Use.** Stratum `authored` of v58, rules in `v58/SPEC.md` ("Authored, second set"). If the gate fails again it is reported as failed.
+9. **Limits.** Same author as the first set: still one origin. Leaky by design: no rate from this run says how often real code leaks. The set was shaped to remove shortcuts the gate looks for; shortcuts it does not look for may remain. The real-function test sets are the check on that.
+10. **Stage:** 551 jobs with controls, `jobs.json` sha256 `b7624d24db4edebe2b73e76bfbd8f5b72751eeefcf7a1e948bb329167714c15e`; functions `656546a3...`, lift `f3ab8eb9...`. The edit stages are built from this run's leaking programs and their hashes are added before they run.

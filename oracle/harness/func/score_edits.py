@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from oracle.harness.func.stage_edits import EARLY, LEAK, SAFE
+from oracle.harness.func.stage_edits import EARLY, LEAK, PAIRS, SAFE
 from oracle.harness.pointer import report as R
 from oracle.harness.pointer.score_counterfactual import load_gate
 
@@ -104,7 +104,7 @@ def table_early(res: dict, first: dict | None = None) -> str:
          f"Part C: {len(fam)} of {len(res['families'])} families count; early contrast in {len(ea)}, early and late in {len(both)} "
          f"from {len({f['package'] for f in both})} packages (works if at least 12 from 4: {'met' if ok else 'NOT met'})", "",
          "| variant | predicted | verdicts |", "|---|---|---|"]
-    for k in ("fence_pre", "fence_mid", "fence_post", "fence_else", *EARLY):
+    for k in ("fence_pre", "fence_mid", "fence_post", "fence_else", *EARLY, *PAIRS):
         L.append(f"| {k} | {'safe' if k in SAFE else 'leak'} | {dict(collections.Counter(f['labels'][k] for f in fam if k in f['labels']))} |")
     for f in res["families"]:
         if not f["counts"]:

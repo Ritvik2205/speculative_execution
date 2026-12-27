@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import collections
 import concurrent.futures as cf
+import gc
 import hashlib
 import json
 import random
@@ -28,12 +29,13 @@ from oracle.harness.func import lift as L
 from oracle.harness.func import stage_func as F
 from oracle.harness.pointer.stage_template import HERE as PDIR
 
-VERSION = "func-edits@3"             # @1 (run 261223_173217) ended the window at the transmit pc's first run; @3 adds EARLY
+VERSION = "func-edits@4"             # @1 (run 261223_173217) ended the window at the transmit pc's first run; @3 adds EARLY; @4 PAIRS
 SEED = 20261223
 OFFSETS = range(0, 64, 8)
-SAFE = ("fence_pre", "fence_mid", "mask_ok")
-LEAK = ("fence_post", "fence_else", "mask_wide", "mask_reg")
+SAFE = ("fence_pre", "fence_mid", "mask_ok", "fence_entry_mid")
+LEAK = ("fence_post", "fence_else", "mask_wide", "mask_reg", "fence_entry_post")
 EARLY = ("fence_load", "fence_entry")   # leak
+PAIRS = {"fence_entry_mid": ("fence_entry", "fence_mid"), "fence_entry_post": ("fence_entry", "fence_post")}   # safe, leak
 FENCE = "\tlfence"
 GPR = {r: r for r in "rax rbx rcx rdx rsi rdi rbp r8 r9 r10 r11 r12 r13 r14 r15".split()}
 GPR.update({"e" + r[1:]: r for r in list(GPR) if not r[1].isdigit()})
@@ -158,6 +160,31 @@ def fences(text, code, w, flush, twin) -> tuple[dict, dict]:
     return good, out
 
 
+def fence_pairs(text, code, w, flush, good) -> tuple[dict, dict]:
+    """Two fences in one program: at the entry, and in the window or after it. Built from the single-fence variants."""
+    pcs, v0, new, out = pcs_of(code), w["alphabet"][0]["value"], {}, {}
+    for kind, (a, b) in PAIRS.items():
+        if a not in good or b not in good:
+            out[kind] = f"no {a if a not in good else b}"
+            continue
+        i, k = good[a]["edit"]["before_insn"], good[b]["edit"]["before_insn"]
+        c = C.assemble([insert(insert(text, k, FENCE), i, FENCE)])[0][0]
+        w1, q1 = good[a]["world"], pcs_of(good[a]["code"])
+        q = pcs_of(c)
+        w2 = moved_world(w1, q, q1, k + 1)                 # the entry fence moved every later instruction by one
+        m = L.World(c)
+        tr = forced(m, w2, v0)
+        if i >= k or len(q) != len(pcs) + 2:
+            out[kind] = "the two fences are not in order"
+        elif not fence_before_bound(tr, w2, flush, q[i]) or fence_in_window(tr, w2, flush, q[k + 1]) != (kind in SAFE):
+            out[kind] = "a fence is on the wrong side of the window"
+        elif (e := CW.check(c, w2)) != "ok" or (e := F.replay(m, w2)):
+            out[kind] = e
+        else:
+            new[kind] = {"code": c, "world": w2, "edit": [{"before_insn": k, "new": FENCE.strip()}, {"before_insn": i, "new": FENCE.strip()}]}
+    return new, out
+
+
 def masks(i, text, code, w) -> tuple[dict, dict]:
     ins = list(S.MD.disasm(code, 0))
     pcs = [x.address for x in ins]
@@ -232,6 +259,7 @@ def masks(i, text, code, w) -> tuple[dict, dict]:
 def prepare(args) -> dict:
     """Everything one function contributes; offsets is empty, or the list to stage."""
     r, text, offsets, parent, *early = args
+    gc.collect()                                   # emulators of the last function; they slow every fork
     code = C.assemble([text])[0][0]
     _, p = F.prepare((r, text, code))
     w = p["world"]
@@ -256,7 +284,8 @@ def prepare(args) -> dict:
                 out["left_out"][f"offset {d}"] = str(e)
     if parent:
         out["parent"] = pair(w, p["flush"], p["shared_line"])
-        for good, bad in (fences(text, code, w, p["flush"], twin), ({}, {}) if early else masks(r["id"], text, code, w)):
+        f = fences(text, code, w, p["flush"], twin)
+        for good, bad in (f, fence_pairs(text, code, w, p["flush"], f[0]) if early else masks(r["id"], text, code, w)):
             out["variants"].update(good)
             out["left_out"].update(bad)
     return out

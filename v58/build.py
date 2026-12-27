@@ -43,9 +43,10 @@ ARCHIVE = Path.home() / "specexec-archive/i5"
 FROZEN = ROOT / "oracle/audit/frozen/pht_r6/verified_set.jsonl"
 FROZEN_PAIRS = [ROOT / "eval/pairs/data/pairs_hw.jsonl", ROOT / "eval/pairs/data/pool2/pairs_hw_pool2.jsonl"]
 FUNCS = GATED / "func_v1"
-VICTIMS = GATED / "v58_victims"                       # hand-written victims, their stage and step B's two stages
+VICTIMS = [GATED / "v58_victims", GATED / "v58_victims2"]                   # hand-written victims: small, then of ordinary size
 VICTIM_RUNS = [(ROOT / "oracle/harness/func/results" / d, f) for d, f in
-               (("victims_v1", "functions.json"), ("victims_edits_v1", "edits.json"), ("victims_early_v1", "edits.json"))]
+               (("victims_v1", "functions.json"), ("victims_edits_v1", "edits.json"), ("victims_early_v1", "edits.json"),
+                ("victims2_v1", "functions.json"), ("victims2_edits_v1", "edits.json"), ("victims2_early_v1", "edits.json"))]
 CACHE = Path.home() / "specexec_realworld/debian_asm"
 VIOLATION = re.compile(r"violation-\d+-\d+")
 load = lambda p: [json.loads(l) for l in open(p) if l.strip()]
@@ -141,6 +142,13 @@ def with_line(text_: list[str], k: int, line: str) -> list[str]:
     return text_[:j] + ["\t" + line] + text_[j:]
 
 
+def with_lines(text_: list[str], edits: list[dict]) -> list[str]:
+    """Several inserted lines, the last place first, so earlier places keep their number."""
+    for e in sorted(edits, key=lambda e: -e["before_insn"]):
+        text_ = with_line(text_, e["before_insn"], e["new"])
+    return text_
+
+
 def authored_labels(result: dict) -> dict[tuple[str, str], str]:
     """{(program, variant): LEAK or SAFE} of a scored run. "No leak seen" gives no label."""
     out = {}
@@ -155,7 +163,7 @@ def authored_labels(result: dict) -> dict[tuple[str, str], str]:
 
 
 def authored_rows() -> list[dict]:
-    texts = {r["id"]: r for r in load(VICTIMS / "functions.jsonl")}
+    texts = {r["id"]: r for f in VICTIMS if (f / "functions.jsonl").exists() for r in load(f / "functions.jsonl")}
     label, job, source = {}, {}, {}
     core = set()                                      # programs with step B edits: fences on both sides
     for d, f in VICTIM_RUNS:
@@ -173,7 +181,7 @@ def authored_rows() -> list[dict]:
     for i, v in keys:
         t, e = texts[i]["text"], job[i, v].get("edit")
         n = sum(not l.endswith(":") for l in t)
-        raw[i, v] = [t] if v == "body" else [with_line(t, e["before_insn"], e["new"])] if e else \
+        raw[i, v] = [t] if v == "body" else [with_lines(t, e if isinstance(e, list) else [e])] if e else \
             [with_line(t, k, "lfence") for k in range(n)]            # the twin's place is found by its bytes
     flat = [(k, t) for k in keys for t in raw[k]]
     found = {}
@@ -183,7 +191,9 @@ def authored_rows() -> list[dict]:
     if miss := [k for k in keys if k not in found]:
         raise SystemExit(f"authored rows whose text does not give the bytes that ran: {miss[:5]}")
     return [{"id": f"authored/{i}/{v}", "stratum": "authored", "kind": v, "label": label[i, v], "tier": "hardware",
-             "cluster": "fn:" + texts[i]["function"], "core": i in core, "source": source[i, v],
+             "cluster": "fn:" + texts[i]["function"], "source": source[i, v],
+             # SPEC, "Sampling": the second set only, and without the lone entry fence
+             "core": i in core and i.startswith("victims2:") and v != "fence_entry",
              "compiler": texts[i]["compiler"], "opt": texts[i]["opt"], "function": texts[i]["function"],
              "raw": found[i, v]} for i, v in keys]
 
