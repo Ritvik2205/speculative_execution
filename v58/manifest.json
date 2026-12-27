@@ -3,16 +3,16 @@
  "dropped": {
   "compiled / duplicate text": 1413,
   "compiled / near-duplicate of a test row": 231,
-  "template / near-duplicate of a test row": 6
+  "template / near-duplicate of a test row": 58
  },
  "files": {
   "train": {
-   "rows": 3726,
-   "sha256": "08332adecf76b084faa657be3babce892de182a073bf2cde1a5df1e7f2e91a61"
+   "rows": 4814,
+   "sha256": "bf04aee8757e1e8a5cfb02e284572cdf657146f52b01bc1885fc095286766ebe"
   },
   "test": {
-   "rows": 1172,
-   "sha256": "bbdfb35db7d8aee0a4c8a4cc29b0b242b762e6487a1a1a20ca08495f0f1cc0dc"
+   "rows": 1469,
+   "sha256": "d0a0871d60309a2a7a34cac675d49fc41a6e0b351e877fd2f44373bda35031b6"
   },
   "test_mix": {
    "rows": 5958,
@@ -39,17 +39,20 @@
    "revizor SAFE fence_all ": 54,
    "revizor SAFE shifted ": 54,
    "revizor SAFE twin ": 54,
-   "template LEAK body ": 147,
-   "template LEAK fence_post ": 24,
-   "template LEAK mask_reg ": 24,
-   "template LEAK mask_wide ": 24,
-   "template LEAK rewire_off ": 23,
-   "template SAFE cut_access ": 24,
-   "template SAFE cut_transmit ": 24,
-   "template SAFE fence_mid ": 24,
-   "template SAFE fence_pre ": 24,
-   "template SAFE mask_ok ": 24,
-   "template SAFE twin ": 147
+   "template LEAK body ": 141,
+   "template LEAK fence_else ": 111,
+   "template LEAK fence_entry ": 111,
+   "template LEAK fence_load ": 111,
+   "template LEAK fence_post ": 111,
+   "template LEAK mask_reg ": 111,
+   "template LEAK mask_wide ": 111,
+   "template LEAK rewire_off ": 111,
+   "template SAFE cut_access ": 98,
+   "template SAFE cut_transmit ": 107,
+   "template SAFE fence_mid ": 111,
+   "template SAFE fence_pre ": 111,
+   "template SAFE mask_ok ": 111,
+   "template SAFE twin ": 141
   },
   "test": {
    "compiled SAFE lookalike clang": 16,
@@ -69,17 +72,20 @@
    "revizor SAFE fence_all ": 32,
    "revizor SAFE shifted ": 32,
    "revizor SAFE twin ": 32,
-   "template LEAK body ": 38,
-   "template LEAK fence_post ": 6,
-   "template LEAK mask_reg ": 6,
-   "template LEAK mask_wide ": 6,
-   "template LEAK rewire_off ": 6,
-   "template SAFE cut_access ": 6,
-   "template SAFE cut_transmit ": 6,
-   "template SAFE fence_mid ": 6,
-   "template SAFE fence_pre ": 6,
-   "template SAFE mask_ok ": 6,
-   "template SAFE twin ": 38
+   "template LEAK body ": 42,
+   "template LEAK fence_else ": 29,
+   "template LEAK fence_entry ": 29,
+   "template LEAK fence_load ": 29,
+   "template LEAK fence_post ": 29,
+   "template LEAK mask_reg ": 29,
+   "template LEAK mask_wide ": 29,
+   "template LEAK rewire_off ": 29,
+   "template SAFE cut_access ": 26,
+   "template SAFE cut_transmit ": 27,
+   "template SAFE fence_mid ": 29,
+   "template SAFE fence_pre ": 29,
+   "template SAFE mask_ok ": 29,
+   "template SAFE twin ": 42
   },
   "test_mix": {
    "compiled LEAK real_leak gcc": 16,

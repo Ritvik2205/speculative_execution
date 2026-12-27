@@ -18,7 +18,7 @@ Every row has a `stratum`, a `tier` and a `cluster`.
 | `revizor` | V1 programs with 10 of 10 violations | the same programs' variants with 0 of 10 | `hardware` |
 | `compiled` | none | Debian functions, gcc and clang, in which the census finds no chain | `assumed` |
 
-- **A prediction is never a label.** The counterfactual variants of the 114 chains without a hardware run are left out until they run.
+- **A prediction is never a label.** Counterfactual variants enter only with a verdict from the run of 2026-12-27, which covers all 144 chains on one boot. The earlier 30-family pilot is no longer read.
 - **"No leak seen" is never a SAFE label** for a real function. A function with a census chain, or with an analysis cut short, in any of its builds is left out in all of them.
 - SAFE in `revizor` means: not violated with the 200 inputs of its parent. That is weaker than safe for all inputs, and the row says so (`safe_scope`).
 - `compiled` SAFE is an analysis result, not a verification: the census stops at calls and looks only at relational jumps. It is split in two kinds. `lookalike`: no calls, analysis complete, no census chain, and yet the linear text scan sees a loaded value feeding a later address behind a jump. `ordinary`: the rest.
@@ -43,7 +43,7 @@ Whole clusters only. Template: rows that share a leak chain. Revizor: rows of on
 - At most 3 parent bodies per chain. The commonest chain alone holds 431 of 673 bodies.
 - At most 200 `ordinary` functions per package and compiler, spread over optimisation levels. All look-alikes, at most 100 per package and compiler.
 - Inside `template` and `revizor` LEAK and SAFE stay within 40:60 of each other. If a source is more uneven, rows are dropped by seed from the larger side, whole kinds first.
-- **Template core.** Until the staged run, only the 30 pilot families have fences on the leak side. In the other chains a fence always means SAFE. Rows of the pilot families, without their gate-fenced twin, are marked `core`. The gate is scored on the core and on all template rows. Only a part that passes may be trained on.
+- **Template core.** The parent, the gate-fenced twin and the verified variants of each of the 144 counterfactual families are marked `core`. The twin is in since the second build (2026-12-27), because the families now also have fences in the gate that leak; this was decided before that build's gate was run. Other parents and twins of the same chains are not core. (First build: only the 30 pilot families, without the twin.) The gate is scored on the core and on all template rows. Only a part that passes may be trained on.
 - **Revizor core** (added after the first gate run, which failed on fence position at 0.867: fences at the start or end always leak, fences in the middle never do). `core` holds the variants without fences, the fence variants made as counterexamples (`cf_*`), and the middle-fence twin of programs that also have a leaking wrong-path fence. So one program has the same number of fences on both sides.
 - Item 6 of the gate pools the two cores and `compiled`, the rows that may be trained on.
 - Strata are never pooled into one accuracy.
@@ -67,7 +67,6 @@ A failed item is reported as failed. Thresholds do not move after the build.
 ## Known gaps, stated up front
 
 - No verified SAFE look-alike from a real program (ticket 61). No LEAK in compiled style in training: all 16 are the test set.
-- Fence contrasts exist for only 30 of the 144 template chains until the run staged in the amendment of 2026-12-24.
 - One CPU, one template, two generators.
 
 ## Files

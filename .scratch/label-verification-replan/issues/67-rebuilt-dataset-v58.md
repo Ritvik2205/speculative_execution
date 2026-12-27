@@ -1,7 +1,7 @@
 # Rebuilt training set, v58
 
 Type: task
-Status: first version built; the gate fails on the pooled set, so nothing may be trained on it yet
+Status: second build done; both cores pass, the gate fails on the pooled set, so nothing may be trained on it yet
 Label: wayfinder:task
 Map: ../map.md
 
@@ -44,7 +44,23 @@ Outside the core there are more hardware-labelled rows (template 509 train rows 
 
 **Weakest labels:** compiled SAFE. They rest on the census, which stops at calls and reads only relational jumps.
 
-## Next, both need the i5
+## Second build, 2026-12-27: all 144 template families
 
-1. Staged, draft amendment 2026-12-24: 144 families with fences in the gate, 2,290 jobs. If verdicts follow the predictions, it raises the template core from 30 to at most 144 families and removes failure 2.
-2. Leaks in compiled style for failure 1. Clang builds of the training packages hold 17 programs (14 functions: pcre2, expat, libuv1, bzip2, zlib) for which the emulator found a world where they would leak; the gcc builds hold 20 more in pcre2 and less, already tried without a leak. On the first run 16 of 46 functions leaked, and the gcc builds of 4 of these 14 were among those that did not, so expect a few at most. A larger source is needed, such as textbook V1 victims in C, compiled by both compilers at several levels and run whole.
+read_by: agent (Claude); not reviewed by a person. The fence run worked: 144 of 144 families count and every prediction holds (prereg 2026-12-24, item 9).
+
+| | first build | second build |
+|---|---|---|
+| template core, rows (train + test) | 239 + 60 | 1,537 + 401 |
+| template core, worst single feature | 0.600 | 0.630 (first fence position; limit 0.65) |
+| all template rows, "has a fence" | 0.819 | 0.538 |
+| all template rows, worst single feature | 0.819, fail | 0.660 (first fence position), **fail** |
+| pooled, worst single feature | 0.906 (`pushq`), fail | 0.875 (`xorq`), **fail** |
+
+- Failure 2 is gone. What remains in "all template rows" are the extra parents and twins outside the core (86 rows), which have no fence on the leak side. They stay out of training.
+- The Revizor part is unchanged: core passes, all rows fail at 0.867.
+- The pooled set still fails, and nothing may be trained on it. It needs leaks in compiled code.
+- More rows are not more origins: still one template and 144 chains.
+
+## Next
+
+The compiled-victims run (prereg 2026-12-24, second) started on the i5 on 2026-12-27 at 10:23 GMT, to supply leaks in compiled code for the pooled failure.

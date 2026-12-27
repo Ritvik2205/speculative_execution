@@ -48,3 +48,9 @@ read_by: agent (Claude); not reviewed by a person.
 
 `oracle/harness/pointer/results/template_batch3_newchain/`: 59 of 65 are template leaks, 4 show no leak, 1 flaky, 1 broken. Each brings a chain not in batches 1 and 2, so there are now 85 + 59 = 144 distinct leak chains. This passes the 100-chain count of "the sure-gadget set". The same target also asks for 30 independent origins, and by amendment 2026-12-23, item 3, realised bodies are one origin, so that part is not met.
 
+
+### 2026-12-27 (agent): every chain, with fences in the gate: "works if" met
+
+read_by: agent (Claude); not reviewed by a person.
+
+Run `default_261227_081001`, results in `oracle/harness/pointer/results/counterfactual_allchains/`. 144 of 144 families count. Every variant predicted to leak did, the three gate fences included (144 of 144 each); every variant predicted safe was, except one flaky `cut_transmit` (`g3_benign_realized_12190`), which has no label. A position-and-data-flow rule therefore still explains every labelled variant. Full result: prereg 2026-12-24, item 9. The rows are in v58 (ticket 67).

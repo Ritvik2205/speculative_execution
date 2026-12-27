@@ -841,6 +841,11 @@ What was seen before writing this: the pilot's result, the early-fence run on re
 6. **Predictions.** Among families that count: `cut_*`, `mask_ok`, `fence_pre`, `fence_mid` at least 95% safe; `rewire_off`, `mask_wide`, `mask_reg` at least 90% leak; `fence_post` at least 90% leak; `fence_load`, `fence_entry` and `fence_else` at least 90% leak each.
 7. **Not independent data.** All bodies come from one realiser and one template: one origin, 144 chains.
 8. **Stage as prepared (2026-12-24, before the run):** 144 families, 2,290 jobs with controls; `jobs.json` sha256 `ab7f45a3c9930776a224966186010aded0047a466574976e991ec502a0c1b235`, families file `d3963601dc7c905039ddf5736b57d2736eeca845d412c310d6ef691770ad9512`. All 432 gate-fenced programs pass the emulator checks of item 3.
+9. **Result, 2026-12-27.** A first run on 2026-12-24 was cut off at 22,268 of 45,880 measurements when the laptop's lid was closed and it suspended. It was not scored and is not used. The full run was repeated on a new boot with the same stage (same `jobs.json` hash, kernel and microcode).
+   - Load gate and positive control pass. **144 of 144 families count** (bar: 115). In all 144 a gate fence leaks while `fence_pre` and `fence_mid` are safe (bar: 100). It works.
+   - Every prediction of item 6 holds: `rewire_off`, `fence_post`, `mask_wide`, `mask_reg`, `fence_load`, `fence_entry`, `fence_else` leak in 144 of 144 each; `fence_pre`, `fence_mid`, `mask_ok` are safe in 144 of 144; `cut_access` in 128 of 128; `cut_transmit` in 138 of 139, one flaky and unlabelled.
+   - 21 of the 30 pilot parents ran again as the same program, and all 273 of their verdicts are the same. In the other nine pilot chains the seeded parent is another body.
+   - Data: `oracle/harness/pointer/results/counterfactual_allchains/`. Still one origin (item 7).
 
 ### 2026-12-24 (second): hand-written victims in compiled code, front end `func_v1`
 

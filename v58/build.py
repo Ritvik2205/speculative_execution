@@ -35,7 +35,9 @@ GATED = ROOT / "oracle/build"
 RUNS = [f"{RESULTS}/template_gen1_261221/bodies.jsonl:{GATED}/gated_gen_v2/relift_batch1.jsonl",
         f"{RESULTS}/template_gen2_261221/bodies.jsonl:{GATED}/gated_gen_v3/batch2.jsonl",
         f"{RESULTS}/template_batch3_newchain/bodies.jsonl:{GATED}/gated_gen_v3/batch3_newchain.jsonl"]
-CF_RUNS = [(GATED / "counterfactual_v1/pilot.jsonl", RESULTS / "counterfactual_pilot/families.jsonl")]
+# one family per chain, all on one boot; it repeats the pilot's 30 chains, so the pilot is not read
+CF_RUN = "counterfactual_allchains"
+CF_FAMILIES, CF_RESULTS = GATED / "counterfactual_v1/allchains.jsonl", RESULTS / CF_RUN / "families.jsonl"
 REVIZOR = ROOT / "oracle/revizor/results/v1_topup"
 ARCHIVE = Path.home() / "specexec-archive/i5"
 FROZEN = ROOT / "oracle/audit/frozen/pht_r6/verified_set.jsonl"
@@ -47,47 +49,47 @@ load = lambda p: [json.loads(l) for l in open(p) if l.strip()]
 
 
 # ------------------------------------------------------------------ template
-def gate_lines(body: list[str], reg: str, fenced: bool) -> list[str]:
+def gate_lines(body: list[str], reg: str, fenced: bool, fence: str = "") -> list[str]:
+    """The program's lines after its entry label; `fence` is one of CF.GATE_FENCES."""
     c = render_spec_gate_tainted(body, attacker_reg=reg, fenced=fenced)
     ls = [m.group(1) for l in c.splitlines() if (m := C._ASM.match(l.strip()))]
+    if fence:
+        ls = [l.strip() for l in CF.gate_fence("\n".join(ls), fence).splitlines()]
     return ls[next(k for k, l in enumerate(ls) if l == "gadget:") + 1:]
 
 
 def template_rows() -> list[dict]:
     leaks = CF.verified_leaks(RUNS)
     chain = {r["id"]: c["chain"] for r, c in zip(leaks, C.of_rows(leaks))}
-    fams = []
-    for families, results in CF_RUNS:
-        f = {r["id"]: r for r in load(families)}
-        fams += [(f[r["family"]], r) for r in load(results) if r["counts"]]
-    pilot = {f["id"] for f, _ in fams}
+    f = {r["id"]: r for r in load(CF_FAMILIES)}
+    fams = [(f[r["family"]], r) for r in load(CF_RESULTS) if r["counts"]]
+    parents = {f["id"] for f, _ in fams}
     by = collections.defaultdict(list)
     for r in leaks:
         if chain[r["id"]]:
             by[chain[r["id"]]].append(r)
     rng, rows = random.Random(SEED), []
 
-    def row(ident, variant, label, body, reg, fenced, ch, core, run):
+    def row(ident, variant, label, body, reg, fenced, ch, core, run, fence=""):
         rows.append({"id": f"pht_v1/{ident}/{variant}", "stratum": "template", "kind": variant, "label": label,
                      "tier": "hardware", "cluster": "chain:" + hashlib.sha1(ch.encode()).hexdigest()[:12],
-                     "core": core, "source": run, "bag": body, "raw": gate_lines(body, reg, fenced)})
+                     "core": core, "source": run, "bag": body, "raw": gate_lines(body, reg, fenced, fence)})
 
     for ch in sorted(by):
         rs = sorted(by[ch], key=lambda r: r["id"])
         rng.shuffle(rs)
-        rs.sort(key=lambda r: r["id"] not in pilot)                 # stable: the pilot parent first
+        rs.sort(key=lambda r: r["id"] not in parents)               # stable: the family's parent first
         for r in rs[:MAX_PARENTS]:
             reg = r.get("attacker_reg", "r15")
-            row(r["id"], "body", "LEAK", r["gated_body"], reg, False, ch, r["id"] in pilot, r["run"])
-            row(r["id"], "twin", "SAFE", r["gated_body"], reg, True, ch, False, r["run"])
+            row(r["id"], "body", "LEAK", r["gated_body"], reg, False, ch, r["id"] in parents, r["run"])
+            row(r["id"], "twin", "SAFE", r["gated_body"], reg, True, ch, r["id"] in parents, r["run"])
     for f, res in fams:
         for k, v in res["labels"].items():
-            if k in CF.GATE_FENCES:
-                raise SystemExit("gate-fence results need their own row builder")
-            if CF.PREDICTED[k] == "leak" and v == "safe":
+            if {**CF.PREDICTED, **CF.GATE_FENCES}[k] == "leak" and v == "safe":
                 continue                                            # "not recovered" is no safe label there
-            row(f["id"], k, v.upper(), f["variants"][k]["body"], f["attacker_reg"], False, chain[f["id"]], True,
-                "counterfactual_pilot")
+            gate = k in CF.GATE_FENCES
+            row(f["id"], k, v.upper(), f["parent"] if gate else f["variants"][k]["body"], f["attacker_reg"], False,
+                chain[f["id"]], True, CF_RUN, k if gate else "")
     return rows
 
 

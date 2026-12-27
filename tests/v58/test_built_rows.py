@@ -11,7 +11,7 @@ from v58 import build as B
 from v58 import text
 
 pytestmark = pytest.mark.skipif(not (B.OUT / "train.jsonl").exists(), reason="v58 is not built here")
-STAGE = B.GATED / "counterfactual_v1/stage/src"
+STAGE = B.GATED / "counterfactual_v1/stage_all/src"
 
 
 def rows(stratum):
@@ -28,7 +28,7 @@ def code(src: str, *flags) -> bytes:
         return b.read_bytes()
 
 
-@pytest.mark.skipif(not STAGE.exists(), reason="pilot stage not here")
+@pytest.mark.skipif(not STAGE.exists(), reason="stage not here")
 def test_template_rows_are_the_staged_programs():
     n = 0
     rs, src = [], []
@@ -41,7 +41,7 @@ def test_template_rows_are_the_staged_programs():
             rs.append(r)
             src.append([l.split("#")[0].rstrip() for l in ls if l.split("#")[0].strip() and not re.match(r"\s*\.(?!L)", l)])
             n += 1
-    assert n >= 250
+    assert n >= 1500 and {r["id"].split("/")[2] for r in rs} >= {"fence_load", "fence_entry", "fence_else", "twin"}
     assert [r["id"] for r, t in zip(rs, text.normalise(src)) if t != r["text"]] == []
 
 
