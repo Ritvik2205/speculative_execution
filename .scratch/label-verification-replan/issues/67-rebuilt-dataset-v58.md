@@ -1,7 +1,7 @@
 # Rebuilt training set, v58
 
 Type: task
-Status: second build done; both cores pass, the gate fails on the pooled set, so nothing may be trained on it yet
+Status: third build done, with verified leaks in compiled code; the gate still fails (authored fence position, pooled), so nothing may be trained on the pooled set
 Label: wayfinder:task
 Map: ../map.md
 
@@ -61,6 +61,29 @@ read_by: agent (Claude); not reviewed by a person. The fence run worked: 144 of 
 - The pooled set still fails, and nothing may be trained on it. It needs leaks in compiled code.
 - More rows are not more origins: still one template and 144 chains.
 
+## Third build, 2026-12-27: compiled victims and their edits
+
+read_by: agent (Claude); not reviewed by a person. Hardware part: both runs met their written criteria (prereg 2026-12-24 second, items 11 and 13). 27 of 40 functions leak, and all 80 staged edit families count.
+
+New stratum `authored`: 716 train rows (425 LEAK, 291 SAFE, 22 functions) and 156 test rows (91, 65, 5 functions). Core: 574 and 128.
+
+| gate item | second build | third build | limit |
+|---|---|---|---|
+| template core, worst | 0.630 | 0.630, pass | 0.65 |
+| Revizor core, worst | 0.617 | 0.617, pass | 0.65 |
+| authored core, fence position | - | 0.798, **fail** | 0.65 |
+| authored core, other features | - | 0.600, pass | 0.65 |
+| all authored rows, fence position | - | 0.815, **fail** | 0.65 |
+| all authored rows, fence present | - | 0.666, **fail** | 0.65 |
+| pooled, worst | 0.875 (`xorq`) | 0.805 (`pushq`), **fail** | 0.75 |
+
+The two older failures outside the cores (all template rows 0.660, all Revizor rows 0.867) are unchanged. The authored core has 62% LEAK in train, just outside the 40:60 that the SPEC sets for `template` and `revizor`; the scores are balanced accuracy, so this does not drive the failures. Nothing was dropped.
+
+**Why it fails** (training rows only, 5 folds over whole clusters; `assets/67-gate-diagnosis.py`). Looked at after the gate result, so exploratory.
+- The victims are too small. Median length 15 instructions, against 45 for compiled SAFE functions. None contains a call; 74% of the compiled SAFE rows do. `pushq` is in 25% of authored leaks and 82% of compiled SAFE rows. Within compiled style alone, "contains a call" gives 0.843.
+- In such short functions the relative position of a fence nearly gives its place relative to the branch and the access. Fences near the start or the end leak, those in the middle do not.
+- Adding variants with two fences would not be enough. Simulated with the labels we expect, not measured (`assets/67-fence-pair-simulation.py`): fence position falls from 0.759 to 0.728, and to 0.691 if all single fences are left out.
+
 ## Next
 
-The compiled-victims run (prereg 2026-12-24, second) started on the i5 on 2026-12-27 at 10:23 GMT, to supply leaks in compiled code for the pooled failure.
+Proposed, not approved: a second set of victims of realistic size, with calls, saved registers, several branches, and the leak at varying places in the function. It targets both failures. It needs a prereg addendum and an i5 run. A fix by choosing rows until the gate passes is not proposed.

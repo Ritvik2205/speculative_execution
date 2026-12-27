@@ -1,18 +1,19 @@
 {
  "seed": 20261224,
  "dropped": {
+  "authored / near-duplicate of a test row": 38,
   "compiled / duplicate text": 1413,
   "compiled / near-duplicate of a test row": 231,
   "template / near-duplicate of a test row": 58
  },
  "files": {
   "train": {
-   "rows": 4814,
-   "sha256": "bf04aee8757e1e8a5cfb02e284572cdf657146f52b01bc1885fc095286766ebe"
+   "rows": 5530,
+   "sha256": "23aff36dd6d1535bce9e610c9902f257b8a160140651e750afabc0732f294249"
   },
   "test": {
-   "rows": 1469,
-   "sha256": "d0a0871d60309a2a7a34cac675d49fc41a6e0b351e877fd2f44373bda35031b6"
+   "rows": 1625,
+   "sha256": "5502c0c3a1545e8810f57b9ef1ddd67f8941fcafbfe7953e6ff25c5d6dd013cf"
   },
   "test_mix": {
    "rows": 5958,
@@ -21,6 +22,28 @@
  },
  "counts": {
   "train": {
+   "authored LEAK body clang": 45,
+   "authored LEAK body gcc": 87,
+   "authored LEAK fence_else clang": 15,
+   "authored LEAK fence_else gcc": 23,
+   "authored LEAK fence_entry clang": 19,
+   "authored LEAK fence_entry gcc": 35,
+   "authored LEAK fence_load clang": 21,
+   "authored LEAK fence_load gcc": 40,
+   "authored LEAK fence_post clang": 21,
+   "authored LEAK fence_post gcc": 40,
+   "authored LEAK mask_reg clang": 12,
+   "authored LEAK mask_reg gcc": 23,
+   "authored LEAK mask_wide clang": 15,
+   "authored LEAK mask_wide gcc": 29,
+   "authored SAFE fence_mid clang": 21,
+   "authored SAFE fence_mid gcc": 40,
+   "authored SAFE fence_pre clang": 21,
+   "authored SAFE fence_pre gcc": 33,
+   "authored SAFE mask_ok clang": 15,
+   "authored SAFE mask_ok gcc": 29,
+   "authored SAFE twin clang": 45,
+   "authored SAFE twin gcc": 87,
    "compiled SAFE lookalike clang": 120,
    "compiled SAFE lookalike gcc": 130,
    "compiled SAFE ordinary clang": 1187,
@@ -55,6 +78,28 @@
    "template SAFE twin ": 141
   },
   "test": {
+   "authored LEAK body clang": 10,
+   "authored LEAK body gcc": 19,
+   "authored LEAK fence_else clang": 3,
+   "authored LEAK fence_else gcc": 5,
+   "authored LEAK fence_entry clang": 5,
+   "authored LEAK fence_entry gcc": 8,
+   "authored LEAK fence_load clang": 5,
+   "authored LEAK fence_load gcc": 10,
+   "authored LEAK fence_post clang": 5,
+   "authored LEAK fence_post gcc": 10,
+   "authored LEAK mask_reg clang": 1,
+   "authored LEAK mask_reg gcc": 3,
+   "authored LEAK mask_wide clang": 3,
+   "authored LEAK mask_wide gcc": 4,
+   "authored SAFE fence_mid clang": 5,
+   "authored SAFE fence_mid gcc": 10,
+   "authored SAFE fence_pre clang": 5,
+   "authored SAFE fence_pre gcc": 9,
+   "authored SAFE mask_ok clang": 3,
+   "authored SAFE mask_ok gcc": 4,
+   "authored SAFE twin clang": 10,
+   "authored SAFE twin gcc": 19,
    "compiled SAFE lookalike clang": 16,
    "compiled SAFE lookalike gcc": 32,
    "compiled SAFE ordinary clang": 253,
