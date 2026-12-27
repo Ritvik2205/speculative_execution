@@ -270,21 +270,41 @@ def parents(rows: list[dict]) -> list[str]:
     return list(pick.values())
 
 
+def parents_per_compiler(rows: list[dict], n: int, seed: int) -> list[str]:
+    """At most n leaking programs per distinct function, drawn by seed, compilers in turn (opt is `gcc-O2`, `clang-O0`, ...)."""
+    by: dict = collections.defaultdict(list)
+    for f in rows:
+        if f["result"] == "leak":
+            by[f["distinct"]].append(f)
+    out = []
+    for d, fs in sorted(by.items()):
+        rng = random.Random(f"{seed}:{d}")
+        left: dict = collections.defaultdict(list)
+        for f in rng.sample(sorted(fs, key=lambda f: f["function"]), len(fs)):
+            left[f["opt"].split("-")[0]].append(f["function"])
+        turn = sorted(((k, c, i) for c, ids in left.items() for k, i in enumerate(ids)), key=lambda t: (t[0], -len(left[t[1]]), t[1]))
+        out += [i for *_, i in turn[:n]]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     for k in ("--functions", "--lift", "--result", "--out"):
         ap.add_argument(k, required=True)
     ap.add_argument("--controls", default=str(PDIR / "results/controls_lift.jsonl"))
     ap.add_argument("--early", action="store_true", help="part C only")
+    ap.add_argument("--per-function", type=int, default=0,
+                    help="at most this many programs per function, compilers in turn, and no part A (2026-12-24, second, item 5)")
+    ap.add_argument("--seed", type=int, default=20261224, help="for --per-function")
     ap.add_argument("--workers", type=int, default=5)
     a = ap.parse_args(argv)
     rows = {f["function"]: f for f in json.loads(Path(a.result).read_text())["functions"]}
-    par = set(parents(list(rows.values())))
+    par = set(parents_per_compiler(list(rows.values()), a.per_function, a.seed) if a.per_function else parents(list(rows.values())))
     todo = {i: ([0] if f["moved"] else []) for i, f in rows.items() if f["moved"] or i in par}
     for i in par:
         if rows[i]["moved"]:
             todo[i] = [d for d in OFFSETS if d != rows[i]["moved"]]
-    if a.early:
+    if a.early or a.per_function:
         todo = {i: [] for i in par}
     R = {r["id"]: r for r in map(json.loads, open(a.lift)) if r["id"] in todo}
     T_ = {r["id"]: r["text"] for r in map(json.loads, open(a.functions)) if r["id"] in todo}
