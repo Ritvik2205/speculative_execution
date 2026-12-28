@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Stage chain-cut edits of leaking whole functions (Mac side; prereg 2026-12-28, second, item 2b and 2c).
 
-Per program: the function, its fenced twin, and up to three variants that differ from it in one register:
+Per program: the function, its fenced twin, and up to four variants that differ from it in one register:
   cut_access    an address register of the access is another register      predicted safe
   cut_transmit  an address register of the transmit is another register   predicted safe
+  cut_chain     one register mention in any instruction that runs between the mispredicted
+                bound and the transmit is another register                predicted safe (@2, item 15)
   rewire_off    a register anywhere else is changed the same way          predicted leak
 No variant holds a fence, and all have the parent's opcodes. Predictions are recorded, never used as labels.
 
@@ -39,11 +41,12 @@ from oracle.harness.func import stage_func as F
 from oracle.harness.pointer.stage_template import HERE as PDIR
 from v58.detect.analysis import open_chains
 
-VERSION = "func-cuts@1"
+VERSION = "func-cuts@2"             # @2 adds cut_chain; the other kinds are drawn as in @1
 SEED = 20261229
-CUTS, KEEPS = ("cut_access", "cut_transmit"), ("rewire_off",)
+CUTS, KEEPS = ("cut_access", "cut_transmit", "cut_chain"), ("rewire_off",)
 FIXED = {"rsp", "rbp"}
-MAX_TRIES = 60
+MAX_TRIES, MAX_CHAIN = 60, 600
+NO_EDIT = ("nop", "endbr", "call", "j", "ret")
 
 
 def families(line: str, inside: bool) -> list[str]:
@@ -52,18 +55,28 @@ def families(line: str, inside: bool) -> list[str]:
     return sorted({GC.FAMILY[r] for r in re.findall(r"%(\w+)", s) if r in GC.FAMILY} - {"rsp"})
 
 
-def candidates(text: list[str], lines: list[int], ia: int, it: int, rng) -> dict[str, list[tuple[int, str]]]:
-    """{kind: [(instruction index, new line)]} in the order they are tried."""
+def mentions(line: str, used: list[str]) -> list[str]:
+    """The line with one register mention replaced, for every mention and every register in `used`."""
+    out = []
+    for m in re.finditer(r"%(\w+)", line):
+        old = GC.FAMILY.get(m.group(1))
+        if old not in (None, *FIXED):
+            out += [line[:m.start()] + _sub_reg(m.group(0), old, new) + line[m.end():] for new in used if new != old]
+    return out
+
+
+def candidates(text: list[str], lines: list[int], ia: int, it: int, rng, window=()) -> dict[str, list[tuple[int, str]]]:
+    """{kind: [(instruction index, new line)]} in the order they are tried. window: instructions of the mispredicted run."""
     used = sorted({r for l in text if not l.endswith(":") for r in families(l, False)} - FIXED)
     out = {}
-    for kind, k in zip(CUTS, (ia, it)):
+    for kind, k in zip(CUTS[:2], (ia, it)):
         l = text[lines[k]]
         c = [(k, _edit_address(l, old, new)) for old in families(l, True) for new in used if new != old]
         out[kind] = rng.sample(c, len(c))
     addr, other = [], []
     for k, i in enumerate(lines):
         l = text[i]
-        if k in (ia, it) or l.split()[0].startswith(("nop", "endbr", "call", "j", "ret")):
+        if k in (ia, it) or l.split()[0].startswith(NO_EDIT):
             continue
         ins = families(l, True)
         addr += [(k, _edit_address(l, old, new)) for old in ins if old not in FIXED for new in used if new != old]
@@ -73,7 +86,9 @@ def candidates(text: list[str], lines: list[int], ia: int, it: int, rng) -> dict
                 old = GC.FAMILY[ops[0][1:]]
                 other += [(k, l.replace(ops[0], _sub_reg(ops[0], old, new), 1)) for new in used if new != old]
     out["rewire_off"] = rng.sample(addr, len(addr)) + rng.sample(other, len(other))
-    return {kind: [(k, l) for k, l in v if l != text[lines[k]]][:MAX_TRIES] for kind, v in out.items()}
+    chain = [(k, l) for k in window if not text[lines[k]].split()[0].startswith(NO_EDIT) for l in mentions(text[lines[k]], used)]
+    out["cut_chain"] = rng.sample(chain, len(chain))
+    return {kind: [(k, l) for k, l in v if l != text[lines[k]]][:MAX_CHAIN if kind == "cut_chain" else MAX_TRIES] for kind, v in out.items()}
 
 
 def variants(i: str, text: list[str], code: bytes, w: dict) -> tuple[dict, dict]:
@@ -110,8 +125,13 @@ def variants(i: str, text: list[str], code: bytes, w: dict) -> tuple[dict, dict]
             return e, None
         return F.replay(m, w2), w2
 
+    tr = E.forced(m, w, vals[0])                      # the parent's mispredicted run, bound to transmit
+    ib = [n for n, e in enumerate(tr) if e == ("pc", w["bound_pc"])][w["bound_occurrence"] - 1]
+    ja = next(n for n in range(ib, len(tr)) if tr[n] == ("pc", w["access_pc"]))
+    jt = next(n for n in range(ja, len(tr)) if tr[n] == ("pc", w["transmit_pc"]))
+    window = sorted({pcs.index(e[1]) for e in tr[ib + 1:jt + 1] if e[0] == "pc"})
     good, left = {}, {}
-    cand = candidates(text, lines, pcs.index(w["access_pc"]), pcs.index(w["transmit_pc"]), random.Random(f"{SEED}:{i}"))
+    cand = candidates(text, lines, pcs.index(w["access_pc"]), pcs.index(w["transmit_pc"]), random.Random(f"{SEED}:{i}"), window)
     for kind, cs in cand.items():
         why = collections.Counter()
         sub = lambda k, l: text[:lines[k]] + [l] + text[lines[k] + 1:]

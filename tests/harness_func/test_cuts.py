@@ -32,7 +32,7 @@ def test_parent_has_a_chain():
 def test_cuts_break_the_chain_and_the_control_keeps_it():
     text, code, w = textbook()
     good, left = K.variants("t", text, code, w)
-    assert "cut_transmit" in good and "rewire_off" in good, left
+    assert {"cut_transmit", "cut_chain", "rewire_off"} <= set(good), left
     ops = lambda c: [i.mnemonic for i in K.S.MD.disasm(c, 0)]
     for kind, g in good.items():
         assert ops(g["code"]) == ops(code) and g["code"] != code
@@ -54,3 +54,17 @@ def test_labels():
     assert SC.why_not({"body": "leak", "twin": "safe"}, True) == ""
     assert SC.why_not({"body": "safe", "twin": "safe"}, True) and SC.why_not({"body": "leak", "twin": "leak"}, True)
     assert SC.why_not({"body": "leak", "twin": "safe"}, False)
+
+
+def test_chain_cuts_change_one_mention_inside_the_window():
+    text, code, w = textbook()
+    q, lines = E.pcs_of(code), F.insn_lines(text)
+    ia, it = q.index(w["access_pc"]), q.index(w["transmit_pc"])
+    window = list(range(ia - 1, it + 1))
+    a = K.candidates(text, lines, ia, it, random.Random(0))
+    b = K.candidates(text, lines, ia, it, random.Random(0), window)
+    assert not a["cut_chain"] and {k: v for k, v in a.items() if k != "cut_chain"} == {k: v for k, v in b.items() if k != "cut_chain"}
+    for k, new in b["cut_chain"]:
+        old = text[lines[k]]
+        assert k in window and sum(x != y for x, y in zip(K.re.findall(r"%\w+", old), K.re.findall(r"%\w+", new))) == 1
+    assert len(K.mentions("\tmovq\t(%rax,%rcx,8), %rax", ["rax", "rcx", "rdx"])) == 6
