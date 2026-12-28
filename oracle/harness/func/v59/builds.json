@@ -1,0 +1,576 @@
+[
+ {
+  "package": "bc",
+  "version": "1.07.1-4",
+  "files": 22,
+  "partial": false
+ },
+ {
+  "package": "bison",
+  "version": "2:3.8.2+dfsg-1",
+  "files": 173,
+  "partial": true
+ },
+ {
+  "package": "byacc",
+  "version": "1:2.0.20241231-1",
+  "files": 15,
+  "partial": true
+ },
+ {
+  "package": "cpio",
+  "version": "2.15+dfsg-2",
+  "files": 155,
+  "partial": true
+ },
+ {
+  "package": "dos2unix",
+  "version": "7.5.2-1",
+  "files": 4,
+  "partial": true
+ },
+ {
+  "package": "ed",
+  "version": "1.21.1-1",
+  "files": 8,
+  "partial": true
+ },
+ {
+  "package": "flex",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:flex:amd64 : Depends: cm-super-minimal:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "gperf",
+  "version": "3.2.1-1",
+  "files": 5,
+  "partial": true
+ },
+ {
+  "package": "indent",
+  "version": "2.2.13-7",
+  "files": 12,
+  "partial": true
+ },
+ {
+  "package": "jimtcl",
+  "version": "0.83-2",
+  "files": 86,
+  "partial": false
+ },
+ {
+  "package": "lua5.1",
+  "version": "5.1.5-11",
+  "files": 65,
+  "partial": true
+ },
+ {
+  "package": "m4",
+  "version": "1.4.19-8",
+  "files": 170,
+  "partial": false
+ },
+ {
+  "package": "mawk",
+  "version": "1.3.4.20250131-1",
+  "files": 29,
+  "partial": true
+ },
+ {
+  "package": "mujs",
+  "version": "1.3.6-1",
+  "files": 4,
+  "partial": false
+ },
+ {
+  "package": "nasm",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:nasm:amd64 : Depends: libfont-ttf-perl:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "patch",
+  "version": "2.8-2+deb13u1",
+  "files": 75,
+  "partial": true
+ },
+ {
+  "package": "quickjs",
+  "version": "2025.04.26-1",
+  "files": 3,
+  "partial": true
+ },
+ {
+  "package": "re2c",
+  "version": "4.1-1",
+  "files": 1,
+  "partial": true
+ },
+ {
+  "package": "sharutils",
+  "version": "1:4.15.2-12",
+  "files": 77,
+  "partial": true
+ },
+ {
+  "package": "tcl8.6",
+  "version": "8.6.16+dfsg-1",
+  "files": 170,
+  "partial": false
+ },
+ {
+  "package": "time",
+  "version": "1.9-0.2",
+  "files": 12,
+  "partial": true
+ },
+ {
+  "package": "tree",
+  "version": "2.2.1-1",
+  "files": 12,
+  "partial": true
+ },
+ {
+  "package": "units",
+  "version": "2.24-1+deb13u1",
+  "files": 5,
+  "partial": false
+ },
+ {
+  "package": "yasm",
+  "version": "1.3.0-7",
+  "files": 81,
+  "partial": false
+ },
+ {
+  "package": "brotli",
+  "version": "1.1.0-2+deb13u1",
+  "files": 96,
+  "partial": false
+ },
+ {
+  "package": "bsdiff",
+  "version": "4.3-23",
+  "files": 2,
+  "partial": false
+ },
+ {
+  "package": "libarchive",
+  "version": "3.7.4-4+deb13u1",
+  "files": 267,
+  "partial": false
+ },
+ {
+  "package": "libdeflate",
+  "version": "1.23-2",
+  "files": 26,
+  "partial": true
+ },
+ {
+  "package": "libzip",
+  "version": "1.11.3-2",
+  "files": 136,
+  "partial": false
+ },
+ {
+  "package": "lrzip",
+  "version": "0.651-3",
+  "files": 34,
+  "partial": true
+ },
+ {
+  "package": "lzip",
+  "failed": "build_failed",
+  "detail": "lzip (ELF format: 'elf64-x86-64' abi: 'ELF:64:l:amd64:0'; RPATH: '')\ndpkg-shlibdeps: error: cannot continue due to the errors listed above\nNote: libraries are not searched in other binary packages that do not have any shlibs or symbols file.\nTo help dpkg-shlibdeps find private libraries, you might need to use -l.\ndh_shlibdeps: error: dpkg-shlibdeps -Tdebian/lzip.substvars debian/lzip/usr/bin/lzip.lzip returned exit code 2\ndh_shlibdeps: error: Aborting due to earlier error\nmake: *** [debian/rules:9: binary] Error 25\ndpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2"
+ },
+ {
+  "package": "lzo2",
+  "version": "2.10-3",
+  "files": 148,
+  "partial": true
+ },
+ {
+  "package": "lzop",
+  "version": "1.04-2",
+  "files": 19,
+  "partial": false
+ },
+ {
+  "package": "ncompress",
+  "version": "5.0-3",
+  "files": 1,
+  "partial": true
+ },
+ {
+  "package": "unzip",
+  "version": "6.0-29+deb13u1",
+  "files": 39,
+  "partial": false
+ },
+ {
+  "package": "xdelta3",
+  "version": "3.0.11-dfsg-1.2",
+  "files": 4,
+  "partial": false
+ },
+ {
+  "package": "zip",
+  "version": "3.0-15+deb13u1",
+  "files": 9,
+  "partial": true
+ },
+ {
+  "package": "zopfli",
+  "version": "1.0.3-3",
+  "files": 13,
+  "partial": true
+ },
+ {
+  "package": "cmark",
+  "version": "0.30.2-6",
+  "files": 42,
+  "partial": false
+ },
+ {
+  "package": "discount",
+  "version": "2.2.7-2.1",
+  "files": 3,
+  "partial": true
+ },
+ {
+  "package": "inih",
+  "failed": "source_fetch",
+  "detail": "Reading package lists...\nE: Unable to find a source package for inih"
+ },
+ {
+  "package": "iniparser",
+  "version": "4.2.6-1",
+  "files": 5,
+  "partial": true
+ },
+ {
+  "package": "jansson",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:jansson:amd64 : Depends: python3-sphinx:amd64 (>= 1.0) but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "libconfig",
+  "version": "1.7.3-2",
+  "files": 39,
+  "partial": true
+ },
+ {
+  "package": "libcsv",
+  "version": "3.0.3+dfsg-6",
+  "files": 3,
+  "partial": true
+ },
+ {
+  "package": "libidn",
+  "failed": "build_failed",
+  "detail": "cludedir=\\${prefix}/include --mandir=\\${prefix}/share/man --infodir=\\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\\${prefix}/lib/aarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --disable-gtk-doc returned exit code 77\nmake[1]: *** [debian/rules:20: execute_before_dh_auto_configure] Error 25\nmake[1]: Leaving directory '/work/libidn-amd64-gcc/src/libidn-1.43'\nmake: *** [debian/rules:10: binary] Error 2\ndpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2"
+ },
+ {
+  "package": "libidn2",
+  "failed": "build_failed",
+  "detail": "dedir=\\${prefix}/include --mandir=\\${prefix}/share/man --infodir=\\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\\${prefix}/lib/aarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --disable-gtk-doc returned exit code 77\nmake[1]: *** [debian/rules:22: execute_before_dh_auto_configure] Error 25\nmake[1]: Leaving directory '/work/libidn2-amd64-gcc/src/libidn2-2.3.8'\nmake: *** [debian/rules:11: binary] Error 2\ndpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2"
+ },
+ {
+  "package": "libonig",
+  "version": "6.9.9-1",
+  "files": 101,
+  "partial": true
+ },
+ {
+  "package": "libtasn1-6",
+  "version": "4.20.0-2+deb13u1",
+  "files": 69,
+  "partial": true
+ },
+ {
+  "package": "libunistring",
+  "version": "1.3-2",
+  "files": 1801,
+  "partial": true
+ },
+ {
+  "package": "md4c",
+  "version": "0.5.2-2",
+  "files": 6,
+  "partial": true
+ },
+ {
+  "package": "mxml",
+  "version": "3.3.1-1+deb13u1",
+  "files": 11,
+  "partial": true
+ },
+ {
+  "package": "popt",
+  "version": "1.19+dfsg-2",
+  "files": 15,
+  "partial": true
+ },
+ {
+  "package": "tre",
+  "version": "0.9.0-1",
+  "files": 24,
+  "partial": true
+ },
+ {
+  "package": "uthash",
+  "failed": "source_fetch",
+  "detail": "-0.0~git20180501.e412ea0/include/uthash.h: Cannot open: Permission denied\ntar: uthash-0.0~git20180501.e412ea0/include/utlist.h: Cannot open: Permission denied\ntar: uthash-0.0~git20180501.e412ea0/include/utringbuffer.h: Cannot open: Permission denied\ntar: uthash-0.0~git20180501.e412ea0/include/utstring.h: Cannot open: Permission denied\ntar: Exiting with failure status due to previous errors\ndpkg-source: error: tar -xf - --no-same-permissions --no-same-owner subprocess returned exit status 2\nFetched 210 kB in 4s (50.8 kB/s)\nE: Unpack command 'dpkg-source --no-check -x uthash_2.3.0-2.dsc' failed."
+ },
+ {
+  "package": "yajl",
+  "failed": "build_failed",
+  "detail": "ECUTABLE=/usr/bin/x86_64-linux-gnu-pkg-config -DPKGCONFIG_EXECUTABLE=/usr/bin/x86_64-linux-gnu-pkg-config -DQMAKE_EXECUTABLE=/usr/bin/x86_64-linux-gnu-qmake -DCMAKE_INSTALL_LIBDIR=lib/x86_64-linux-gnu -DBUILD_TESTING:BOOL=OFF -DMULTIARCH_TUPLE=x86_64-linux-gnu -DCMAKE_TOOLCHAIN_FILE=/etc/dpkg-cross/cmake/CMakeCross.txt .. returned exit code 1\nmake[1]: *** [debian/rules:24: override_dh_auto_configure] Error 2\nmake[1]: Leaving directory '/work/yajl-amd64-gcc/src/yajl-2.1.0'\nmake: *** [debian/rules:21: binary] Error 2\ndpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2"
+ },
+ {
+  "package": "libgcrypt20",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:libgcrypt20:amd64 : Depends: mingw-w64:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "libgpg-error",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:libgpg-error:amd64 : Depends: mingw-w64:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "libmd",
+  "version": "1.1.0-2",
+  "files": 33,
+  "partial": true
+ },
+ {
+  "package": "libtomcrypt",
+  "version": "1.18.2+dfsg-7",
+  "files": 816,
+  "partial": true
+ },
+ {
+  "package": "libtommath",
+  "version": "1.3.0-1",
+  "files": 309,
+  "partial": true
+ },
+ {
+  "package": "mbedtls",
+  "version": "3.6.6-0.1~deb13u1",
+  "files": 219,
+  "partial": false
+ },
+ {
+  "package": "mpfr4",
+  "version": "4.2.2-1",
+  "files": 515,
+  "partial": false
+ },
+ {
+  "package": "nettle",
+  "version": "3.10.1-1",
+  "files": 444,
+  "partial": false
+ },
+ {
+  "package": "freetype",
+  "version": "2.13.3+dfsg-1+deb13u2",
+  "files": 212,
+  "partial": true
+ },
+ {
+  "package": "giflib",
+  "version": "5.2.2-1+deb13u1",
+  "files": 24,
+  "partial": true
+ },
+ {
+  "package": "jbig2dec",
+  "version": "0.20-1+deb13u1",
+  "files": 40,
+  "partial": false
+ },
+ {
+  "package": "lcms2",
+  "version": "2.16-2+deb13u2",
+  "files": 66,
+  "partial": false
+ },
+ {
+  "package": "libwebp",
+  "version": "1.5.0-0.1",
+  "files": 413,
+  "partial": false
+ },
+ {
+  "package": "openjpeg2",
+  "failed": "build_dep",
+  "detail": "he2:amd64\n                             Depends: libpng-dev:amd64 but it is not going to be installed\n                             Depends: libtiff-dev:amd64 but it is not going to be installed\n                             Depends: zlib1g-dev:amd64 but it is not going to be installed\n                             Depends: javahelper:amd64 but it is not installable\n                             Depends: libxerces2-java:amd64 but it is not installable\n libstdc++-14-dev : Depends: libc6-dev (>= 2.23-1~) but it is not going to be installed\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "optipng",
+  "version": "0.7.8+ds-1",
+  "files": 23,
+  "partial": false
+ },
+ {
+  "package": "tiff",
+  "version": "4.7.0-3+deb13u3",
+  "files": 117,
+  "partial": true
+ },
+ {
+  "package": "flac",
+  "version": "1.5.0+ds-2",
+  "files": 119,
+  "partial": true
+ },
+ {
+  "package": "lame",
+  "version": "3.100-6",
+  "files": 67,
+  "partial": false
+ },
+ {
+  "package": "libmad",
+  "version": "0.15.1b-11",
+  "files": 23,
+  "partial": true
+ },
+ {
+  "package": "libogg",
+  "version": "1.3.5-3",
+  "files": 7,
+  "partial": true
+ },
+ {
+  "package": "libsamplerate",
+  "version": "0.2.2-4",
+  "files": 8,
+  "partial": false
+ },
+ {
+  "package": "libsndfile",
+  "version": "1.2.2-2+deb13u1",
+  "files": 170,
+  "partial": true
+ },
+ {
+  "package": "libvorbis",
+  "version": "1.3.7-3",
+  "files": 46,
+  "partial": true
+ },
+ {
+  "package": "mpg123",
+  "version": "1.32.10-1+deb13u1",
+  "files": 86,
+  "partial": false
+ },
+ {
+  "package": "opus",
+  "version": "1.5.2-2",
+  "files": 368,
+  "partial": true
+ },
+ {
+  "package": "speex",
+  "version": "1.2.1-3",
+  "files": 68,
+  "partial": false
+ },
+ {
+  "package": "c-ares",
+  "version": "1.34.9-1~deb13u1",
+  "files": 183,
+  "partial": true
+ },
+ {
+  "package": "hexedit",
+  "version": "1.6-2",
+  "files": 9,
+  "partial": false
+ },
+ {
+  "package": "libbsd",
+  "version": "0.12.2-2",
+  "files": 96,
+  "partial": false
+ },
+ {
+  "package": "libedit",
+  "version": "3.1-20250104-1",
+  "files": 56,
+  "partial": false
+ },
+ {
+  "package": "libmicrohttpd",
+  "version": "1.0.1-4",
+  "files": 71,
+  "partial": true
+ },
+ {
+  "package": "libnl3",
+  "version": "3.7.0-2",
+  "files": 358,
+  "partial": true
+ },
+ {
+  "package": "libpcap",
+  "version": "1.10.5-2",
+  "files": 48,
+  "partial": false
+ },
+ {
+  "package": "ncurses",
+  "version": "6.5+20250216-2",
+  "files": 1075,
+  "partial": false
+ },
+ {
+  "package": "picocom",
+  "version": "3.1-4",
+  "files": 7,
+  "partial": true
+ },
+ {
+  "package": "pv",
+  "version": "1.9.31-1",
+  "files": 33,
+  "partial": false
+ },
+ {
+  "package": "readline",
+  "version": "8.2-6",
+  "files": 138,
+  "partial": false
+ },
+ {
+  "package": "rsync",
+  "failed": "source_fetch",
+  "detail": ":3 http://deb.debian.org/debian trixie/main rsync 3.5.0+ds1-0+deb13u2 (diff) [91.1 kB]\ndpkg-source: info: extracting rsync in rsync-3.5.0+ds1\ndpkg-source: info: unpacking rsync_3.5.0+ds1.orig.tar.xz\ndpkg-source: info: unpacking rsync_3.5.0+ds1-0+deb13u2.debian.tar.xz\ntar: debian/rsync.service: Cannot open: Permission denied\ntar: Exiting with failure status due to previous errors\ndpkg-source: error: tar -xf - --no-same-permissions --no-same-owner subprocess returned exit status 2\nFetched 1229 kB in 4s (297 kB/s)\nE: Unpack command 'dpkg-source --no-check -x rsync_3.5.0+ds1-0+deb13u2.dsc' failed."
+ },
+ {
+  "package": "screen",
+  "failed": "source_fetch",
+  "detail": "-3 (asc) [228 B]\nGet:4 http://deb.debian.org/debian trixie/main screen 4.9.1-3 (diff) [51.7 kB]\ndpkg-source: info: extracting screen in screen-4.9.1\ndpkg-source: info: unpacking screen_4.9.1.orig.tar.gz\ntar: screen-4.9.1/doc/install.sh: Cannot open: Permission denied\ntar: Exiting with failure status due to previous errors\ndpkg-source: error: tar -xf - --no-same-permissions --no-same-owner --anchored --no-wildcards-match-slash --exclude */.pc --exclude .pc subprocess returned exit status 2\nFetched 1095 kB in 10s (105 kB/s)\nE: Unpack command 'dpkg-source --no-check -x screen_4.9.1-3.dsc' failed."
+ },
+ {
+  "package": "slang2",
+  "version": "2.3.3-5",
+  "files": 161,
+  "partial": true
+ },
+ {
+  "package": "tcpdump",
+  "version": "4.99.5-2",
+  "files": 182,
+  "partial": false
+ },
+ {
+  "package": "tmux",
+  "version": "3.5a-3",
+  "files": 150,
+  "partial": false
+ }
+]
