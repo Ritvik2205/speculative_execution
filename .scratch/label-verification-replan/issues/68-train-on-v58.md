@@ -1,7 +1,7 @@
 # Train on v58 and test on real functions
 
 Type: task
-Status: plan drafted 2026-12-28, waits for the owner's approval; nothing trained
+Status: approved 2026-12-28; code written and tested; no training run started, the cluster's gateway is not reachable
 Label: wayfinder:task
 Map: ../map.md
 
@@ -11,7 +11,7 @@ Does a graph model trained on v58 (ticket 67) read the speculation window in rea
 
 ## Plan
 
-`docs/prereg/2026-11-30-agreement-rules.md`, "2026-12-28 (DRAFT, not approved): training on v58 and the test on real functions".
+`docs/prereg/2026-11-30-agreement-rules.md`, "2026-12-28: training on v58 and the test on real functions".
 
 ## Found while drafting
 
@@ -21,3 +21,13 @@ read_by: agent (Claude); not reviewed by a person. `assets/67-graph-input-collis
 - Constants alone would not settle it: the table size that decides whether a mask is narrow enough is not in the code.
 - Every fence contrast gives different inputs.
 - `mask_wide` is therefore left out of training in the plan. The gate still passes without it.
+
+## Order of work
+
+1. `python3 -m v58.detect.data` writes the files (done; not committed).
+2. `bash v58/detect/submit.sh check`: one seed of the primary model.
+3. `bash v58/detect/submit.sh rest`: the other 29. Fetch with the rsync line in the script.
+4. `python3 -m v58.detect.report freeze`, commit `freeze.json`.
+5. `python3 -m v58.detect.data real`, `bash v58/detect/submit.sh score`, fetch, `python3 -m v58.detect.report score`.
+
+Checked on the Mac (2026-12-28): all three kinds of run train for two epochs on 256 rows, and each checkpoint reproduces its validation accuracy. No row reaches the node or edge limit, and no training pair has equal inputs.

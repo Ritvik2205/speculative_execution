@@ -901,9 +901,9 @@ What was seen before writing this: everything above, and the third v58 build, wh
     - Leak: `fence_load` 101, `fence_entry` 100, `fence_else` 200 and `fence_post` 202 over the two parts, `fence_entry_post` 100, `mask_wide` 59, `mask_reg` 51; none failed to leak.
 14. **Effect on v58 (fourth build):** every part cleared for training passes with unchanged limits: template core 0.630, Revizor core 0.617, authored core 0.639 (limit 0.65), pooled 0.702 (limit 0.75). The rows outside the cores still fail and stay out of training. See ticket 67.
 
-### 2026-12-28 (DRAFT, not approved): training on v58 and the test on real functions
+### 2026-12-28: training on v58 and the test on real functions
 
-**Status: drafted by the agent on the owner's instruction. Not approved. No training may start and no code of item 10 has been written.** Ticket: 68.
+**Status: approved by the owner on 2026-12-28 ("approved, write the code and start the training runs").** Items 1 to 13 are as approved. Item 14 was added while writing the code, before any training. Ticket: 68.
 
 What was seen before writing this: the v58 gate (fourth build), the scores of the older detectors on the real functions (`eval/verified/real_functions*`), and a check of the graph model's inputs that uses no model (item 2). No detector has been trained on v58 rows or scored on v58.
 
@@ -954,3 +954,12 @@ What was seen before writing this: the v58 gate (fourth build), the scores of th
 11. **Order.** (1) Code and tests. (2) One seed of the primary model, to check that the pipeline runs and the checkpoint reproduces its own validation score; the real functions are not scored. (3) The other 29 graph runs through Slurm, `--propagate=NONE`. (4) Freeze. (5) Score.
 12. **Predictions.** Opcode counts score exactly 0.5 in both views, since both sides of a pair have the same opcodes. The primary model reaches at least 0.75 on held-out fence pairs of `authored`. The program analysis reference is above 0.95 in both views. Whether the primary passes item 6 is open: the older models each won one view and lost the other.
 13. **Limits.** Sixteen functions, seven of them from sqlite3, give wide intervals, so a real but small effect can fail. The training leaks in compiled style have one author. Most SAFE rows are assumed. One CPU, one mechanism.
+14. **Details fixed while writing the code (`v58/detect/`), before any training.**
+    - Validation (item 3): a tenth of the clusters **of each stratum**, at least one, drawn by the seed. For `compiled` that is one package of 12.
+    - Both boosted baselines use balanced class weights, like the graph model, and are fitted on the training part without the validation clusters.
+    - Pairs for `--pair-data`: variants of one program that differ in one edit, with the same opcodes on both sides (late and early fences, rewiring, mask on another register).
+    - The program analysis score is the number of chains no fence closes. A fence closes a chain if it runs after the last load the compare waits for and before the transmit. Masks and conditional-move clamps are ignored.
+    - Thresholds: the cut with the best balanced accuracy on validation, per seed.
+    - In the training jobs the validation file also stands in for the trainer's test file, so no training job reads the v58 test part.
+    - **Correction to item 8.** In the realistic mix the reference is right by construction: the 5,942 others were chosen because the same census finds no chain in them. So no model can beat it there, and "a learned model beats program analysis" cannot be claimed from this test at all.
+    - **Seen early.** A dry run of the report, with random numbers in place of the graph scores, printed scores of the two boosted baselines (two seeds) and of the reference on the v58 test part and on the mix. The mix holds the 16 real leaking functions as shipped. No pair of real functions was scored. The baselines, features and rules were not changed afterwards.

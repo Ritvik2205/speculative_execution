@@ -567,6 +567,12 @@ def evaluate(model, loader, device, desc="Eval"):
     return correct / total, all_preds, all_labels
 
 
+def balanced_accuracy(preds, gold):
+    """Mean over the classes present in gold of the share predicted right."""
+    preds, gold = np.asarray(preds), np.asarray(gold)
+    return float(np.mean([(preds[gold == c] == c).mean() for c in np.unique(gold)]))
+
+
 def plot_confusion_matrix(y_true, y_pred, labels, title, output_path):
     cm = confusion_matrix(y_true, y_pred)
     fig, ax = plt.subplots(figsize=(13, 11))
@@ -843,6 +849,11 @@ def main():
         default=42,
         help='RNG seed for StratifiedGroupKFold / GroupShuffleSplit / random val split.',
     )
+    parser.add_argument('--val-data', type=str, default=None,
+                        help='Explicit validation file; no carve-out from --train-data (default: carve-out)')
+    parser.add_argument('--select', choices=['accuracy', 'balanced'], default='accuracy',
+                        help='Validation score that chooses the epoch: accuracy (default) or the mean of the '
+                             'per-class recalls')
     parser.add_argument(
         '--log-train-eval-acc',
         action='store_true',
@@ -957,13 +968,17 @@ def main():
     if using_presplit:
         train_records = [r for r in train_records if r.get('label', 'UNKNOWN') in label_to_id]
         test_records  = [r for r in test_records  if r.get('label', 'UNKNOWN') in label_to_id]
-        train_records, val_records, val_split_protocol = split_train_validation_presplit(
-            train_records,
-            label_to_id,
-            val_split=args.val_split,
-            val_fraction=args.val_fraction,
-            random_state=args.val_split_seed,
-        )
+        if args.val_data:
+            val_records = [r for r in _load_records(args.val_data) if r['label'] in label_to_id]
+            val_split_protocol = f'file:{Path(args.val_data).name}'
+        else:
+            train_records, val_records, val_split_protocol = split_train_validation_presplit(
+                train_records,
+                label_to_id,
+                val_split=args.val_split,
+                val_fraction=args.val_fraction,
+                random_state=args.val_split_seed,
+            )
         print(f"\nPre-split: Train={len(train_records)}, Val={len(val_records)}, Test={len(test_records)}")
         print(f"  Val carve-out: {val_split_protocol}")
         print("  Early stopping uses VAL accuracy. Test evaluated once at end.")
@@ -1169,10 +1184,12 @@ def main():
             print(f"  pair hinge, mean over epoch: {sum(_pair_losses) / len(_pair_losses):.4f}")
             _pair_losses.clear()
         # Early stopping uses VAL set (held-out from train). Test never seen during training.
-        val_acc, _, _ = evaluate(
+        val_acc, val_preds, val_gold = evaluate(
             model, val_loader, DEVICE,
             desc=f"Epoch {epoch}/{args.epochs} val",
         )
+        if args.select == 'balanced':
+            val_acc = balanced_accuracy(val_preds, val_gold)
         train_eval_acc = None
         if args.log_train_eval_acc:
             train_eval_acc, _, _ = evaluate(
