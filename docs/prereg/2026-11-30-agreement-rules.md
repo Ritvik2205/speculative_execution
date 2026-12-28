@@ -973,3 +973,43 @@ What was seen before writing this: the v58 gate (fourth build), the scores of th
 - Program analysis has the higher point estimate on the fence pairs (0.958); it encodes the rule by which the variants were made.
 
 **After the fact, no pass mark** (`.scratch/label-verification-replan/assets/68-posthoc-breakdown.py`, existing scores only). The 7 sqlite3 functions and the 9 others give similar values (late 0.847 and 0.845, early 0.898 and 0.802); seeds range from 0.760 to 0.941. The median primary score is 0.957 for leaking variants with a badly placed fence, but 0.047 for the leaking originals of the parent view, which have no fence. A likely cause, not tested: most unfenced compiled-style training rows are assumed SAFE.
+
+### 2026-12-28 (second): v59, leaks without a fence
+
+**Status: DRAFT by the agent, waiting for the owner's approval.** Nothing below is built, run on hardware or trained. Ticket: 69.
+
+What was seen before writing this: the full result of the section above, including its breakdown by function, and the probes of ticket 69 on the v58 test part. The v58 test part is therefore a development set from now on, and the 16 real functions are spent.
+
+1. **Question.** Once source no longer gives the label away, does the same graph model find leaking functions that have no fence?
+2. **Three additions to the data.** Rules of v58 stay in force unless named here.
+
+   | addition | breaks which shortcut | label | hardware |
+   |---|---|---|---|
+   | a) compiled functions without a chain, with one or two useless fences at the places the other sources use | "a fence means a leak was near" | SAFE, assumed, as their originals | none |
+   | b) authored functions with the chain cut by one edit (`cut_access`, `cut_transmit`), and one edit that leaves it intact (`rewire_off`) | "authored means LEAK" | by run: the intact edit must leak; a cut is SAFE only if its parent leaks on the same boot and the cut is not recovered | yes |
+   | c) real functions from **new** Debian packages, as shipped and with fence, mask and cut edits | "compiled means SAFE" | as `func_v1`; the shipped function without recovery gets no label | yes |
+
+   The safe label for a cut is new for `authored` and for real functions; for `template` it is already in force.
+3. **New packages.** A fixed list of at least 40 Debian packages in C, none of them in `func_v1`, is written down with versions **before** any census of them. Then census and lift, emulator only. The first 24 packages gave 188 functions with a chain, 50 that lift and 16 that leak, 7 of these in sqlite3, so the yield is uncertain.
+4. **Split before hardware.** Half of the new packages, drawn by seed and balanced by the number of lifted functions, are the final test; the other half may be trained on. Whole packages only, near-duplicates across the two halves are dropped from training. If the test half has fewer than 20 lifted functions or fewer than 5 packages, add packages and draw again, before any run.
+5. **New gate item, on top of v58's.** Within the rows without a fence, and within the rows with one, **source alone** scores at most 0.75 balanced accuracy (now 0.94 without a fence). `compiled` is cut down as far as this needs; the rows left out serve as extra false-alarm tests. No training until the gate passes.
+6. **Models.** The primary (`graph`), the shortcut model and opcode counts, ten seeds, same settings, no tuning. The arms without jump edges and with pair training are dropped: they showed no clear gain. The frozen v58 primary is scored too, as the "before" value.
+7. **Development checks** on the v58 test part, no claim made from them: the probes of ticket 69. Expected: useless fences flag at most 10% of harmless compiled functions, and intact scores above cut in at least 0.80 of comparisons. If either is missed, the final test is **not** run and the plan returns to the owner.
+8. **Final test,** scored once after a freeze by hash: the leaking functions of the test half. The new model passes only if all three hold.
+    - a) **Chain:** shipped function above its own cut, one edit apart and no fence on either side. The lower end of the 95% interval, functions resampled, is above 0.5, and the mean is above the shortcut model's with the interval of the difference above 0.
+    - b) **Finding leaks:** in a mix of the leaking functions as shipped and the chain-free functions of the test half, it finds more at 1% flagged than the frozen v58 primary, with the interval of the difference above 0.
+    - c) **Nothing lost:** the late and early fence views each keep a lower end above 0.5.
+
+   With fewer than 12 leaking functions from 4 packages, the test is reported as too small and no pass is claimed.
+9. **Reading the result, fixed now.**
+
+   | outcome | conclusion |
+   |---|---|
+   | a, b and c hold | the model finds real leaks without a fence better than before, because it reads the chain; one CPU, PHT only |
+   | b holds, a fails | it finds more, but not shown to be because of the chain |
+   | a holds, b fails | it reads the chain, but not strongly enough to search with |
+   | a and b fail, item 7 was met | authored code does not teach what real code needs; more authored data is not the next step |
+10. **Program analysis** is reported everywhere as the reference. In the mix it is right by construction, so "beats program analysis" cannot be claimed here either. On all tests so far where both apply to real functions, it is ahead of the learned model.
+11. **Predictions.** Item 7 is met. 8c holds. At least 90% of the authored cuts are not recovered. 8a and 8b are open.
+12. **Order.** (1) Code and tests for the cuts, the useless fences and the gate item. (2) Package list, build, census, lift, split. (3) i5 runs: authored cuts, then the new functions of both halves, with the predicted-label check first. (4) Build v59, gate. (5) Ten graph runs on the cluster. (6) Item 7. (7) Freeze, final test.
+13. **Limits.** Leaks in compiled style in training stay few. Additions a) and the chain-free rows remain assumed SAFE. The cuts come from the same generator in training and test, so 8a could reward traces of the edit; the intact edit is reported next to it for that reason.
