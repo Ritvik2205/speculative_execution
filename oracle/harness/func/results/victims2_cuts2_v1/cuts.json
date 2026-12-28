@@ -1,0 +1,66 @@
+{
+ "posctl_load": true,
+ "gate_load": true,
+ "families": [
+  {
+   "function": "victims2:config_get:clang-O0:52469d05",
+   "distinct": "v58victims2:config_get",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:config_get:gcc-O1:78b17e27",
+   "distinct": "v58victims2:config_get",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sheet_read:gcc-Os:4898bfb4",
+   "distinct": "v58victims2:sheet_read",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  }
+ ]
+}

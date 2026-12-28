@@ -1,0 +1,126 @@
+{
+ "posctl_load": true,
+ "gate_load": true,
+ "families": [
+  {
+   "function": "bison:gl_hash_iterator_next:-O2:d2b51c28",
+   "distinct": "bison:gl_hash_iterator_next",
+   "package": "bison",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_get_int64_elem:-O2:f236ba5b",
+   "distinct": "libconfig:config_setting_get_int64_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_get_string_elem:-O2:09976150",
+   "distinct": "libconfig:config_setting_get_string_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "libzip:_zip_unchange:-O2:f60cbb06",
+   "distinct": "libzip:_zip_unchange",
+   "package": "libzip",
+   "opt": "-O2",
+   "calls": 12,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "quickjs:JS_AtomIsArrayIndex:-O2:29524fe2",
+   "distinct": "quickjs:JS_AtomIsArrayIndex",
+   "package": "quickjs",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "slang2:SLsmg_set_color_in_region:-O0:7ee26b80",
+   "distinct": "slang2:SLsmg_set_color_in_region",
+   "package": "slang2",
+   "opt": "-O0",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak",
+    "cut_chain": "safe"
+   },
+   "labels": {
+    "cut_chain": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  }
+ ]
+}
