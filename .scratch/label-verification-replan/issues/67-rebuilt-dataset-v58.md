@@ -107,4 +107,4 @@ read_by: agent (Claude); not reviewed by a person. Hardware: 35 of 35 functions 
 
 ## Next
 
-Not approved: training. It needs a prereg section first: the detectors, a bag-of-opcodes and a fence-position baseline on the same rows, several seeds, results per stratum, and the real-function pairs as the main test.
+Training: ticket 68, plan drafted and not approved. The plan covers: the detectors, a bag-of-opcodes and a fence-position baseline on the same rows, several seeds, results per stratum, and the real-function pairs as the main test.

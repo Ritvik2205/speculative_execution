@@ -900,3 +900,57 @@ What was seen before writing this: everything above, and the third v58 build, wh
     - Safe: `fence_pre` and `fence_mid` 386 of 386 over the two parts, `fence_entry_mid` 100 of 100, `mask_ok` 59 of 59.
     - Leak: `fence_load` 101, `fence_entry` 100, `fence_else` 200 and `fence_post` 202 over the two parts, `fence_entry_post` 100, `mask_wide` 59, `mask_reg` 51; none failed to leak.
 14. **Effect on v58 (fourth build):** every part cleared for training passes with unchanged limits: template core 0.630, Revizor core 0.617, authored core 0.639 (limit 0.65), pooled 0.702 (limit 0.75). The rows outside the cores still fail and stay out of training. See ticket 67.
+
+### 2026-12-28 (DRAFT, not approved): training on v58 and the test on real functions
+
+**Status: drafted by the agent on the owner's instruction. Not approved. No training may start and no code of item 10 has been written.** Ticket: 68.
+
+What was seen before writing this: the v58 gate (fourth build), the scores of the older detectors on the real functions (`eval/verified/real_functions*`), and a check of the graph model's inputs that uses no model (item 2). No detector has been trained on v58 rows or scored on v58.
+
+1. **Question.** Does a graph model trained on v58 read where a fence stands relative to the speculation window in real compiled functions, or does it use opcodes and position only?
+2. **What the model can see** (`.scratch/label-verification-replan/assets/67-graph-input-collisions.py`). For every leaking and safe variant of one program, the complete input of the GINE trainer was compared.
+    - Every fence contrast gives different inputs. No row reaches the node or edge limit.
+    - `mask_wide` and `mask_ok` give the **same** input in 199 of 199 v58 pairs, because the graph holds no constants; 13 of the 24 real mask pairs are also the same. With constants added the pair would still not be decidable from the code in general: whether a mask is narrow enough depends on the size of the table, which is not in the text.
+    - So `mask_wide` rows are left out of training and of the v58 test for every model, and no claim is made about mask width. Without them the gate still passes (worst: template core 0.628, authored core 0.619, pooled 0.725).
+3. **Training rows.** Rows of `train` with `core`, without `mask_wide`, plus `compiled`: 5,160 rows (1,275 LEAK, 3,885 SAFE). All models get the same rows. Validation: one tenth of the clusters, whole clusters, the same for all models of a seed.
+4. **Models.** Ten seeds (0 to 9) each. Hyperparameters are those of the `v57_cfg` run, not tuned: 60 epochs, patience 10, hidden size 128, 3 layers, batch 32, learning rate 1e-3, class weights. One change: the epoch is chosen by balanced accuracy on validation, because SAFE outnumbers LEAK three to one.
+
+   | name | what it is | role |
+   |---|---|---|
+   | graph | GINE with edges that follow jump targets (`--use-spec-builder --cfg-control-edges`) | **primary** |
+   | graph, no jumps | the same without `--cfg-control-edges` | does the jump structure matter? |
+   | graph, pairs | the primary plus a margin between leaking and safe variants of one program (`--pair-data`) | does pair training help? |
+   | opcode counts | gradient boosting on opcode counts | baseline |
+   | shortcut model | gradient boosting on opcode counts, the gate's numeric features, fence position and the distance from the fence to the nearest conditional jump | **main baseline** |
+   | position rules | the five fixed rules of "2026-12-23 (fourth)", item 9 | baseline, not trained |
+   | program analysis | the census chain with a fence ending the window on its path | reference, not trained |
+
+5. **Main test: `real_functions_early`**, late view (83 pairs) and early view (88 pairs), 16 functions from 7 packages. Metric as before: pair accuracy, mean over seeds, 95% interval by resampling functions. Text goes through `v58.text.normalise`, like the training rows.
+6. **The primary model passes only if all three hold:**
+    - a) the lower end of its interval is above 0.5 in the late **and** in the early view;
+    - b) its balanced accuracy (mean of the two views) is above the best of the five position rules;
+    - c) its balanced accuracy is above the shortcut model's, with the 95% interval of the difference, functions resampled together, above 0.
+7. **Also reported, without a pass mark:**
+    - the v58 test part per stratum, never pooled: pair accuracy per kind of edit, and AUROC;
+    - the realistic mix: the 16 leaking functions as shipped among 5,942 functions without a chain. AUROC, and how many of the 16 are found when 1% and 5% of the others are flagged. The 5,942 are assumed safe, not verified;
+    - false alarms on compiled look-alikes, at the threshold chosen on validation;
+    - the mask and parent views of the real functions. Fence count alone decides the parent view.
+8. **Reading the result, fixed now.**
+
+   | outcome | conclusion |
+   |---|---|
+   | 6a, 6b and 6c hold | the model reads fence position relative to the window on this set; one CPU, 16 functions, PHT only |
+   | 6a holds, 6b or 6c fails | not shown to be more than a position shortcut |
+   | 6a fails, v58 test fence pairs are good | it learned the style of the training sources and does not carry over |
+   | 6a fails, v58 test fence pairs are poor too | the representation or the model is not enough; more data of the same kind is not the next step |
+
+   Whatever the outcome, "a learned model beats program analysis" is claimed only if it beats the reference on the realistic mix. On the fence pairs the reference is expected to be close to perfect, because it encodes the rule by which the variants were made.
+9. **Discipline.**
+    - The real functions are scored once, after all checkpoints, baselines and the reference are frozen by hash. Older detectors were scored on this set and their results are known; no choice above was tuned on it.
+    - No model, seed or epoch is chosen by its score on a test set. Secondary models cannot take the place of the primary one.
+    - If the primary fails, later work is judged on the v58 test part. The real functions are not used again for tuning.
+    - A failed or cancelled job is rerun with the same seed and listed.
+10. **Code to write and test after approval, before any training:** export of v58 to the trainer's format with clusters as groups; one-edit pairs from training families only; epoch choice by balanced accuracy; the shortcut model; the program analysis reference; scoring of normalised real pairs and of the mix.
+11. **Order.** (1) Code and tests. (2) One seed of the primary model, to check that the pipeline runs and the checkpoint reproduces its own validation score; the real functions are not scored. (3) The other 29 graph runs through Slurm, `--propagate=NONE`. (4) Freeze. (5) Score.
+12. **Predictions.** Opcode counts score exactly 0.5 in both views, since both sides of a pair have the same opcodes. The primary model reaches at least 0.75 on held-out fence pairs of `authored`. The program analysis reference is above 0.95 in both views. Whether the primary passes item 6 is open: the older models each won one view and lost the other.
+13. **Limits.** Sixteen functions, seven of them from sqlite3, give wide intervals, so a real but small effect can fail. The training leaks in compiled style have one author. Most SAFE rows are assumed. One CPU, one mechanism.
