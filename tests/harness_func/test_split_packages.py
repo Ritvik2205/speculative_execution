@@ -27,3 +27,11 @@ def test_shared_and_known_functions_leave_the_test_half():
     assert not any(":gnulib:" in i for i in s["programs"]["test"]) and any(":gnulib:" in i for i in s["programs"]["train"])
     assert not {i.split(":")[0] for i in s["programs"]["train"]} & {i.split(":")[0] for i in s["programs"]["test"]}
     assert not s["large_enough"]
+
+
+def test_near_copies_are_one_group_and_are_thinned():
+    fs = [f("p", f"is_{i}", A + ["\tnop"] * (i % 2)) for i in range(7)] + [f("p", "other", B), f("q", "is_0", A)]
+    g = P.groups(fs)
+    assert len(set(g.values())) == 3                         # the copies, the other one, and the other package
+    kept = P.thin([x["id"] for x in fs], g)
+    assert sum(":is_" in i and i.startswith("p:") for i in kept) == P.PER_GROUP and any(":other:" in i for i in kept)
