@@ -35,3 +35,10 @@ def test_near_copies_are_one_group_and_are_thinned():
     assert len(set(g.values())) == 3                         # the copies, the other one, and the other package
     kept = P.thin([x["id"] for x in fs], g)
     assert sum(":is_" in i and i.startswith("p:") for i in kept) == P.PER_GROUP and any(":other:" in i for i in kept)
+
+
+def test_second_list_keeps_memory_bounds_and_drops_shared_code():
+    fs = [f("a", "new", A), f("a", "const", B), f("b", "shared", A + ["\tnop"])]
+    w = lambda b: {"worlds": [{"bound_from": b}]}
+    s = P.test_only(fs, {fs[0]["id"]: w("memory"), fs[1]["id"]: w("constant"), fs[2]["id"]: w("memory")}, [f("old", "shared", A)])
+    assert s["programs"]["test"] == [fs[0]["id"]] and s["dropped_known"] == [fs[2]["id"]]

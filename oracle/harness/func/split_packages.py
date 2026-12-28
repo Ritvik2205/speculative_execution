@@ -35,13 +35,13 @@ def bag(text) -> collections.Counter:
     return collections.Counter(l.split()[0] for l in text if not l.endswith(":"))
 
 
-def same(a: dict, b: dict) -> bool:
+def same(a: dict, b: dict, t: float = 0.8) -> bool:
     if a["text_sha1"] == b["text_sha1"]:
         return True
     if base(a["function"]) != base(b["function"]):
         return False
     x, y = bag(a["text"]), bag(b["text"])
-    return sum((x & y).values()) >= 0.8 * sum((x | y).values())
+    return sum((x & y).values()) >= t * sum((x | y).values())
 
 
 def groups(fs: list[dict]) -> dict[str, str]:
@@ -114,13 +114,35 @@ def split(functions: list[dict], lifted: set[str], old: list[dict]) -> dict:
             "large_enough": n_groups["test"] >= MIN_FUNCTIONS and len(packages["test"]) >= MIN_PACKAGES}
 
 
+def test_only(functions: list[dict], lifted: dict[str, dict], old: list[dict]) -> dict:
+    """The second list (item 15): every lifted function with a memory bound goes to the test half, except code that
+    also occurs in `old` (func_v1 and the first list): same text, or same name and Jaccard >= 0.5."""
+    L = [f for f in functions if any(w["bound_from"] == "memory" for w in lifted.get(f["id"], {}).get("worlds", ()))]
+    by_old, sha_old = collections.defaultdict(list), {f["text_sha1"] for f in old}
+    for f in old:
+        by_old[base(f["function"])].append(f)
+    known = {f["id"] for f in L if f["text_sha1"] in sha_old or any(same(f, o, 0.5) for o in by_old[base(f["function"])])}
+    L = [f for f in L if f["id"] not in known]
+    group = groups(L)
+    use = thin([f["id"] for f in L], group)
+    return {"seed": SEED, "programs": {"test": use}, "group": {i: group[i] for i in use}, "groups": len({group[i] for i in use}),
+            "packages": sorted({i.split(":")[0] for i in use}), "dropped_known": sorted(known)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     for k in ("--functions", "--lift", "--old-functions", "--out"):
-        ap.add_argument(k, required=True)
+        ap.add_argument(k, required=True, nargs="+" if k == "--old-functions" else None)
+    ap.add_argument("--test-only", action="store_true", help="the second list")
     a = ap.parse_args(argv)
     read = lambda p: [json.loads(l) for l in open(p)]
-    s = split(read(a.functions), {r["id"] for r in read(a.lift) if r["status"] == "wrappable"}, read(a.old_functions))
+    lifted, old = {r["id"]: r for r in read(a.lift) if r["status"] == "wrappable"}, [f for p in a.old_functions for f in read(p)]
+    if a.test_only:
+        s = test_only(read(a.functions), lifted, old)
+        Path(a.out).write_text(json.dumps(s, indent=1) + "\n")
+        print(len(s["programs"]["test"]), "programs,", s["groups"], "groups,", len(s["packages"]), "packages; dropped", len(s["dropped_known"]))
+        return
+    s = split(read(a.functions), set(lifted), old)
     Path(a.out).write_text(json.dumps(s, indent=1) + "\n")
     print({h: (s["groups"][h], "groups", s["distinct_functions"][h], "functions", len(s["programs"][h]), "programs", len(s["packages"][h]), "packages") for h in ("train", "test")},
           "dropped:", len(s["dropped_known"]), "known,", len(s["dropped_shared"]), "shared; test half large enough:", s["large_enough"])
