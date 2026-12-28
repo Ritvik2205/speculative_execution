@@ -1,0 +1,601 @@
+[
+ {
+  "package": "db5.3",
+  "version": "5.3.28+dfsg2-9",
+  "files": 588,
+  "partial": true
+ },
+ {
+  "package": "gdbm",
+  "version": "1.24-2",
+  "files": 110,
+  "partial": true
+ },
+ {
+  "package": "lmdb",
+  "version": "0.9.31-1",
+  "files": 4,
+  "partial": true
+ },
+ {
+  "package": "libucl",
+  "failed": "source_fetch",
+  "detail": "Reading package lists...\nE: Unable to find a source package for libucl"
+ },
+ {
+  "package": "qdbm",
+  "failed": "build_dep",
+  "detail": "...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:qdbm:amd64 : Depends: perl:amd64 but it is not installable\n libruby3.3:amd64 : Depends: ruby-ruby2-keywords:amd64 (>= 0.0.5-1~) but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "raptor2",
+  "version": "2.0.16-6",
+  "files": 133,
+  "partial": false
+ },
+ {
+  "package": "recutils",
+  "failed": "source_fetch",
+  "detail": "Reading package lists...\nE: Unable to find a source package for recutils"
+ },
+ {
+  "package": "tdb",
+  "failed": "source_fetch",
+  "detail": "Reading package lists...\nE: Unable to find a source package for tdb"
+ },
+ {
+  "package": "tinycdb",
+  "version": "0.81-2",
+  "files": 12,
+  "partial": true
+ },
+ {
+  "package": "tokyocabinet",
+  "version": "1.4.48-15.1",
+  "files": 28,
+  "partial": false
+ },
+ {
+  "package": "unixodbc",
+  "version": "2.3.12-2+deb13u1",
+  "files": 621,
+  "partial": false
+ },
+ {
+  "package": "gforth",
+  "failed": "source_fetch",
+  "detail": "Reading package lists...\nE: Unable to find a source package for gforth"
+ },
+ {
+  "package": "joe",
+  "version": "4.6-2",
+  "files": 61,
+  "partial": false
+ },
+ {
+  "package": "jed",
+  "version": "1:0.99.20~pre.189+dfsg-1",
+  "files": 39,
+  "partial": true
+ },
+ {
+  "package": "ksh93u+m",
+  "failed": "build_failed",
+  "detail": "eaving directory '/work/ksh93u+m-amd64-gcc/src/ksh93u+m-1.0.10'\n   debian/rules override_dh_auto_build\nmake[1]: Entering directory '/work/ksh93u+m-amd64-gcc/src/ksh93u+m-1.0.10'\nbin/package make strip=0\npackage: initialize the /work/ksh93u+m-amd64-gcc/src/ksh93u+m-1.0.10/arch/linux.i386-64 view\npackage: cc: not found -- set CC=C-compiler\nmake[1]: *** [debian/rules:26: override_dh_auto_build] Error 1\nmake[1]: Leaving directory '/work/ksh93u+m-amd64-gcc/src/ksh93u+m-1.0.10'\nmake: *** [debian/rules:19: binary] Error 2\ndpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2"
+ },
+ {
+  "package": "mg",
+  "version": "20240709-1",
+  "files": 40,
+  "partial": false
+ },
+ {
+  "package": "mksh",
+  "version": "59c-41",
+  "files": 56,
+  "partial": true
+ },
+ {
+  "package": "most",
+  "failed": "build_dep",
+  "detail": "oming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n build-essential : Depends: libc6-dev but it is not going to be installed or\n                            libc-dev\n builddeps:most:amd64 : Depends: debhelper:amd64 (>= 13)\n                        Depends: libslang2-dev:amd64 but it is not going to be installed\n                        Depends: tmexpand:amd64 but it is not installable\n libstdc++-14-dev : Depends: libc6-dev (>= 2.23-1~) but it is not going to be installed\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "ne",
+  "failed": "source_fetch",
+  "detail": "c/src/ne_3.3.3.orig.tar.gz.tmp-extract.AtyH7/ne-3.3.3/src: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\ncannot remove directory for /work/ne-amd64-gcc/src/ne_3.3.3.orig.tar.gz.tmp-extract.AtyH7/ne-3.3.3: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\ncannot remove directory for /work/ne-amd64-gcc/src/ne_3.3.3.orig.tar.gz.tmp-extract.AtyH7: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\nFetched 1171 kB in 4s (285 kB/s)\nE: Unpack command 'dpkg-source --no-check -x ne_3.3.3-1.dsc' failed."
+ },
+ {
+  "package": "nvi",
+  "version": "1.81.6-23",
+  "files": 1,
+  "partial": true
+ },
+ {
+  "package": "rc",
+  "version": "1.7.4+97.gceb59bb-5",
+  "files": 36,
+  "partial": false
+ },
+ {
+  "package": "tcc",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:tcc:amd64 : Depends: perl:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "tcsh",
+  "version": "6.24.13-2",
+  "files": 55,
+  "partial": false
+ },
+ {
+  "package": "yash",
+  "failed": "source_fetch",
+  "detail": "Reading package lists...\nE: Unable to find a source package for yash"
+ },
+ {
+  "package": "zsh",
+  "failed": "build_dep",
+  "detail": "er-compat:amd64 (= 13)\n                       Depends: libelf-dev:amd64 but it is not going to be installed\n                       Depends: libgdbm-dev:amd64 but it is not going to be installed\n                       Depends: libncurses-dev:amd64 but it is not going to be installed\n                       Depends: libpcre2-dev:amd64 but it is not going to be installed\n                       Depends: cm-super-minimal:amd64 but it is not installable\n libstdc++-14-dev : Depends: libc6-dev (>= 2.23-1~) but it is not going to be installed\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "antiword",
+  "version": "0.37-17",
+  "files": 52,
+  "partial": true
+ },
+ {
+  "package": "catdoc",
+  "version": "1:0.95-6",
+  "files": 17,
+  "partial": false
+ },
+ {
+  "package": "cflow",
+  "version": "1:1.7-5",
+  "files": 48,
+  "partial": true
+ },
+ {
+  "package": "cscope",
+  "version": "15.9-2",
+  "files": 26,
+  "partial": true
+ },
+ {
+  "package": "cvs",
+  "version": "2:1.12.13+real-30",
+  "files": 1,
+  "partial": true
+ },
+ {
+  "package": "diffstat",
+  "version": "1.67-1",
+  "files": 2,
+  "partial": true
+ },
+ {
+  "package": "gettext",
+  "failed": "build_dep",
+  "detail": "epends: dh-exec:amd64 (>= 0.13)\n                           Depends: libacl1-dev:amd64 but it is not going to be installed\n                           Depends: libattr1-dev:amd64 but it is not going to be installed\n                           Depends: libncurses-dev:amd64 but it is not going to be installed\n                           Depends: maven-repo-helper:amd64 but it is not installable\n                           Depends: dh-sequence-elpa:amd64\n libstdc++-14-dev : Depends: libc6-dev (>= 2.23-1~) but it is not going to be installed\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "global",
+  "failed": "build_dep",
+  "detail": "2)\n                          Depends: libncurses-dev:amd64 but it is not going to be installed\n                          Depends: libsqlite3-dev:amd64 but it is not going to be installed\n                          Depends: emacsen-common:amd64 but it is not installable\n                          Depends: libtool-bin:amd64 but it is not going to be installed\n                          Depends: python3-minimal:amd64 but it is not going to be installed\n libstdc++-14-dev : Depends: libc6-dev (>= 2.23-1~) but it is not going to be installed\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "rcs",
+  "version": "5.10.1-2",
+  "files": 71,
+  "partial": true
+ },
+ {
+  "package": "sparse",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:sparse:amd64 : Depends: gcc-14:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "texinfo",
+  "version": "7.1.1-1",
+  "files": 1,
+  "partial": true
+ },
+ {
+  "package": "universal-ctags",
+  "version": "5.9.20210829.0-2",
+  "files": 223,
+  "partial": false
+ },
+ {
+  "package": "wdiff",
+  "version": "1.2.2-9",
+  "files": 28,
+  "partial": false
+ },
+ {
+  "package": "arj",
+  "version": "3.10.22-28",
+  "files": 141,
+  "partial": true
+ },
+ {
+  "package": "btrfs-progs",
+  "failed": "source_fetch",
+  "detail": "ockylinux-9-x86_64/docker-run: Cannot open: Permission denied\ntar: btrfs-progs-6.14/libbtrfsutil/python/README.md: Cannot open: Permission denied\ntar: btrfs-progs-6.14/tests/misc-tests/049-btrfstune-transid-mismatch/default_case.img: Cannot open: Permission denied\ntar: Exiting with failure status due to previous errors\ndpkg-source: error: tar -xf - --no-same-permissions --no-same-owner --anchored --no-wildcards-match-slash --exclude */.pc --exclude .pc subprocess returned exit status 2\nFetched 3258 kB in 3s (952 kB/s)\nE: Unpack command 'dpkg-source --no-check -x btrfs-progs_6.14-1.dsc' failed."
+ },
+ {
+  "package": "cabextract",
+  "version": "1.11-2",
+  "files": 4,
+  "partial": true
+ },
+ {
+  "package": "dosfstools",
+  "version": "4.2-1.2",
+  "files": 21,
+  "partial": true
+ },
+ {
+  "package": "e2fsprogs",
+  "version": "1.47.2-3",
+  "files": 366,
+  "partial": true
+ },
+ {
+  "package": "f2fs-tools",
+  "version": "1.16.0-1.1",
+  "files": 33,
+  "partial": false
+ },
+ {
+  "package": "lhasa",
+  "version": "0.4.0-1",
+  "files": 50,
+  "partial": true
+ },
+ {
+  "package": "libmspack",
+  "version": "0.11-1.1",
+  "files": 57,
+  "partial": true
+ },
+ {
+  "package": "mtools",
+  "version": "4.0.48-1",
+  "files": 73,
+  "partial": false
+ },
+ {
+  "package": "squashfs-tools",
+  "version": "1:4.6.1-1",
+  "files": 36,
+  "partial": false
+ },
+ {
+  "package": "unrar-free",
+  "version": "1:0.3.1-1",
+  "files": 3,
+  "partial": false
+ },
+ {
+  "package": "fontconfig",
+  "version": "2.15.0-2.3",
+  "files": 80,
+  "partial": false
+ },
+ {
+  "package": "fribidi",
+  "version": "1.0.16-1",
+  "files": 43,
+  "partial": true
+ },
+ {
+  "package": "gifsicle",
+  "version": "1.96-1",
+  "files": 17,
+  "partial": false
+ },
+ {
+  "package": "libexif",
+  "version": "0.6.25-1+deb13u1",
+  "files": 51,
+  "partial": true
+ },
+ {
+  "package": "libjpeg-turbo",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:libjpeg-turbo:amd64 : Depends: javahelper:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "leptonlib",
+  "version": "1.84.1-4",
+  "files": 665,
+  "partial": false
+ },
+ {
+  "package": "pixman",
+  "version": "0.44.0-3",
+  "files": 75,
+  "partial": true
+ },
+ {
+  "package": "potrace",
+  "version": "1.16-2",
+  "files": 28,
+  "partial": false
+ },
+ {
+  "package": "pngcrush",
+  "version": "1.8.13-1",
+  "files": 1,
+  "partial": false
+ },
+ {
+  "package": "t1utils",
+  "version": "1.41-4",
+  "files": 9,
+  "partial": true
+ },
+ {
+  "package": "a52dec",
+  "version": "0.7.4-20",
+  "files": 27,
+  "partial": true
+ },
+ {
+  "package": "faad2",
+  "version": "2.11.2-1",
+  "files": 157,
+  "partial": true
+ },
+ {
+  "package": "libdca",
+  "version": "0.0.7-2",
+  "files": 34,
+  "partial": true
+ },
+ {
+  "package": "libmikmod",
+  "version": "3.3.13-1",
+  "files": 161,
+  "partial": false
+ },
+ {
+  "package": "libsoxr",
+  "version": "0.1.3-4",
+  "files": 24,
+  "partial": true
+ },
+ {
+  "package": "libtheora",
+  "version": "1.2.0~alpha1+dfsg-6",
+  "files": 85,
+  "partial": false
+ },
+ {
+  "package": "libvpx",
+  "version": "1.15.0-2.1+deb13u1",
+  "files": 264,
+  "partial": true
+ },
+ {
+  "package": "libxmp",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:libxmp:amd64 : Depends: rst2pdf:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "mpeg2dec",
+  "version": "0.5.1-9",
+  "files": 53,
+  "partial": false
+ },
+ {
+  "package": "sox",
+  "version": "14.4.2+git20190427-5",
+  "files": 380,
+  "partial": true
+ },
+ {
+  "package": "speexdsp",
+  "version": "1.2.1-3",
+  "files": 19,
+  "partial": true
+ },
+ {
+  "package": "twolame",
+  "version": "0.4.0-2",
+  "files": 42,
+  "partial": false
+ },
+ {
+  "package": "wavpack",
+  "version": "5.8.1-1",
+  "files": 50,
+  "partial": true
+ },
+ {
+  "package": "glpk",
+  "version": "5.0-1",
+  "files": 328,
+  "partial": false
+ },
+ {
+  "package": "gsl",
+  "version": "2.8+dfsg-5",
+  "files": 1567,
+  "partial": true
+ },
+ {
+  "package": "isl",
+  "version": "0.27-1",
+  "files": 180,
+  "partial": true
+ },
+ {
+  "package": "libksba",
+  "failed": "build_dep",
+  "detail": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n builddeps:libksba:amd64 : Depends: mingw-w64:amd64 but it is not installable\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "lp-solve",
+  "failed": "build_failed",
+  "detail": "Wl,-Bsymbolic -Wl,-soname,liblpsolve55.so -o bin/ux64/liblpsolve55.so lp_MDO.o commonlib.o mmio.o myblas.o ini.o fortify.o lp_rlp.o lp_crash.o lp_LUSOL.o lusol.o lp_Hash.o lp_lib.o lp_wlp.o lp_matrix.o lp_mipbb.o lp_MPS.o lp_params.o lp_presolve.o lp_price.o lp_pricePSE.o lp_report.o lp_scale.o lp_simplex.o lp_SOS.o lp_utils.o yacc_read.o -lc -lm -ldl -lcolamd\n/usr/bin/ld: cannot find -lcolamd: No such file or directory\ncollect2: error: ld returned 1 exit status\nmake: *** [debian/rules:18: build-arch-stamp] Error 1\ndpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2"
+ },
+ {
+  "package": "mpclib3",
+  "version": "1.3.1-1",
+  "files": 173,
+  "partial": false
+ },
+ {
+  "package": "chrony",
+  "failed": "source_fetch",
+  "detail": "ce: error: tar -xf - --no-same-permissions --no-same-owner subprocess returned exit status 2\ncannot remove directory for /work/chrony-amd64-gcc/src/chrony_4.6.1-3+deb13u2.debian.tar.xz.tmp-extract.o4fJi/debian: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\ncannot remove directory for /work/chrony-amd64-gcc/src/chrony_4.6.1-3+deb13u2.debian.tar.xz.tmp-extract.o4fJi: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\nFetched 684 kB in 3s (218 kB/s)\nE: Unpack command 'dpkg-source --no-check -x chrony_4.6.1-3+deb13u2.dsc' failed."
+ },
+ {
+  "package": "dialog",
+  "version": "1.3-20250116-1",
+  "files": 75,
+  "partial": true
+ },
+ {
+  "package": "dmidecode",
+  "version": "3.6-2",
+  "files": 5,
+  "partial": true
+ },
+ {
+  "package": "dnsmasq",
+  "version": "2.91-1+deb13u2",
+  "files": 87,
+  "partial": false
+ },
+ {
+  "package": "ethtool",
+  "version": "1:6.14.2-1",
+  "files": 78,
+  "partial": false
+ },
+ {
+  "package": "hdparm",
+  "version": "9.65+ds-1.1",
+  "files": 11,
+  "partial": true
+ },
+ {
+  "package": "htop",
+  "version": "3.4.1-5",
+  "files": 86,
+  "partial": false
+ },
+ {
+  "package": "iptables",
+  "version": "1.8.11-2",
+  "files": 17,
+  "partial": true
+ },
+ {
+  "package": "iputils",
+  "version": "3:20240905-3",
+  "files": 10,
+  "partial": false
+ },
+ {
+  "package": "kmod",
+  "failed": "source_fetch",
+  "detail": "org/debian trixie/main kmod 34.2-2 (diff) [12.1 kB]\ndpkg-source: info: extracting kmod in kmod-34.2\ndpkg-source: info: unpacking kmod_34.2.orig.tar.xz\ntar: kmod-34.2/testsuite/rootfs-pristine/test-loaded/sys/module/btusb/drivers/usb\\:btusb: Cannot open: Permission denied\ntar: Exiting with failure status due to previous errors\ndpkg-source: error: tar -xf - --no-same-permissions --no-same-owner --anchored --no-wildcards-match-slash --exclude */.pc --exclude .pc subprocess returned exit status 2\nFetched 206 kB in 2s (84.1 kB/s)\nE: Unpack command 'dpkg-source --no-check -x kmod_34.2-2.dsc' failed."
+ },
+ {
+  "package": "ldns",
+  "version": "1.8.4-2",
+  "files": 139,
+  "partial": false
+ },
+ {
+  "package": "libev",
+  "version": "1:4.33-2.1",
+  "files": 5,
+  "partial": true
+ },
+ {
+  "package": "libssh2",
+  "version": "1.11.1-1+deb13u2",
+  "files": 77,
+  "partial": false
+ },
+ {
+  "package": "lsof",
+  "version": "4.99.4+dfsg-2",
+  "files": 87,
+  "partial": false
+ },
+ {
+  "package": "lynx",
+  "version": "2.9.2-1",
+  "files": 87,
+  "partial": false
+ },
+ {
+  "package": "mdadm",
+  "version": "4.4-11+deb13u1",
+  "files": 45,
+  "partial": false
+ },
+ {
+  "package": "net-tools",
+  "version": "2.10-1.3",
+  "files": 68,
+  "partial": false
+ },
+ {
+  "package": "nghttp2",
+  "failed": "build_dep",
+  "detail": "ing to be installed or\n                            libc-dev\n builddeps:nghttp2:amd64 : Depends: debhelper:amd64 (>= 13)\n                           Depends: debhelper-compat:amd64 (= 13)\n                           Depends: zlib1g-dev:amd64 but it is not going to be installed\n                           Depends: python3-sphinx:amd64 but it is not installable\n                           Depends: python3-sphinx-rtd-theme:amd64 but it is not installable\n libstdc++-14-dev : Depends: libc6-dev (>= 2.23-1~) but it is not going to be installed\nE: Unable to correct problems, you have held broken packages."
+ },
+ {
+  "package": "pciutils",
+  "version": "1:3.13.0-2",
+  "files": 36,
+  "partial": false
+ },
+ {
+  "package": "psmisc",
+  "version": "23.7-2",
+  "files": 9,
+  "partial": false
+ },
+ {
+  "package": "socat",
+  "version": "1.8.0.3-1+deb13u1",
+  "files": 76,
+  "partial": false
+ },
+ {
+  "package": "strace",
+  "failed": "build_dep",
+  "detail": "following packages have unmet dependencies:\n gcc-14-multilib:amd64 : Depends: gcc-14:amd64 (= 14.2.0-19) but it is not installable\n gcc-14-x86-64-linux-gnu : Conflicts: gcc-multilib:amd64 but 4:14.2.0-1 is to be installed\n gcc-multilib:amd64 : Depends: cpp:amd64 (= 4:14.2.0-1) but it is not installable\n                      Depends: gcc:amd64 (= 4:14.2.0-1) but it is not installable\n                      Conflicts: gcc-14-aarch64-linux-gnu\n                      Conflicts: gcc-14-aarch64-linux-gnu:amd64\nE: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages."
+ },
+ {
+  "package": "sysstat",
+  "failed": "source_fetch",
+  "detail": "3Af/sysstat-12.7.5/tests: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\ncannot remove directory for /work/sysstat-amd64-gcc/src/sysstat_12.7.5.orig.tar.xz.tmp-extract.HK3Af/sysstat-12.7.5: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\ncannot remove directory for /work/sysstat-amd64-gcc/src/sysstat_12.7.5.orig.tar.xz.tmp-extract.HK3Af: Directory not empty at /usr/lib/aarch64-linux-gnu/perl-base/File/Temp.pm line 917.\nFetched 958 kB in 3s (336 kB/s)\nE: Unpack command 'dpkg-source --no-check -x sysstat_12.7.5-2.dsc' failed."
+ },
+ {
+  "package": "traceroute",
+  "version": "1:2.1.6-1",
+  "files": 15,
+  "partial": true
+ },
+ {
+  "package": "w3m",
+  "failed": "build_failed",
+  "detail": "checking for readlink... (cached) yes\nchecking for lstat... yes\nchecking for srand48... yes\nchecking for srandom... yes\nchecking for getpassphrase... no\nchecking for waitpid... yes\nchecking for setlocale... yes\nchecking for strftime... yes\nchecking for wait3 that fills in rusage... no\nchecking whether setpgrp takes no argument... configure: error: cannot check setpgrp when cross compiling\nmake: *** [debian/rules:43: build-stamp] Error 1\ndpkg-buildpackage: error: debian/rules build subprocess returned exit status 2"
+ },
+ {
+  "package": "wget",
+  "version": "1.25.0-2",
+  "files": 441,
+  "partial": false
+ }
+]
