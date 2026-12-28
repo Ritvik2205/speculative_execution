@@ -976,7 +976,7 @@ What was seen before writing this: the v58 gate (fourth build), the scores of th
 
 ### 2026-12-28 (second): v59, leaks without a fence
 
-**Status: DRAFT by the agent, waiting for the owner's approval.** Nothing below is built, run on hardware or trained. Ticket: 69.
+**Status: approved by the owner on 2026-12-28 ("approved, build the new packages and start the i5 runs"), items 1 to 13 as drafted.** When it was approved, nothing below was built, run on hardware or trained. Ticket: 69.
 
 What was seen before writing this: the full result of the section above, including its breakdown by function, and the probes of ticket 69 on the v58 test part. The v58 test part is therefore a development set from now on, and the 16 real functions are spent.
 

@@ -1,0 +1,109 @@
+# Debian trixie source packages for v59 (prereg "2026-12-28 (second)", item 3). Fixed 2026-12-29, before any of
+# them was built or its code looked at. Chosen by kind only: C programs and libraries that parse, encode, compress
+# or look things up in tables, with few build dependencies. None is in func_v1. More than 40 are listed because
+# cross-builds fail for some. A package that fails to build is dropped and listed; none is added after the census.
+# text tools, interpreters and parser generators
+bc
+bison
+byacc
+cpio
+dos2unix
+ed
+flex
+gperf
+indent
+jimtcl
+lua5.1
+m4
+mawk
+mujs
+nasm
+patch
+quickjs
+re2c
+sharutils
+tcl8.6
+time
+tree
+units
+yasm
+# archives and compression
+brotli
+bsdiff
+libarchive
+libdeflate
+libzip
+lrzip
+lzip
+lzo2
+lzop
+ncompress
+unzip
+xdelta3
+zip
+zopfli
+# text, data and markup libraries
+cmark
+discount
+inih
+iniparser
+jansson
+libconfig
+libcsv
+libidn
+libidn2
+libonig
+libtasn1-6
+libunistring
+md4c
+mxml
+popt
+tre
+uthash
+yajl
+# numbers and cryptography
+libgcrypt20
+libgpg-error
+libmd
+libtomcrypt
+libtommath
+mbedtls
+mpfr4
+nettle
+# images and fonts
+freetype
+giflib
+jbig2dec
+lcms2
+libwebp
+openjpeg2
+optipng
+tiff
+# sound
+flac
+lame
+libmad
+libogg
+libsamplerate
+libsndfile
+libvorbis
+mpg123
+opus
+speex
+# terminal, network and system
+c-ares
+hexedit
+libbsd
+libedit
+libmicrohttpd
+libnl3
+libpcap
+ncurses
+picocom
+pv
+readline
+rsync
+screen
+slang2
+tcpdump
+tmux
