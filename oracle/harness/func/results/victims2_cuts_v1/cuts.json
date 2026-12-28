@@ -1,0 +1,1992 @@
+{
+ "posctl_load": true,
+ "gate_load": true,
+ "families": [
+  {
+   "function": "victims2:adpcm_step:clang-O3:82d426bd",
+   "distinct": "v58victims2:adpcm_step",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:adpcm_step:clang-Os:d53738d4",
+   "distinct": "v58victims2:adpcm_step",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:adpcm_step:gcc-O2:5b4bf8f4",
+   "distinct": "v58victims2:adpcm_step",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:alloc_round:clang-O0:c3e77e98",
+   "distinct": "v58victims2:alloc_round",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:alloc_round:gcc-O2deb:6a601005",
+   "distinct": "v58victims2:alloc_round",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:alloc_round:gcc-Os:c91b9773",
+   "distinct": "v58victims2:alloc_round",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:bank_quote:clang-Os:926a4450",
+   "distinct": "v58victims2:bank_quote",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:bank_quote:gcc-O1:9d641316",
+   "distinct": "v58victims2:bank_quote",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:bank_quote:gcc-Os:0869c3f5",
+   "distinct": "v58victims2:bank_quote",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:btree_child:clang-O1:5693b73d",
+   "distinct": "v58victims2:btree_child",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:btree_child:gcc-O2:7d49541d",
+   "distinct": "v58victims2:btree_child",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:btree_child:gcc-O2deb:44de6b73",
+   "distinct": "v58victims2:btree_child",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:config_get:clang-O0:52469d05",
+   "distinct": "v58victims2:config_get",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:config_get:gcc-O0:59bd1d90",
+   "distinct": "v58victims2:config_get",
+   "package": "v58victims2",
+   "opt": "gcc-O0",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:config_get:gcc-O1:78b17e27",
+   "distinct": "v58victims2:config_get",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:cookie_verify:clang-O1:0816f97a",
+   "distinct": "v58victims2:cookie_verify",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:cookie_verify:clang-O3:69a4b090",
+   "distinct": "v58victims2:cookie_verify",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:cookie_verify:gcc-Os:d39543a2",
+   "distinct": "v58victims2:cookie_verify",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:crc_block:clang-O1:e37d40a0",
+   "distinct": "v58victims2:crc_block",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:crc_block:gcc-O2deb:538109f9",
+   "distinct": "v58victims2:crc_block",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:crc_block:gcc-O3:c09d8825",
+   "distinct": "v58victims2:crc_block",
+   "package": "v58victims2",
+   "opt": "gcc-O3",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "safe"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "no_leak_seen"
+   },
+   "against_prediction": [
+    "rewire_off"
+   ]
+  },
+  {
+   "function": "victims2:dict_expand:clang-Os:daa0c13e",
+   "distinct": "v58victims2:dict_expand",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:dict_expand:gcc-O1:b7b49f14",
+   "distinct": "v58victims2:dict_expand",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:dict_expand:gcc-O2deb:743750b0",
+   "distinct": "v58victims2:dict_expand",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:dns_label:clang-O2:77d9d919",
+   "distinct": "v58victims2:dns_label",
+   "package": "v58victims2",
+   "opt": "clang-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:dns_label:clang-O3:96250dad",
+   "distinct": "v58victims2:dns_label",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:dns_label:gcc-O2:79143bc8",
+   "distinct": "v58victims2:dns_label",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:elf_section:gcc-O1:8cd5c521",
+   "distinct": "v58victims2:elf_section",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:elf_section:gcc-O2:1676d407",
+   "distinct": "v58victims2:elf_section",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:elf_section:gcc-O2deb:60791442",
+   "distinct": "v58victims2:elf_section",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:file_seek_check:clang-O1:34e099d1",
+   "distinct": "v58victims2:file_seek_check",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:file_seek_check:gcc-O2:a180c598",
+   "distinct": "v58victims2:file_seek_check",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:file_seek_check:gcc-O2deb:a9e9c4fa",
+   "distinct": "v58victims2:file_seek_check",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:fs_stat_size:gcc-Os:6a4cd50f",
+   "distinct": "v58victims2:fs_stat_size",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:index_score:clang-O0:68d2d7bf",
+   "distinct": "v58victims2:index_score",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:index_score:clang-O3:53a6e087",
+   "distinct": "v58victims2:index_score",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:index_score:gcc-O2:16933e39",
+   "distinct": "v58victims2:index_score",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:lex_next_class:clang-O1:925f5ffd",
+   "distinct": "v58victims2:lex_next_class",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:lex_next_class:clang-O2:21ef861f",
+   "distinct": "v58victims2:lex_next_class",
+   "package": "v58victims2",
+   "opt": "clang-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:lex_next_class:gcc-Os:d3e845e6",
+   "distinct": "v58victims2:lex_next_class",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:mix_sample:clang-O0:c17a0293",
+   "distinct": "v58victims2:mix_sample",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:mix_sample:clang-O2:8ee3260b",
+   "distinct": "v58victims2:mix_sample",
+   "package": "v58victims2",
+   "opt": "clang-O2",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:mix_sample:gcc-O2:0777768f",
+   "distinct": "v58victims2:mix_sample",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:parse_binary:clang-O1:bf69d287",
+   "distinct": "v58victims2:parse_binary",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:parse_binary:clang-Os:7df88de2",
+   "distinct": "v58victims2:parse_binary",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:parse_binary:gcc-O1:4086fcb3",
+   "distinct": "v58victims2:parse_binary",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:path_step:clang-Os:aab28d9d",
+   "distinct": "v58victims2:path_step",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:path_step:gcc-O2deb:28270138",
+   "distinct": "v58victims2:path_step",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:path_step:gcc-Os:e4b9b763",
+   "distinct": "v58victims2:path_step",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:perm_check:clang-O1:0734177b",
+   "distinct": "v58victims2:perm_check",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:perm_check:clang-O3:207fe761",
+   "distinct": "v58victims2:perm_check",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:perm_check:gcc-Os:b3579ebe",
+   "distinct": "v58victims2:perm_check",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:pool_release:clang-O1:75fae781",
+   "distinct": "v58victims2:pool_release",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:pool_release:clang-O2:70a12559",
+   "distinct": "v58victims2:pool_release",
+   "package": "v58victims2",
+   "opt": "clang-O2",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:pool_release:gcc-O3:74c650f1",
+   "distinct": "v58victims2:pool_release",
+   "package": "v58victims2",
+   "opt": "gcc-O3",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:record_offset:gcc-O1:5e6a791b",
+   "distinct": "v58victims2:record_offset",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:ring_take:clang-O2:015bd977",
+   "distinct": "v58victims2:ring_take",
+   "package": "v58victims2",
+   "opt": "clang-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:ring_take:clang-Os:b329ba5c",
+   "distinct": "v58victims2:ring_take",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:ring_take:gcc-O2:af9a6efb",
+   "distinct": "v58victims2:ring_take",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:route_packet:clang-O3:6b941c5c",
+   "distinct": "v58victims2:route_packet",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:route_packet:clang-Os:e855bab5",
+   "distinct": "v58victims2:route_packet",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:route_packet:gcc-O2deb:8f3166c2",
+   "distinct": "v58victims2:route_packet",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sched_pick:clang-O2:0f38c761",
+   "distinct": "v58victims2:sched_pick",
+   "package": "v58victims2",
+   "opt": "clang-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sched_pick:gcc-O0:1f880138",
+   "distinct": "v58victims2:sched_pick",
+   "package": "v58victims2",
+   "opt": "gcc-O0",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sched_pick:gcc-O1:229060f5",
+   "distinct": "v58victims2:sched_pick",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:seg_load:clang-O1:8d407d80",
+   "distinct": "v58victims2:seg_load",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:seg_load:gcc-O1:c4062b3f",
+   "distinct": "v58victims2:seg_load",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:seg_load:gcc-Os:57a67fe3",
+   "distinct": "v58victims2:seg_load",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:session_ping:clang-O3:cc87bbc1",
+   "distinct": "v58victims2:session_ping",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:session_ping:gcc-O0:40a3d098",
+   "distinct": "v58victims2:session_ping",
+   "package": "v58victims2",
+   "opt": "gcc-O0",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:session_ping:gcc-O2deb:8af43dcf",
+   "distinct": "v58victims2:session_ping",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sheet_read:clang-Os:ebade54e",
+   "distinct": "v58victims2:sheet_read",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sheet_read:gcc-O1:714d6d43",
+   "distinct": "v58victims2:sheet_read",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sheet_read:gcc-Os:4898bfb4",
+   "distinct": "v58victims2:sheet_read",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sparse_entry:clang-O0:aa4a27d0",
+   "distinct": "v58victims2:sparse_entry",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sparse_entry:clang-Os:ac1c6d9f",
+   "distinct": "v58victims2:sparse_entry",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sparse_entry:gcc-O3:21f2f816",
+   "distinct": "v58victims2:sparse_entry",
+   "package": "v58victims2",
+   "opt": "gcc-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sym_resolve:clang-O3:0495c332",
+   "distinct": "v58victims2:sym_resolve",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sym_resolve:gcc-O2:639d489c",
+   "distinct": "v58victims2:sym_resolve",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:sym_resolve:gcc-O2deb:3e14e80d",
+   "distinct": "v58victims2:sym_resolve",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:timer_next:clang-O1:2b51d81f",
+   "distinct": "v58victims2:timer_next",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:timer_next:clang-O3:c5279df8",
+   "distinct": "v58victims2:timer_next",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:timer_next:gcc-O2:af555497",
+   "distinct": "v58victims2:timer_next",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:trie_class:clang-O0:2f407a75",
+   "distinct": "v58victims2:trie_class",
+   "package": "v58victims2",
+   "opt": "clang-O0",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:trie_class:clang-O3:6ec022ac",
+   "distinct": "v58victims2:trie_class",
+   "package": "v58victims2",
+   "opt": "clang-O3",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:trie_class:gcc-Os:36e10de0",
+   "distinct": "v58victims2:trie_class",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:user_touch:clang-O1:77f11453",
+   "distinct": "v58victims2:user_touch",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 6,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:user_touch:gcc-O0:99abbee4",
+   "distinct": "v58victims2:user_touch",
+   "package": "v58victims2",
+   "opt": "gcc-O0",
+   "calls": 6,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:user_touch:gcc-O1:eb61a387",
+   "distinct": "v58victims2:user_touch",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 6,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:utf8_fold:clang-Os:b26d8a60",
+   "distinct": "v58victims2:utf8_fold",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:utf8_fold:gcc-O0:45707acb",
+   "distinct": "v58victims2:utf8_fold",
+   "package": "v58victims2",
+   "opt": "gcc-O0",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:utf8_fold:gcc-O1:3a0a95b1",
+   "distinct": "v58victims2:utf8_fold",
+   "package": "v58victims2",
+   "opt": "gcc-O1",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vcpu_rdmsr:clang-Os:4611caa4",
+   "distinct": "v58victims2:vcpu_rdmsr",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vcpu_rdmsr:gcc-O2:7c14fbf7",
+   "distinct": "v58victims2:vcpu_rdmsr",
+   "package": "v58victims2",
+   "opt": "gcc-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vcpu_rdmsr:gcc-O2deb:b8042ff0",
+   "distinct": "v58victims2:vcpu_rdmsr",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vm_decode:clang-Os:6a8e45b3",
+   "distinct": "v58victims2:vm_decode",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vm_decode:gcc-O0:98a1d444",
+   "distinct": "v58victims2:vm_decode",
+   "package": "v58victims2",
+   "opt": "gcc-O0",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "cut_access": "safe",
+    "cut_transmit": "safe",
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vm_decode:gcc-O2deb:b9a59c44",
+   "distinct": "v58victims2:vm_decode",
+   "package": "v58victims2",
+   "opt": "gcc-O2deb",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vm_push_const:clang-O1:5307097a",
+   "distinct": "v58victims2:vm_push_const",
+   "package": "v58victims2",
+   "opt": "clang-O1",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vm_push_const:clang-Os:3a4be466",
+   "distinct": "v58victims2:vm_push_const",
+   "package": "v58victims2",
+   "opt": "clang-Os",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  },
+  {
+   "function": "victims2:vm_push_const:gcc-Os:a3ce8344",
+   "distinct": "v58victims2:vm_push_const",
+   "package": "v58victims2",
+   "opt": "gcc-Os",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "rewire_off": "leak"
+   },
+   "labels": {
+    "rewire_off": "leak"
+   },
+   "against_prediction": []
+  }
+ ]
+}
