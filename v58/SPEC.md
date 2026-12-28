@@ -69,7 +69,7 @@ A failed item is reported as failed. Thresholds do not move after the build.
 
 ## Known gaps, stated up front
 
-- No verified SAFE look-alike from a real program (ticket 61). LEAK in compiled style in training comes only from the `authored` victims (since the third build, 2026-12-27): one author, median 15 instructions, no calls. The 16 real leaks are the test set.
+- No verified SAFE look-alike from a real program (ticket 61). LEAK in compiled style in training comes only from the `authored` victims: one author, and no call between the entry and the use on a leaking path. The 16 real leaks are the test set.
 - One CPU, one template, two generators.
 
 ## Files

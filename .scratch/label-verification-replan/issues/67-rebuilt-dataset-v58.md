@@ -1,7 +1,7 @@
 # Rebuilt training set, v58
 
 Type: task
-Status: third build done, with verified leaks in compiled code; the gate still fails (authored fence position, pooled), so nothing may be trained on the pooled set
+Status: fourth build done; the cores and the pooled set pass the gate, rows outside the cores do not; no training approved yet
 Label: wayfinder:task
 Map: ../map.md
 
@@ -84,6 +84,27 @@ The two older failures outside the cores (all template rows 0.660, all Revizor r
 - In such short functions the relative position of a fence nearly gives its place relative to the branch and the access. Fences near the start or the end leak, those in the middle do not.
 - Adding variants with two fences would not be enough. Simulated with the labels we expect, not measured (`assets/67-fence-pair-simulation.py`): fence position falls from 0.759 to 0.728, and to 0.691 if all single fences are left out.
 
+## Fourth build, 2026-12-28: victims of ordinary size
+
+read_by: agent (Claude); not reviewed by a person. Hardware: 35 of 35 functions and 271 of 271 programs leak, and all 101 edit families behave as predicted (prereg 2026-12-27, items 11 and 13).
+
+| gate item, worst single feature | third build | fourth build | limit |
+|---|---|---|---|
+| template core | 0.630 | 0.630, pass | 0.65 |
+| Revizor core | 0.617 | 0.617, pass | 0.65 |
+| authored core | 0.798, fail | 0.639, pass | 0.65 |
+| pooled (cores and compiled) | 0.805, fail | 0.702, pass | 0.75 |
+| all template / Revizor / authored rows | 0.660 / 0.867 / 0.815, fail | 0.660 / 0.867 / 0.745, **fail** | 0.65 |
+
+`v58.gate` still exits with 1 because of the last line. By the SPEC only a part that passes may be trained on: rows with `core`, plus `compiled`. That is 5,317 train and 1,499 test rows.
+
+**What the pass does not show**
+- The authored core was redefined (second set only, without the lone entry fence) and the second set was changed twice, all before its hardware run but with the gate's features in view. Shortcuts the gate does not test, such as combinations of features, may remain.
+- The margin on fence position is 0.011.
+- The authored leaks have one author. No call stands between entry and use on a leaking path.
+- `compiled` SAFE is still an analysis result, not a verified label.
+- The 16 real leaking functions are the independent test. No detector has been run on this build.
+
 ## Next
 
-Proposed, not approved: a second set of victims of realistic size, with calls, saved registers, several branches, and the leak at varying places in the function. It targets both failures. It needs a prereg addendum and an i5 run. A fix by choosing rows until the gate passes is not proposed.
+Not approved: training. It needs a prereg section first: the detectors, a bag-of-opcodes and a fence-position baseline on the same rows, several seeds, results per stratum, and the real-function pairs as the main test.
