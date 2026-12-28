@@ -1,0 +1,116 @@
+# Second Debian trixie list for v59, final test only (prereg "2026-12-28 (second)", item 15). Fixed 2026-12-29,
+# after the first list's hardware result and before any package here was built or its code looked at. Same kinds
+# of C programs as the first list. None is in func_v1 or in packages.txt. A package that fails to build is
+# dropped and listed.
+# databases and data formats
+db5.3
+gdbm
+lmdb
+libucl
+qdbm
+raptor2
+recutils
+tdb
+tinycdb
+tokyocabinet
+unixodbc
+# shells, editors and languages
+gforth
+joe
+jed
+ksh93u+m
+mg
+mksh
+most
+ne
+nvi
+rc
+tcc
+tcsh
+yash
+zsh
+# source and text tools
+antiword
+catdoc
+cflow
+cscope
+cvs
+diffstat
+gettext
+global
+rcs
+sparse
+texinfo
+universal-ctags
+wdiff
+# archives and file systems
+arj
+btrfs-progs
+cabextract
+dosfstools
+e2fsprogs
+f2fs-tools
+lhasa
+libmspack
+mtools
+squashfs-tools
+unrar-free
+# images, fonts and documents
+fontconfig
+fribidi
+gifsicle
+libexif
+libjpeg-turbo
+leptonlib
+pixman
+potrace
+pngcrush
+t1utils
+# sound and video
+a52dec
+faad2
+libdca
+libmikmod
+libsoxr
+libtheora
+libvpx
+libxmp
+mpeg2dec
+sox
+speexdsp
+twolame
+wavpack
+# numbers and cryptography
+glpk
+gsl
+isl
+libksba
+lp-solve
+mpclib3
+# network and system
+chrony
+dialog
+dmidecode
+dnsmasq
+ethtool
+hdparm
+htop
+iptables
+iputils
+kmod
+ldns
+libev
+libssh2
+lsof
+lynx
+mdadm
+net-tools
+nghttp2
+pciutils
+psmisc
+socat
+strace
+sysstat
+traceroute
+w3m
+wget
