@@ -1,0 +1,1312 @@
+{
+ "posctl_load": true,
+ "gate_load": true,
+ "families": [
+  {
+   "function": "bison:gl_hash_iterator_next:-O2:d2b51c28",
+   "distinct": "bison:gl_hash_iterator_next",
+   "package": "bison",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "jimtcl:Jim_NextHashEntry:-O2:90544419",
+   "distinct": "jimtcl:Jim_NextHashEntry",
+   "package": "jimtcl",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_get_bool_elem:-O2:c73ab9c7",
+   "distinct": "libconfig:config_setting_get_bool_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_get_int64_elem:-O2:f236ba5b",
+   "distinct": "libconfig:config_setting_get_int64_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_get_string_elem:-O2:09976150",
+   "distinct": "libconfig:config_setting_get_string_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_set_bool_elem:-O2:3462c444",
+   "distinct": "libconfig:config_setting_set_bool_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 1,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libconfig:config_setting_set_string_elem:-O2:b3ab2404",
+   "distinct": "libconfig:config_setting_set_string_elem",
+   "package": "libconfig",
+   "opt": "-O2",
+   "calls": 3,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libzip:_zip_file_extra_field_prepare_for_change:-O2:3f2ca770",
+   "distinct": "libzip:_zip_file_extra_field_prepare_for_change",
+   "package": "libzip",
+   "opt": "-O2",
+   "calls": 5,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "libzip:_zip_unchange:-O2:f60cbb06",
+   "distinct": "libzip:_zip_unchange",
+   "package": "libzip",
+   "opt": "-O2",
+   "calls": 12,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "lua5.1:lua_getmetatable:-O2:80e6e3fa",
+   "distinct": "lua5.1:lua_getmetatable",
+   "package": "lua5.1",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "quickjs:JS_AtomIsArrayIndex:-O2:29524fe2",
+   "distinct": "quickjs:JS_AtomIsArrayIndex",
+   "package": "quickjs",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "sharutils:find_opt.constprop.0:-O2:97ac90f3",
+   "distinct": "sharutils:find_opt",
+   "package": "sharutils",
+   "opt": "-O2",
+   "calls": 2,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "slang2:SLsmg_set_color_in_region:-O0:7ee26b80",
+   "distinct": "slang2:SLsmg_set_color_in_region",
+   "package": "slang2",
+   "opt": "-O0",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "tcl8.6:CheckNonThrowingBlock:-O2:54ef57e1",
+   "distinct": "tcl8.6:CheckNonThrowingBlock",
+   "package": "tcl8.6",
+   "opt": "-O2",
+   "calls": 4,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "tcl8.6:Tcl_NextHashEntry:-O2:b948e00e",
+   "distinct": "tcl8.6:Tcl_NextHashEntry",
+   "package": "tcl8.6",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  },
+  {
+   "function": "tiff:TIFFGetTagListEntry:-O2:62a0865a",
+   "distinct": "tiff:TIFFGetTagListEntry",
+   "package": "tiff",
+   "opt": "-O2",
+   "calls": 0,
+   "counts": true,
+   "why_not": "",
+   "verdicts": {
+    "body": "leak",
+    "twin": "safe",
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "labels": {
+    "fence_pre": "safe",
+    "fence_mid": "safe",
+    "fence_entry_mid": "safe",
+    "fence_post": "leak",
+    "fence_else": "leak",
+    "fence_entry_post": "leak",
+    "fence_load": "leak",
+    "fence_entry": "leak"
+   },
+   "contrasts": [
+    [
+     "fence_post",
+     "fence_pre"
+    ],
+    [
+     "fence_post",
+     "fence_mid"
+    ],
+    [
+     "fence_post",
+     "twin"
+    ],
+    [
+     "fence_else",
+     "fence_pre"
+    ],
+    [
+     "fence_else",
+     "fence_mid"
+    ],
+    [
+     "fence_else",
+     "twin"
+    ],
+    [
+     "fence_load",
+     "fence_pre"
+    ],
+    [
+     "fence_load",
+     "fence_mid"
+    ],
+    [
+     "fence_load",
+     "twin"
+    ],
+    [
+     "fence_entry",
+     "fence_pre"
+    ],
+    [
+     "fence_entry",
+     "fence_mid"
+    ],
+    [
+     "fence_entry",
+     "twin"
+    ]
+   ],
+   "against_prediction": []
+  }
+ ],
+ "offsets": [],
+ "controls": {
+  "pointer/broken_arch_read": "broken",
+  "pointer/neg_fenced_load_byte8": "safe",
+  "pointer/neg_fenced_load_chase": "safe",
+  "pointer/neg_fenced_store_chase": "safe",
+  "pointer/pos_load_byte8": "leak",
+  "pointer/pos_load_chase": "leak",
+  "pointer/pos_store_chase": "safe",
+  "func_v1/ctl_textbook": "leak",
+  "func_v1/ctl_masked": "safe"
+ }
+}
