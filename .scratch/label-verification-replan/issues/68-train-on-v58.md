@@ -1,7 +1,7 @@
 # Train on v58 and test on real functions
 
 Type: task
-Status: approved 2026-12-28; code written and tested; no training run started, the cluster's gateway is not reachable
+Status: done 2026-12-28; primary model passes the registered test, but misses most leaking functions as shipped
 Label: wayfinder:task
 Map: ../map.md
 
@@ -31,3 +31,11 @@ read_by: agent (Claude); not reviewed by a person. `assets/67-graph-input-collis
 5. `python3 -m v58.detect.data real`, `bash v58/detect/submit.sh score`, fetch, `python3 -m v58.detect.report score`.
 
 Checked on the Mac (2026-12-28): all three kinds of run train for two epochs on 256 rows, and each checkpoint reproduces its validation accuracy. No row reaches the node or edge limit, and no training pair has equal inputs.
+
+## Result (2026-12-28)
+
+read_by: agent (Claude); not reviewed by a person. Full tables: `v58/detect/RESULTS.md`; reading: the result note under the prereg section.
+
+- Fence pairs of real functions: primary 0.846 balanced, best position rule 0.724, shortcut model 0.524. All three conditions hold.
+- Leaking functions as shipped, without a fence: 3.6 of 16 found at 1% flagged; parent view 0.519. Median score 0.047, against 0.957 for the same functions with a badly placed fence.
+- Open: why unfenced real leaks score low. The likely cause (unfenced compiled-style training rows are mostly assumed SAFE) is not tested. The real functions have now been scored once and are not for tuning; work on this is judged on the v58 test part.

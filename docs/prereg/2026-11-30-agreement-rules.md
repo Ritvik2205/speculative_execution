@@ -963,3 +963,13 @@ What was seen before writing this: the v58 gate (fourth build), the scores of th
     - In the training jobs the validation file also stands in for the trainer's test file, so no training job reads the v58 test part.
     - **Correction to item 8.** In the realistic mix the reference is right by construction: the 5,942 others were chosen because the same census finds no chain in them. So no model can beat it there, and "a learned model beats program analysis" cannot be claimed from this test at all.
     - **Seen early.** A dry run of the report, with random numbers in place of the graph scores, printed scores of the two boosted baselines (two seeds) and of the reference on the v58 test part and on the mix. The mix holds the 16 real leaking functions as shipped. No pair of real functions was scored. The baselines, features and rules were not changed afterwards.
+
+**Result, 2026-12-28** (`v58/detect/RESULTS.md`, `results.json`; freeze `5b1a376b3`, committed before scoring; 30 of 30 training and 30 of 30 scoring jobs completed on the first attempt; the report was run once).
+
+- **The primary model passes item 6.** Late 0.846 [0.760, 0.912], early 0.845 [0.796, 0.894], balanced 0.846. Best position rule 0.724. Shortcut model 0.524, difference +0.322 [+0.220, +0.411]. By item 8: the model reads fence position relative to the window on this set; one CPU, 16 functions, PHT only.
+- **Predictions (item 12).** Opcode counts 0.5 in both views: held. Primary at least 0.75 on held-out `authored` fence pairs: held (late 0.947, early 0.978). Program analysis above 0.95 in both views: **failed**, late 0.928, early 0.989.
+- **It is not a detector of leaking functions as shipped.** Parent view 0.519 [0.383, 0.649]. Realistic mix: AUROC 0.847, 3.6 of 16 found when 1% of the others are flagged, 6.8 at 5%.
+- The jump edges are not shown to matter: without them 0.830 against 0.846, no test of the difference was registered. The same holds for pair training (0.840).
+- Program analysis has the higher point estimate on the fence pairs (0.958); it encodes the rule by which the variants were made.
+
+**After the fact, no pass mark** (`.scratch/label-verification-replan/assets/68-posthoc-breakdown.py`, existing scores only). The 7 sqlite3 functions and the 9 others give similar values (late 0.847 and 0.845, early 0.898 and 0.802); seeds range from 0.760 to 0.941. The median primary score is 0.957 for leaking variants with a badly placed fence, but 0.047 for the leaking originals of the parent view, which have no fence. A likely cause, not tested: most unfenced compiled-style training rows are assumed SAFE.
