@@ -1,7 +1,7 @@
 # What does the program analysis miss?
 
 Type: task
-Status: plan drafted 2026-12-29, waiting for the owner's approval; nothing built or run
+Status: plan approved 2026-12-29; search being built
 Label: wayfinder:task
 Map: ../map.md
 

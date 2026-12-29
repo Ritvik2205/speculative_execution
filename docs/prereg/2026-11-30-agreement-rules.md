@@ -1069,7 +1069,7 @@ What was seen before writing this: the full result of the section above, includi
 
 ### 2026-12-29 (second): what the program analysis misses
 
-**Status: DRAFT, not approved. Nothing below is built or run.** Ticket: 70, with the literature it rests on.
+**Status: approved by the owner on 2026-12-29 ("Go ahead"), items 1 to 13 as drafted.** When it was approved, nothing below was built or run. Ticket: 70, with the literature it rests on.
 
 What was seen before writing this: all results of the v59 section, and one count on 2,000 random functions of its mix (`assets/70-coverage-of-the-census.py`, no scores used). In those functions, which the census calls chain-free, it walks on average 60% of the reachable instructions, because it stops at the first call of each path. It walks 23% of the functions completely. Of their 10,994 conditional jumps it walks 5,469 and treats 1,263 (11%) as possible bounds, because it ignores equality jumps. So "no chain" mostly means "not looked at everywhere", and every `compiled` SAFE label, in training and in the mix, rests on it.
 
