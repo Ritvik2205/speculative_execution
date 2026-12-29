@@ -18,6 +18,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from oracle.archleak import tainted as T
 from oracle.harness.func import census as S          # only the disassembler
 from oracle.harness.func import check_worlds as CW
 from oracle.harness.func import corpus as C
@@ -26,8 +27,9 @@ from oracle.harness.func import stage_func as F
 from oracle.harness.func.search_controls import fence_all
 from oracle.harness.pointer.stage_template import HERE as PDIR
 
-VERSION = "func-stage-search@1"
+VERSION = "func-stage-search@2"
 MAX_FLUSH = 16
+LOW, HIGH = 0x10000, T.PHYS_LOW                       # what the driver maps: no page 0
 
 
 def moved_pcs(text, code: bytes, code2: bytes) -> dict[int, int]:
@@ -66,6 +68,13 @@ def flush_cells(m, w, sites):
     return fl, any(F.shared(t, w, fl) for t in trs)
 
 
+def driver_accepts(w, flush) -> bool:
+    """The address and size limits of f_read_params in func.c."""
+    spots = [(a, n) for a, n, _ in w["cells"]] + [(w["secret_addr"], w["secret_size"])] + [(e["line_addr"], 1) for e in w["alphabet"]]
+    spots += [tuple(w["x_at"][1:])] if w["x_at"][0] == "cell" else []
+    return all(1 <= n <= 8 and LOW <= a and a + n <= HIGH for a, n in spots) and all(LOW <= a < HIGH for a, _ in flush)
+
+
 def prepare(args):
     """[(number, row or reason)] for every witness of one function."""
     text, code, code2, worlds = args
@@ -75,11 +84,16 @@ def prepare(args):
         try:
             if not w["flush"]:
                 raise F.Reject("jump does not wait for memory")
+            # Cells below LOW are left over from the search's failed tries for a pointer. They are dropped, and every
+            # check below runs on the world without them, so one that mattered would be rejected.
+            w = {**w, "cells": [c for c in w["cells"] if c[0] >= LOW]}
             sites = set(w["flush_sites"])
             w, _, _ = F.separate(m, code, w, sites, consts)
             flush, sh = flush_cells(m, w, sites)
             if not flush or len(flush) > MAX_FLUSH or len(w["cells"]) > F.MAX_CELLS:
                 raise F.Reject("cells to flush, or cells, outside the driver's limits")
+            if not driver_accepts(w, flush):
+                raise F.Reject("address outside the driver's world")
             for e in (CW.check(code, w).replace("ok", ""), F.replay(m, w)):
                 if e:
                     raise F.Reject(e)
