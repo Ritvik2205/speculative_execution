@@ -1122,3 +1122,18 @@ What was seen before writing this: all results of the v59 section, and one count
 16. **How to settle it. Approved by the owner 2026-12-29** (asked about this item and the three changes in item 14; answer: "continue and try again"). Stage the witnesses of the 2 cuts and the 5 twins (4 held-out, 1 development) on the i5, each with a version fenced everywhere, with the `func_v1` controls and label rules. Search code unchanged. If both cuts leak and their fenced versions do not, the two rules "no witness in a cut" and "no witness in a twin" are replaced by "no witness in a function fenced everywhere", and the search goes on to the mix. If either cut does not leak, the search is repaired and validated on newly drawn held-out functions first.
 17. **Staged before the run, 2026-12-29** (`oracle/harness/func/stage_search.py`, sha256 of `jobs.json` starts `a2f52ae739678f0a`). 11 witnesses in the 7 functions, each as body and with a fence everywhere: 22 programs and 9 controls. One further witness (`isl_ast_expr_list_set_at`, sign check) is not staged, its jump does not wait for memory. Six witnesses have another cell in a flushed line (`shared_line`), the one in the isl cut among them. A cut counts as leaking if at least one of its witnesses leaks and the fenced version of that witness does not. If the controls fail or a program crashes, the run is repeated once; nothing else is repeated.
 18. **First run void, repeated once, 2026-12-29.** Controls passed, but the driver refused the parameter files of 10 of the 11 witnesses ("bad or missing --params"): they contained cells below 0x10000, left over from the search's failed tries for a pointer. No program of those ten ran, so there is no measurement of them. The eleventh (`tcsh:tw_sig_next`) ran: no leak seen. Fix in `stage_search.py` only (version 2): such cells are dropped, all checks run on the world without them, and the driver's limits are checked before staging. The other parameters are unchanged. `libev:ev_feed_fd_event` needed such a cell on the mispredicted path, which hardware cannot provide; it is no longer staged. 10 witnesses in 6 functions remain, both cuts among them; sha256 of the new `jobs.json` starts `5a42d60ae581f1bc`. This is the one repeat item 17 allows.
+19. **Settled on the i5, 2026-12-29 (run `default_261229_182333`): both cuts leak, their fenced versions do not.** Positive and negative controls pass, no crash, 660 records.
+
+    | function | witnesses | body | fenced everywhere |
+    |---|---|---|---|
+    | cut `gsl:spmatrix_short_scatter` | 1 | leak | safe |
+    | cut `isl:isl_ast_expr_list_set_at` | 1 | leak | safe |
+    | twin `arj:downheap` | 2 | leak, leak | safe |
+    | twin `isl:isl_pw_aff_union_opt_cmp_pair` | 3 | leak, leak, leak | safe |
+    | twin `lua5.1:lua_getmetatable` | 2 | leak, unstable | safe |
+    | twin `tcsh:tw_sig_next` | 1 | no leak seen | safe |
+
+    - By item 16 the two rules "no witness in a cut" and "no witness in a twin" are replaced by "no witness in a function fenced everywhere" (0 of 28 and 0 of 38), and the search goes on to the mix, code unchanged.
+    - 8 of 10 measured witnesses leak. Three twins, each with one hardware-verified fence, leak through another jump: "safe" for a cut or twin means only that the staged leak is gone.
+    - Two of the 39 cuts counted as leak-free in the v59 final test leak. The registered v59 result stays; a recomputation without them will be marked as after the fact.
+    - Extra groups of item 5 are taken from the same packages as the mix, one build per function (`oracle/harness/func/search_mix.py`).
