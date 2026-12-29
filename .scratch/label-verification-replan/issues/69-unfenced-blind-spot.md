@@ -1,7 +1,7 @@
 # Why the v58 models miss real leaks that have no fence
 
 Type: task
-Status: check done 2026-12-28; plan drafted, waiting for the owner's approval; nothing built, run on hardware or trained
+Status: plan approved 2026-12-28 and extended 2026-12-29; hardware runs done; v59 built and its gate passes (`v59/REPORT.md`); ten graph trainings next
 Label: wayfinder:task
 Map: ../map.md
 
