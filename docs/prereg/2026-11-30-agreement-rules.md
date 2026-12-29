@@ -1058,3 +1058,11 @@ What was seen before writing this: the full result of the section above, includi
     - 8c: late = `fence_post`, `fence_else`; early = `fence_load`, `fence_entry`; each against `fence_pre`, `fence_mid` and the twin, as in v58.
     - The mix: functions without a chain in any build, one build each, from the 18 packages of the test half of the first list and all built packages of the second, at most 200 per package drawn by seed; texts that occur in training are dropped.
     - Reported without a pass mark: the intact edit above the cut, the mask pair, opcode counts, program analysis, and everything without isl.
+18. **Final test, scored once, 2026-12-29** (`v59/detect/RESULTS.md`, freeze `e9912b021`). 38 functions, 29 groups, 14 packages; 10,574 others in the mix. **The primary model does not pass: a and c hold, b fails.**
+    - a) Shipped function above its own cut: 0.839 [0.745, 0.917], 24 functions; without isl 0.864 [0.793, 0.950], 14 functions. The v58 model: 0.681 [0.569, 0.780].
+    - b) Found at 1% flagged: 4.6 of 38, v58 5.0; difference in share -0.011 [-0.117, +0.083]. AUROC in the mix 0.907 (v58 0.915).
+    - c) Late 0.866 [0.810, 0.922], early 0.902 [0.852, 0.948].
+    - **Conclusion fixed in item 9 for "a holds, b fails": the model reads the chain, but not strongly enough to search with.**
+    - **Limit on a.** The intact edit scores above the cut in 0.721 [0.533, 0.880] only, and without isl in 0.650 [0.386, 0.905]. So part of 0.839 may be a reaction to an edited register as such (item 13), and without isl the intact edit alone does not show that the chain is read.
+    - Program analysis is right on cuts and in the mix by construction, and scores 1.000 late and 0.989 early on the fence views, ahead of the learned model.
+    - These 38 functions are spent: no tuning on them.

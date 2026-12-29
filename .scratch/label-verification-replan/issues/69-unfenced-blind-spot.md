@@ -1,7 +1,7 @@
 # Why the v58 models miss real leaks that have no fence
 
 Type: task
-Status: plan approved 2026-12-28 and extended 2026-12-29; hardware runs done; v59 built and its gate passes (`v59/REPORT.md`); ten graph trainings next
+Status: done 2026-12-29. Final test: reads the chain (0.839 against own cut) and the fences, but finds no more leaks than v58 at 1% flagged (4.6 against 5.0 of 38): not passed. `v59/detect/RESULTS.md`
 Label: wayfinder:task
 Map: ../map.md
 
