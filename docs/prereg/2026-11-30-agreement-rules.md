@@ -1103,3 +1103,20 @@ What was seen before writing this: all results of the v59 section, and one count
     - **Change to item 4, planted leaks.** Not placed in functions with a call that never returns (exit, abort, assert): with the stub such a function has no normal end, so nothing in it can be run by the harness. This limit is real for the mix too; the share of functions that never complete a run is reported.
     - **Budget 10,000 runs instead of 3,000.** Runs are faster than measured before, so the total stays near 12 core-hours or below.
     - "Found" means any witness. Only witnesses whose jump waits for a memory value go to the i5, as in item 6. The transmit is a load; a store that moves is counted but cannot be measured by the driver.
+15. **Held-out validation, scored once, 2026-12-29: NOT passed.** Code frozen in commit `a54ce8512`. The mix has not been searched.
+
+    | part | result | rule | met |
+    |---|---|---|---|
+    | known leaks | 37 of 38 | at least 80% | yes |
+    | planted after a call | 12 of 20 | at least 60% | yes, exactly at the limit |
+    | planted behind an equality jump | 14 of 20 | at least 60% | yes |
+    | planted at an ordinary place | 18 of 20 | at least 60% | yes |
+    | fenced everywhere | 0 of 38 | none | yes |
+    | verified cuts | 2 of 39 | none | **no** |
+    | fenced twins (rule as approved in item 4) | 4 of 38 | none | **no** |
+
+    - The twin rule was relaxed in item 14 by the agent after one development twin had a witness, before the held-out half but without the owner's approval. Under the approved wording the twins fail too. The exclusion of functions with a call that never returns, and the larger budget, were also the agent's changes.
+    - What the witnesses in the two cuts are (emulator and reading the code; not hardware). `gsl:spmatrix_short_scatter`: the edit replaced the loaded index by `rsi`, which is itself an argument, so the read is still steered. `isl:isl_ast_expr_list_set_at`: the edit sends the loaded value to `r12`, which later code follows as a pointer. The independent checker (`check_worlds.py`) accepts all 112 worlds of the held-out controls, these included.
+    - So the cuts are probably wrong as controls: their hardware "safe" says that the staged leak is gone, not that the function has no other. This is a reading, not a result, until the i5 has measured these witnesses.
+    - If it holds, two of the 39 cuts counted as leak-free in the v59 final test still leak. The registered v59 result stays as it is.
+16. **DRAFT, not approved: how to settle it.** Stage the witnesses of the 2 cuts and the 5 twins (4 held-out, 1 development) on the i5, each with a version fenced everywhere, with the `func_v1` controls and label rules. Search code unchanged. If both cuts leak and their fenced versions do not, the two rules "no witness in a cut" and "no witness in a twin" are replaced by "no witness in a function fenced everywhere", and the search goes on to the mix. If either cut does not leak, the search is repaired and validated on newly drawn held-out functions first.

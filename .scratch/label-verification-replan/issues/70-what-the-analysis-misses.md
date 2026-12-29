@@ -1,7 +1,7 @@
 # What does the program analysis miss?
 
 Type: task
-Status: plan approved 2026-12-29; search being built
+Status: search built; held-out validation not passed (2 of 39 cuts and 4 of 38 twins have a witness); waiting for the owner on prereg item 16. Mix not searched
 Label: wayfinder:task
 Map: ../map.md
 
