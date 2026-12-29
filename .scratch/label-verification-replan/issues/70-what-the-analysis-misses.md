@@ -1,7 +1,7 @@
 # What does the program analysis miss?
 
 Type: task
-Status: search built; held-out validation not passed (2 of 39 cuts and 4 of 38 twins have a witness); waiting for the owner on prereg item 16. Mix not searched
+Status: search accepted after the i5 showed that both flagged cuts leak (prereg items 18, 19); mix search running (`search_mix.py`), then i5 run of the witnesses
 Label: wayfinder:task
 Map: ../map.md
 
