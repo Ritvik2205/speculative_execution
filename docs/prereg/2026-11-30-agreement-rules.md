@@ -1049,3 +1049,12 @@ What was seen before writing this: the full result of the section above, includi
     - For the source item a real leaking function counts as compiled. No training row is near a leaking function of the final test, and none comes from its packages.
     - Inside compiled code, a row is still far more often SAFE than LEAK (without a fence, 552 against 30 real leaks). Item 8a is the check for that.
     - **Item 7, read as follows.** Both numbers come from the probe file of ticket 69 and the ten new models. (i) Share of chain-free functions with a score above 0.5, mean over seeds, for each fence place and each of `ordinary` and `lookalike`: all six at most 10% (v58: 41% to 65%). (ii) The intact edit above the cut, mean over functions: at least 0.80 (v58: 0.674; the unedited function above the cut, 0.726, is reported too).
+17. **Trainings, item 7 and scoring details, 2026-12-29, before the freeze and before any model scored a function of the final test.**
+    - Ten graph trainings finished (Slurm 3815679 to 3815688), each reproduced its validation accuracy after reload.
+    - **Item 7 is met, not by much** (`v59/detect/DEV.md`): worst useless fence 8.5% (limit 10%), intact edit above the cut 0.816 (at least 0.80; 7 functions).
+    - Code: `v59/detect/final.py`. In every view a function counts once (mean over its comparisons and seeds; a tie counts half). Intervals: 10,000 resamples of the 29 groups, the same draws for both sides of a difference.
+    - 8a: `body` above each verified cut. The shortcut model sees no difference between a function and its cut (same opcodes, same counts), so it scores 0.5 there and the second half of 8a adds nothing to the first.
+    - 8b: found = score strictly above the cut-off that at most 1% of the mix exceeds, per seed. The interval resamples the leaking functions only; the mix is fixed.
+    - 8c: late = `fence_post`, `fence_else`; early = `fence_load`, `fence_entry`; each against `fence_pre`, `fence_mid` and the twin, as in v58.
+    - The mix: functions without a chain in any build, one build each, from the 18 packages of the test half of the first list and all built packages of the second, at most 200 per package drawn by seed; texts that occur in training are dropped.
+    - Reported without a pass mark: the intact edit above the cut, the mask pair, opcode counts, program analysis, and everything without isl.

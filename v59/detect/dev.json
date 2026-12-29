@@ -1,0 +1,16 @@
+{
+ "flagged": {
+  "ordinary / plain": 0.012666666666666666,
+  "ordinary / entry": 0.016666666666666666,
+  "ordinary / middle": 0.012,
+  "ordinary / end": 0.016,
+  "lookalike / plain": 0.029166666666666667,
+  "lookalike / entry": 0.07291666666666667,
+  "lookalike / middle": 0.04375,
+  "lookalike / end": 0.08541666666666667
+ },
+ "worst useless fence": 0.08541666666666667,
+ "intact above cut": 0.8158095238095238,
+ "as is above cut": 0.8580952380952382,
+ "met": true
+}
